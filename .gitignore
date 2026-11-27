@@ -105,3 +105,11 @@ crons/epaper_admin/*
 # All local environment variants
 .env*
 !.env.example
+
+# Local runtime files and scripts
+/_/logs/Sprechstunde.error
+/_/logs/unsubscribe/unsubscriber.list
+/_/topics/bc_throttle.lock
+/reporter_stage/data/bc2usersync.lock
+/reporting/z_epi_unsubscribe.txt
+/bc2user.sh
