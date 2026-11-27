@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 3) . '/config/bootstrap.php';
 /**
  * Mapping: mitgliederliste-{version} -> tempuser
  *
@@ -17,8 +18,8 @@
 
 $dbHost = 'app01-live';
 $dbName = 'DHSADAPTER_STAGE';
-$dbUser = 'DHSADAPTER_STAGE_dbu_2';
-$dbPass = 'Chah8Fei:nooKah%';
+$dbUser = dhsRequiredEnv('DHS_MIGRATED_TOPICS_NAV_SYNC_NEU_2_USER_FROM_MITGLIEDERLISTE_PHP_6DB6BBA0_DBUSER_1');
+$dbPass = dhsRequiredEnv('DHS_MIGRATED_TOPICS_NAV_SYNC_NEU_2_USER_FROM_MITGLIEDERLISTE_PHP_6DB6BBA0_DBPASS_1');
 
 $versionFile = __DIR__ . '/version.php';
 if (!file_exists($versionFile)) {

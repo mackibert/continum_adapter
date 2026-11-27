@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
     if (isset($_SERVER['HTTP_ORIGIN'])) {
         // Decide if the origin in $_SERVER['HTTP_ORIGIN'] is one
         // you want to allow, and if so:
@@ -42,9 +43,9 @@
     foreach ($db->query($sql) as $row) {
         $password = $row['password'];
         if (strlen($password) < 8 || $password=="") {
-            $password="-";
+            $password=dhsRequiredEnv('DHS_MIGRATED_EXPORT_NAV_D_TT_9845673_DETAILS_PHP_C8705F08_PASSWORD_1');
         } else {
-            $password="*gesetzt*";
+            $password=dhsRequiredEnv('DHS_MIGRATED_EXPORT_NAV_D_TT_9845673_DETAILS_PHP_C8705F08_PASSWORD_2');
         }
         $data = [ "firstname" => $row['firstname'], "lastname" => $row['lastname'],  "address" => $row['street'], "zipcode" => $row['zipcode'], "city" => $row['city'], "email" => $row['email'], "mitgliedsnummer" => $row['id'], "uid" => $row['uid'], "access_token" => $row['access_token'], "token" => $row['onetimetoken'], "salutation" => $row['salutation'], "title" => $row['title'], "password" => $password];
         $email = $row['email'];

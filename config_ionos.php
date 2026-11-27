@@ -1,13 +1,15 @@
 <?php
+require_once __DIR__ . '/config/bootstrap.php';
+
 // =========================
 // DB KONFIGURATION
 // =========================
 return [
-	'host'     => '87.106.153.72',
-	'port'     => 24966,
-	'name'     => 'DHSADAPTER_TEST',
-	'user'     => 'admin',
-	'pass'     => '1303mack',
-	'charset'  => 'utf8'
+	'host'     => dhsRequiredEnv('IONOS_DB_HOST'),
+	'port'     => (int) dhsRequiredEnv('IONOS_DB_PORT'),
+	'name'     => dhsRequiredEnv('IONOS_DB_NAME'),
+	'user'     => dhsRequiredEnv('IONOS_DB_USER'),
+	'pass'     => dhsRequiredEnv('IONOS_DB_PASS'),
+	'charset'  => dhsEnvValue('IONOS_DB_CHARSET', 'utf8')
 ];
 ?>

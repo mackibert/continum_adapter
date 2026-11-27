@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 
 if (isset($_SERVER['HTTP_ORIGIN'])) {
     // Decide if the origin in $_SERVER['HTTP_ORIGIN'] is one
@@ -34,7 +35,7 @@ if (!isset($_GET['mitgliedsnummer'])) {
 $wsdl = 'https://213.61.235.85:7187/DynamicsNAV100_TST_WS_NUP01/WS/Page/WS_ContactList?WSDL';
 
 $username ="WEBEXT";
-$password = "PD?r5bqio;";
+$password = dhsRequiredEnv('DHS_MIGRATED_EXPORT_NAV_NAV_SOAP_PHP_D94DC074_PASSWORD_1');
 
 $auth = base64_encode($username . ":" . $password);
 $authcontext = stream_context_create([

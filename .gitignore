@@ -104,3 +104,4 @@ crons/epaper_admin/*
 
 # All local environment variants
 .env*
+!.env.example

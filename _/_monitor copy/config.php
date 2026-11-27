@@ -1,17 +1,18 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 
 return [
   'db' => [
-    'dsn'  => 'mysql:host=adapter.herzstiftung.de:24964;dbname=DHSADAPTER_TEST;charset=utf8mb4',
-    'user' => 'admin',
-    'pass' => '1303mack',
+    'dsn'  => dhsRequiredEnv('DHS_MIGRATED_MONITOR_COPY_CONFIG_PHP_3D98726B_DSN_1'),
+    'user' => dhsRequiredEnv('DHS_MIGRATED_MONITOR_COPY_CONFIG_PHP_3D98726B_USER_1'),
+    'pass' => dhsRequiredEnv('DHS_MIGRATED_MONITOR_COPY_CONFIG_PHP_3D98726B_PASS_1'),
   ],
 
   // Einfacher Shared Secret Schutz für ingest + APIs
   // (alternativ: Basic Auth über Apache, wenn du das schon nutzt)
   //'api_key' => 'sk_' . bin2hex(random_bytes(32)),
-  'api_key' => 'CHANGE_ME_LONG_RANDOM',
+  'api_key' => dhsRequiredEnv('DHS_MIGRATED_MONITOR_COPY_CONFIG_PHP_3D98726B_API_KEY_1'),
 
   // Logs, die wir erlauben (Whitelist!)
   'log_paths' => [

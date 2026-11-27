@@ -1,9 +1,10 @@
-<?php 
+<?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
  
     // Mailproperties
     $mailhost = 'wp1015006.mailout.server-he.de'; // Set the SMTP server to send through
-    $mailuser = 'wp1015006-infodhs';
-    $mailpassword = '2BQ%LJBmk#p=g!HuQ4Vp'; // SMTP password
+    $mailuser = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_BB_PHP_3ACE35C0_MAILUSER_1');
+    $mailpassword = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_BB_PHP_3ACE35C0_MAILPASSWORD_1'); // SMTP password
     $mailsendfrom = "info@herzstiftung.de";
 
     $dbBB = mysqli_connect("localhost", "DHSADAPTER_STAGE_dbu_2", "Chah8Fei:nooKah%", "DHSADAPTER_STAGE");
@@ -19,8 +20,8 @@
     }
 */
 
-    $mail_user = 'info@dhs-frankfurt.de';
-    $mail_password = 'pyqde3-gYtzon-zohtig1';
+    $mail_user = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_BB_PHP_3ACE35C0_MAIL_USER_1');
+    $mail_password = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_BB_PHP_3ACE35C0_MAIL_PASSWORD_1');
 
 
 function mailToBcc($to, $bcc, $subject, $body) {

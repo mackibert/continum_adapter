@@ -2,7 +2,7 @@
 // HINWEIS: Diese Datei beginnt fehlerhaft mit '?php' (das '<' fehlt) und wird
 // dadurch aktuell NICHT als PHP ausgefuehrt. Tag bewusst unveraendert gelassen,
 // um bestehendes Verhalten nicht zu aendern. DB-Zugang zentral aus globaler .env.
-require_once '/data/app/vhosts/adapter/_/topics/env_loader.php';
+require_once dirname(__DIR__) . '/topics/env_loader.php';
 loadEnv('/data/app/vhosts/adapter/.env');
 $dbAdapter = mysqli_connect(getenv('DB_LIVE_HOST'), getenv('DB_LIVE_USER'), getenv('DB_LIVE_PASS'), getenv('DB_LIVE_NAME'));
 

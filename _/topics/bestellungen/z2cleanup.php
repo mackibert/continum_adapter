@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 3) . '/config/bootstrap.php';
 use PHPMailer\PHPMailer\Exception;
 use PHPMailer\PHPMailer\PHPMailer;
 
@@ -289,8 +290,8 @@ function mail_att($message)
     $mail = new PHPMailer(true);
 
     $mailhost     = 'wp1015006.mailout.server-he.de'; // Set the SMTP server to send through
-    $mailuser     = 'wp1015006-infodhs';
-    $mailpassword = '2BQ%LJBmk#p=g!HuQ4Vp'; // SMTP password
+    $mailuser     = dhsRequiredEnv('DHS_MIGRATED_TOPICS_BESTELLUNGEN_Z2CLEANUP_PHP_12C310BB_MAILUSER_1');
+    $mailpassword = dhsRequiredEnv('DHS_MIGRATED_TOPICS_BESTELLUNGEN_Z2CLEANUP_PHP_12C310BB_MAILPASSWORD_1'); // SMTP password
     $mailsendfrom = "info@herzstiftung.de";
 
     try {

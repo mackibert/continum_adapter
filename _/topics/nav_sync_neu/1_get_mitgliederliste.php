@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+require_once dirname(__DIR__, 3) . '/config/bootstrap.php';
 
 error_reporting(E_ALL);
 ini_set('display_errors', '1');
@@ -23,21 +24,21 @@ $versionFile = $baseDir . '/version.php';
 // DB Hosteurope (Quelle)
 $srcDsn  = 'mysql:host=vwp3955.webpack.hosteurope.de;dbname=db1015006-2;charset=utf8mb4';
 $srcUser = 'db1015006-z2wei';
-$srcPass = '33!%Xzk2lRtZUA43';
+$srcPass = dhsRequiredEnv('DHS_MIGRATED_TOPICS_NAV_SYNC_NEU_1_GET_MITGLIEDERLISTE_PHP_9374DA5B_SRCPASS_1');
 
 // DB Continum (Ziel)
 if ($targetDB === "stage") {
     $dstDsn  = 'mysql:host=app01-live;dbname=DHSADAPTER_STAGE;charset=utf8mb4';
     $dstUser = 'DHSADAPTER_STAGE_dbu_2';
-    $dstPass = 'Chah8Fei:nooKah%';
+    $dstPass = dhsRequiredEnv('DHS_MIGRATED_TOPICS_NAV_SYNC_NEU_1_GET_MITGLIEDERLISTE_PHP_9374DA5B_DSTPASS_1');
 } elseif ($targetDB === "old") {
     $dstDsn  = 'mysql:host=87.106.153.72;dbname=DHSADAPTER_TEST;charset=utf8mb4';
     $dstUser = 'admin';
-    $dstPass = '1303mack';
+    $dstPass = dhsRequiredEnv('DHS_MIGRATED_TOPICS_NAV_SYNC_NEU_1_GET_MITGLIEDERLISTE_PHP_9374DA5B_DSTPASS_2');
 } else {
     $dstDsn  = 'mysql:host=app01-live;dbname=DHSADAPTER_TEST;charset=utf8mb4';
     $dstUser = 'DHSADAPTER_TEST_dbu_1';
-    $dstPass = 'ieh7AipeiyieRu]e';
+    $dstPass = dhsRequiredEnv('DHS_MIGRATED_TOPICS_NAV_SYNC_NEU_1_GET_MITGLIEDERLISTE_PHP_9374DA5B_DSTPASS_3');
 }
 
 // Name der Quelltabelle auf Hosteurope

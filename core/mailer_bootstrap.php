@@ -12,46 +12,18 @@ declare(strict_types=1);
  * Einbindung:  require_once '/data/app/vhosts/adapter/core/mailer_bootstrap.php';
  */
 
-const MAILER_CENTRAL_ENV = '/data/app/vhosts/adapter/.env';
+require_once dirname(__DIR__) . '/config/bootstrap.php';
 
 // ── env() ─────────────────────────────────────────────────────────────────────
 if (!function_exists('env')) {
     function env(string $key, ?string $default = null): ?string
     {
-        $v = getenv($key);
-        if ($v === false && isset($_ENV[$key]))    { $v = $_ENV[$key]; }
-        if ($v === false && isset($_SERVER[$key]))  { $v = $_SERVER[$key]; }
-        return ($v === false || $v === null || $v === '') ? $default : $v;
+        $v = dhsEnvValue($key, $default);
+        return ($v === null || $v === '') ? $default : $v;
     }
 }
 
-// ── Zentrale .env laden (nur fehlende Keys; System-Env hat Vorrang) ────────────
-(static function (): void {
-    static $loaded = false;
-    if ($loaded) { return; }
-    $loaded = true;
-    $path = MAILER_CENTRAL_ENV;
-    if (!is_file($path) || !is_readable($path)) {
-        error_log('[core/mailer] zentrale .env nicht lesbar: ' . $path);
-        return;
-    }
-    foreach (file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-        $line = trim($line);
-        if ($line === '' || $line[0] === '#' || !str_contains($line, '=')) {
-            continue;
-        }
-        [$k, $v] = explode('=', $line, 2);
-        $k = trim($k);
-        $v = trim($v);
-        if (strlen($v) >= 2 && (($v[0] === '"' && $v[-1] === '"') || ($v[0] === "'" && $v[-1] === "'"))) {
-            $v = substr($v, 1, -1);
-        }
-        if ($k !== '' && getenv($k) === false) {
-            putenv("{$k}={$v}");
-            $_ENV[$k] = $v;
-        }
-    }
-})();
+dhsLoadRootEnv();
 
 // ── Kernklassen ────────────────────────────────────────────────────────────────
 require_once __DIR__ . '/SmtpMailer.php';

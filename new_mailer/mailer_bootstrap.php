@@ -7,13 +7,14 @@
  * dieser Fallback macht den Kern überall lauffähig).
  */
 
+require_once dirname(__DIR__) . '/config/bootstrap.php';
+dhsLoadRootEnv();
+
 if (!function_exists('env')) {
     function env(string $key, ?string $default = null): ?string
     {
-        $v = getenv($key);
-        if ($v === false && isset($_ENV[$key]))    { $v = $_ENV[$key]; }
-        if ($v === false && isset($_SERVER[$key]))  { $v = $_SERVER[$key]; }
-        return ($v === false || $v === null || $v === '') ? $default : $v;
+        $v = dhsEnvValue($key, $default);
+        return ($v === null || $v === '') ? $default : $v;
     }
 }
 

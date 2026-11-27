@@ -1,28 +1,17 @@
 <?php
-
-function loadEnv(string $path): void {
-    if (!file_exists($path)) return;
-    foreach (file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-        if (str_starts_with(trim($line), '#') || !str_contains($line, '=')) continue;
-        [$key, $value] = explode('=', $line, 2);
-        $_ENV[trim($key)] = trim($value);
-    }
-}
-
-// Zentrale .env als Basis, lokale .env als Override (lokal gewinnt)
-loadEnv('/data/app/vhosts/adapter/.env');
-loadEnv(__DIR__ . '/.env');
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
+dhsLoadRootEnv();
 
 function getDb(): PDO {
     static $pdo = null;
     if ($pdo === null) {
-        $port = $_ENV['DB_PORT'] ?? '3306';
+        $port = dhsEnvValue('DB_PORT', '3306');
         $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
-            $_ENV['DB_HOST'] ?? 'localhost',
+            dhsRequiredEnv('DB_HOST'),
             $port,
-            $_ENV['DB_NAME'] ?? ''
+            dhsRequiredEnv('DB_NAME')
         );
-        $pdo = new PDO($dsn, $_ENV['DB_USER'] ?? '', $_ENV['DB_PASS'] ?? '', [
+        $pdo = new PDO($dsn, dhsRequiredEnv('DB_USER'), dhsRequiredEnv('DB_PASS'), [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ]);
@@ -32,7 +21,7 @@ function getDb(): PDO {
 
 function getUsers(): array {
     $users = [];
-    foreach (explode(',', $_ENV['USERS'] ?? '') as $entry) {
+    foreach (explode(',', dhsEnvValue('USERS', '')) as $entry) {
         $entry = trim($entry);
         if (!$entry || !str_contains($entry, ':')) continue;
         [$username, $hash] = explode(':', $entry, 2);
@@ -43,7 +32,7 @@ function getUsers(): array {
 
 function generateToken(string $username): string {
     $ts = time();
-    $secret = $_ENV['APP_SECRET'] ?? 'fallback_secret';
+    $secret = dhsRequiredEnv('APP_SECRET');
     $sig = hash_hmac('sha256', $username . ':' . $ts, $secret);
     return base64_encode($username . ':' . $ts . ':' . $sig);
 }
@@ -54,9 +43,9 @@ function validateToken(string $token): ?string {
     $parts = explode(':', $decoded, 3);
     if (count($parts) !== 3) return null;
     [$username, $ts, $sig] = $parts;
-    $ttl = (int)($_ENV['TOKEN_TTL'] ?? 86400);
+    $ttl = (int)dhsEnvValue('TOKEN_TTL', '86400');
     if (time() - (int)$ts > $ttl) return null;
-    $secret = $_ENV['APP_SECRET'] ?? 'fallback_secret';
+    $secret = dhsRequiredEnv('APP_SECRET');
     $expected = hash_hmac('sha256', $username . ':' . $ts, $secret);
     if (!hash_equals($expected, $sig)) return null;
     return $username;

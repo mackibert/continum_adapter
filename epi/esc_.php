@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 1) . '/config/bootstrap.php';
 include '/home/adapter/crons/connect.php';
 require_once '/home/adapter/epi/nusoap/nusoap.php';
 
@@ -134,7 +135,7 @@ function broadmail_login()
 
     $mandatorId = 4055334030;
     $username = 'online@dhs-frankfurt.de';
-    $password = 'Haschen#NsF';
+    $password = dhsRequiredEnv('DHS_MIGRATED_EPI_ESC_PHP_348E9874_PASSWORD_1');
     
     //$session = $client->_call('login',array($mandatorId, $mandatorId, $mandatorId));
 

@@ -7,8 +7,8 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization');
 
-loadEnvFile('/data/app/vhosts/adapter/.env');
-loadEnvFile(__DIR__ . '/.env');
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
+dhsLoadRootEnv();
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
     http_response_code(204);
@@ -222,4 +222,3 @@ function loadEnvFile(string $path): void
         $_SERVER[$key] = $value;
     }
 }
-

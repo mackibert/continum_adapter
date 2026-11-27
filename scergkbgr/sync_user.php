@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__, 1) . '/config/bootstrap.php';
 
 error_reporting(E_ALL);
 ini_set('display_errors', '1');
@@ -10,12 +11,12 @@ ini_set('display_errors', '1');
 $host = 'localhost';
 $dbname = 'DHSADAPTER_STAGE';
 $user = 'DHSADAPTER_STAGE_dbu_2';
-$pass = 'Chah8Fei:nooKah%';
+$pass = dhsRequiredEnv('DHS_MIGRATED_SCERGKBGR_SYNC_USER_PHP_4B1D03BA_PASS_1');
 
 $sourceTable = '`mitgliederliste-137`';
 $targetTable = '`user`';
 
-$defaultTokenPassword = 'oxQWRtaW';
+$defaultTokenPassword = dhsRequiredEnv('DHS_MIGRATED_SCERGKBGR_SYNC_USER_PHP_4B1D03BA_DEFAULTTOKENPASSWORD_1');
 
 try {
     $pdo = new PDO(

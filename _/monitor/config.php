@@ -1,22 +1,23 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 
 return [
   'db_ionos' => [
-    'dsn'  => 'mysql:host=adapter.herzstiftung.de:24964;dbname=DHSADAPTER_TEST;charset=utf8mb4',
-    'user' => 'admin',
-    'pass' => '1303mack',
+    'dsn'  => dhsRequiredEnv('DHS_MIGRATED_MONITOR_CONFIG_PHP_F730CC07_DSN_1'),
+    'user' => dhsRequiredEnv('DHS_MIGRATED_MONITOR_CONFIG_PHP_F730CC07_USER_1'),
+    'pass' => dhsRequiredEnv('DHS_MIGRATED_MONITOR_CONFIG_PHP_F730CC07_PASS_1'),
   ],
   'db' => [
-    'dsn'  => 'mysql:host=localhost;dbname=DHSADAPTER_STAGE;charset=utf8mb4',
-    'user' => 'DHSADAPTER_STAGE_dbu_2',
-    'pass' => 'Chah8Fei:nooKah%',
+    'dsn'  => dhsRequiredEnv('DHS_MIGRATED_MONITOR_CONFIG_PHP_F730CC07_DSN_2'),
+    'user' => dhsRequiredEnv('DHS_MIGRATED_MONITOR_CONFIG_PHP_F730CC07_USER_2'),
+    'pass' => dhsRequiredEnv('DHS_MIGRATED_MONITOR_CONFIG_PHP_F730CC07_PASS_2'),
   ],
 
   // Einfacher Shared Secret Schutz für ingest + APIs
   // (alternativ: Basic Auth über Apache, wenn du das schon nutzt)
   //'api_key' => 'sk_' . bin2hex(random_bytes(32)),
-  'api_key' => 'CHANGE_ME_LONG_RANDOM',
+  'api_key' => dhsRequiredEnv('DHS_MIGRATED_MONITOR_CONFIG_PHP_F730CC07_API_KEY_1'),
 
   // Logs, die wir erlauben (Whitelist!)
   'log_paths' => [

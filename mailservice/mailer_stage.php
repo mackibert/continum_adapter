@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 1) . '/config/bootstrap.php';
 include '/data/app/paths.php';
 global $project_root;
 include $project_root .	'helper/mailfunctions.php';
@@ -56,8 +57,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
 
 
 $db_name = "DHSADAPTER_STAGE";
-$db_user = "DHSADAPTER_STAGE_dbu_2";
-$db_pass = "Chah8Fei:nooKah%";
+$db_user = dhsRequiredEnv('DHS_MIGRATED_MAILSERVICE_MAILER_STAGE_PHP_0EC3D296_DB_USER_1');
+$db_pass = dhsRequiredEnv('DHS_MIGRATED_MAILSERVICE_MAILER_STAGE_PHP_0EC3D296_DB_PASS_1');
 
 if (isset($_GET['ernie'])) {
     $sessionId = $_GET['ernie'];

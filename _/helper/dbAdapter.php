@@ -1,6 +1,6 @@
 <?php
 // DB-Zugang zentral aus der globalen .env (statt Hardcoding).
-require_once '/data/app/vhosts/adapter/_/topics/env_loader.php';
+require_once dirname(__DIR__) . '/topics/env_loader.php';
 loadEnv('/data/app/vhosts/adapter/.env');
 
 if (!isset($env)) {

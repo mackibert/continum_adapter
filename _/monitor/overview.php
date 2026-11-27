@@ -1,12 +1,13 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 $dsn  = 'mysql:host=localhost;dbname=DHSADAPTER_TEST;charset=utf8mb4';
 $user = 'admin';
-$pass = '1303mack';
+$pass = dhsRequiredEnv('DHS_MIGRATED_MONITOR_OVERVIEW_PHP_48C7476F_PASS_1');
 
 // Optional: simple key protection (?key=...)
 // $expectedKey = 'CHANGE_ME_LONG_RANDOM';

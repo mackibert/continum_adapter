@@ -1,51 +1,18 @@
 <?php
 /**
- * Konfiguration: .env-Parser, Datenbankverbindung, Session-Handling
+ * Konfiguration: Root-.env, Datenbankverbindung, Session-Handling
  */
+
+require_once dirname(__DIR__) . '/config/bootstrap.php';
 
 // Session starten
 session_start();
 
-// .env Datei parsen
-function loadEnv(string $path): array {
-    $env = [];
-    if (!file_exists($path)) {
-        die('<div style="color:red;font-family:sans-serif;padding:2rem;">Fehler: .env Datei nicht gefunden unter: ' . htmlspecialchars($path) . '</div>');
-    }
-    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    foreach ($lines as $line) {
-        $line = trim($line);
-        if ($line === '' || str_starts_with($line, '#')) {
-            continue;
-        }
-        if (strpos($line, '=') === false) {
-            continue;
-        }
-        [$key, $value] = explode('=', $line, 2);
-        $key = trim($key);
-        $value = trim($value);
-        // Anführungszeichen entfernen
-        if ((str_starts_with($value, '"') && str_ends_with($value, '"')) ||
-            (str_starts_with($value, "'") && str_ends_with($value, "'"))) {
-            $value = substr($value, 1, -1);
-        }
-        $env[$key] = $value;
-    }
-    return $env;
-}
-
-// .env laden — zentrale .env (Basis) + lokale .env (Override, gewinnt)
-$centralEnvPath = '/data/app/vhosts/adapter/.env';
-$localEnvPath   = __DIR__ . '/.env';
-$env = array_merge(
-    file_exists($centralEnvPath) ? loadEnv($centralEnvPath) : [],
-    file_exists($localEnvPath)   ? loadEnv($localEnvPath)   : []
-);
+dhsLoadRootEnv();
 
 // Hilfsfunktion für Umgebungsvariablen
 function env(string $key, string $default = ''): string {
-    global $env;
-    return $env[$key] ?? $default;
+    return dhsEnvValue($key, $default) ?? $default;
 }
 
 // Datenbankverbindung herstellen

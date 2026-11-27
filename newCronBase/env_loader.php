@@ -26,6 +26,7 @@
  */
 
 declare(strict_types=1);
+require_once dirname(__DIR__) . '/config/bootstrap.php';
 
 /**
  * Lädt eine .env-Datei und gibt alle Key-Value-Paare zurück.
@@ -33,59 +34,7 @@ declare(strict_types=1);
  */
 function loadEnv(string $envPath): array
 {
-    static $cache = [];
-
-    $realPath = realpath($envPath);
-    if ($realPath === false || !is_file($realPath)) {
-        // Kein hard fail — erlaubt Deployment ohne .env (Fallback auf System-Env)
-        error_log("[env_loader] .env nicht gefunden: {$envPath}");
-        return [];
-    }
-
-    if (isset($cache[$realPath])) {
-        return $cache[$realPath];
-    }
-
-    $config = [];
-    $lines  = file($realPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-
-    foreach ($lines as $line) {
-        $line = trim($line);
-
-        // Kommentare und leere Zeilen überspringen
-        if ($line === '' || $line[0] === '#') {
-            continue;
-        }
-
-        // Nur Zeilen mit "=" verarbeiten
-        if (!str_contains($line, '=')) {
-            continue;
-        }
-
-        [$key, $value] = explode('=', $line, 2);
-        $key   = trim($key);
-        $value = trim($value);
-
-        // Optionale Anführungszeichen entfernen
-        if (strlen($value) >= 2) {
-            $first = $value[0];
-            $last  = $value[-1];
-            if (($first === '"' && $last === '"') || ($first === "'" && $last === "'")) {
-                $value = substr($value, 1, -1);
-            }
-        }
-
-        $config[$key] = $value;
-
-        // Nur setzen, wenn nicht schon als System-Env vorhanden (System-Env hat Vorrang)
-        if (getenv($key) === false) {
-            putenv("{$key}={$value}");
-            $_ENV[$key] = $value;
-        }
-    }
-
-    $cache[$realPath] = $config;
-    return $config;
+    return dhsLoadRootEnv();
 }
 
 /**
@@ -94,27 +43,7 @@ function loadEnv(string $envPath): array
  */
 function dhsEnv(): array
 {
-    static $loaded = null;
-
-    if ($loaded !== null) {
-        return $loaded;
-    }
-
-    $candidates = [
-        '/data/app/vhosts/adapter/_/topics/.env',
-        __DIR__ . '/.env',
-        dirname(__DIR__) . '/.env',
-    ];
-
-    foreach ($candidates as $path) {
-        if (file_exists($path)) {
-            $loaded = loadEnv($path);
-            return $loaded;
-        }
-    }
-
-    $loaded = [];
-    return $loaded;
+    return dhsLoadRootEnv();
 }
 
 /**

@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 //echo $_SERVER['HTTP_ORIGIN'];
 if (isset($_SERVER['HTTP_ORIGIN'])) {
     header("Access-Control-Allow-Origin: {$_SERVER['HTTP_ORIGIN']}");
@@ -86,7 +87,7 @@ foreach ($db->query($sql) as $row) {
     if (isset($create)) {
 
         $tempid = $row['id'] * 100 + 1;
-        $token = "oxQWRtaW";
+        $token = dhsRequiredEnv('DHS_MIGRATED_EXPORT_NAV_D_TT_8976345_FRB_PHP_BEC239E2_TOKEN_1');
         $createSQL = ("insert into user (id, firstname, lastname, street, zipcode, city, email, access_token, onetimetoken, password, salutation, username, userid, status) values (" . $tempid . ",'" . $row['first_name'] . "', '" . $row['last_name'] . "', '" . $row['address'] . "', '" . $row['post_code'] . "', '" . $row['city'] . "',  '" . $row['email'] . "',  '" . $token . "',  '" . $token . "', '" . $token . "', '" . $row['salutation'] . "', '" . $row['email'] . "', '" . $row['email'] . "', 'Created by php helper for transaction " . $frb . "')");
         echo $createSQL;
 

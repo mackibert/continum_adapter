@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+require_once dirname(__DIR__, 3) . '/config/bootstrap.php';
 
 /** Neuer Server: empfängt Aktionspartner-JSON und synchronisiert die lokale ap-Tabelle. */
 const LOCAL_ENV_FILE = '/data/app/vhosts/adapter/.env';
@@ -121,7 +122,7 @@ try {
     $startedAt = microtime(true);
     debugLog('Start. Methode=' . ($_SERVER['REQUEST_METHOD'] ?? 'CLI'));
 //    $expectedToken = getenv('BEAUFTRAGTE_SYNC_TOKEN') ?: configValue(loadEnvFile(LOCAL_ENV_FILE), ['BEAUFTRAGTE_SYNC_TOKEN']);
-    $expectedToken = 'sz6v6z545er6vz4c46v46h5bzh45chz536vujn67ub4567v';
+    $expectedToken = dhsRequiredEnv('DHS_MIGRATED_TOPICS_EVENTS_RECEIVE_AKTIONSPARTNER_PHP_A59B45F1_EXPECTEDTOKEN_1');
 
     $givenToken = $_SERVER['HTTP_X_SYNC_TOKEN'] ?? '';
     debugLog('Tokenprüfung gestartet. Token vorhanden=' . ($givenToken !== '' ? 'ja' : 'nein'));

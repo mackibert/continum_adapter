@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 1) . '/config/bootstrap.php';
 
 // Definiere erlaubte Origins für CORS-Sicherheit
 $allowed_origins = [
@@ -91,8 +92,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 // Umgebungsvariablen laden
 $db_address = "app01-live";
 $db_name    = "DHSADAPTER_DEV";
-$db_user    = "DHSADAPTER_DEV_dbu_3";
-$db_pass    = "Woh[m4aeMeegooqu";
+$db_user    = dhsRequiredEnv('DHS_MIGRATED_MAILSERVICE_MAILER_DEV_PHP_97B8EC3B_DB_USER_1');
+$db_pass    = dhsRequiredEnv('DHS_MIGRATED_MAILSERVICE_MAILER_DEV_PHP_97B8EC3B_DB_PASS_1');
 $port       = 3306;
 
 $position = 0;

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 
 /**
  * CLI Heartbeat writer
@@ -32,7 +33,7 @@ $message     = $message === null ? null : mb_substr((string)$message, 0, 1024);
 
 $dsn  = 'mysql:host=localhost;dbname=DHSADAPTER_TEST;charset=utf8mb4';
 $user = 'admin';
-$pass = '1303mack';
+$pass = dhsRequiredEnv('DHS_MIGRATED_MONITOR_HEARTBEAT_PHP_421FD083_PASS_1');
 
 try {
   $pdo = new PDO($dsn, $user, $pass, [

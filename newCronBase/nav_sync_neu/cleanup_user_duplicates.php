@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 /******************************************************
  * Dubletten-Bereinigung in Tabelle `user`
  *
@@ -14,14 +15,14 @@
 // === Konfiguration ======================================================
 $DB_HOST = 'localhost';
 $DB_NAME = 'DHSADAPTER_TEST';
-$DB_USER = 'admin';
-$DB_PASS = '1303mack';
+$DB_USER = dhsRequiredEnv('DHS_MIGRATED_NEWCRONBASE_NAV_SYNC_NEU_CLEANUP_USER_DUPLICATES_PHP_75AE707D_DB_USER_1');
+$DB_PASS = dhsRequiredEnv('DHS_MIGRATED_NEWCRONBASE_NAV_SYNC_NEU_CLEANUP_USER_DUPLICATES_PHP_75AE707D_DB_PASS_1');
 $DB_CHARSET = 'utf8mb4';
 
 $TABLE_USER = 'user';
 $TABLE_USER_HISTORY = 'user_history';
 
-$STANDARD_PASSWORD = 'oxQWRtaW';
+$STANDARD_PASSWORD = dhsRequiredEnv('DHS_MIGRATED_NEWCRONBASE_NAV_SYNC_NEU_CLEANUP_USER_DUPLICATES_PHP_75AE707D_STANDARD_PASSWORD_1');
 
 // =======================================================================
 

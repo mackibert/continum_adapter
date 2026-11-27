@@ -1,10 +1,11 @@
 <?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 //require '/data/app/vhosts/adapter/mailservice/mailerLib.php';
                                               // Mailproperties
 $mailhost = 'wp1015006.mailout.server-he.de'; // Set the SMTP server to send through
-$mailuser = 'wp1015006-infodhs';
+$mailuser = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_ADAPTER_PHP_08C82E2D_MAILUSER_1');
 
-$mailpassword = '2BQ%LJBmk#p=g!HuQ4Vp'; // SMTP password
+$mailpassword = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_ADAPTER_PHP_08C82E2D_MAILPASSWORD_1'); // SMTP password
 $mailsendfrom = "info@herzstiftung.de";
 
 //$dbAdapter = mysqli_connect("localhost", "admin", "1303mack", "DHSADAPTER_TEST");
@@ -15,8 +16,8 @@ if (! $dbAdapter) {
     exit("Verbindungsfehler: " . mysqli_connect_error());
 }
 
-$mail_user     = 'info@dhs-frankfurt.de';
-$mail_password = 'pyqde3-gYtzon-zohtig1';
+$mail_user     = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_ADAPTER_PHP_08C82E2D_MAIL_USER_1');
+$mail_password = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_ADAPTER_PHP_08C82E2D_MAIL_PASSWORD_1');
 
 function createUserHistory($email, $action, $activity)
 {

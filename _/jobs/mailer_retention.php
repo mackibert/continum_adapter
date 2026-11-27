@@ -20,7 +20,7 @@ declare(strict_types=1);
  *                           [--body-days=90] [--delete-days=365] [--batch=2000]
  */
 
-require_once '/data/app/vhosts/adapter/_/topics/env_loader.php';
+require_once dirname(__DIR__) . '/topics/env_loader.php';
 $cfg = loadEnv('/data/app/vhosts/adapter/.env');
 
 // ── Parameter (CLI überschreibt .env überschreibt Default) ─────────────────────

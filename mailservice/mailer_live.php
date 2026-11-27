@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 1) . '/config/bootstrap.php';
 include '/data/app/paths.php';
 global $project_root;
 
@@ -65,8 +66,8 @@ if (isset($_SERVER['HTTP_REFERER'])) {
 }
 
 $db_name = "BB_STAGE";
-$db_user = "admin";
-$db_pass = "1303mack";
+$db_user = dhsRequiredEnv('DHS_MIGRATED_MAILSERVICE_MAILER_LIVE_PHP_4C47F351_DB_USER_1');
+$db_pass = dhsRequiredEnv('DHS_MIGRATED_MAILSERVICE_MAILER_LIVE_PHP_4C47F351_DB_PASS_1');
 
 if (isset($_GET['ernie'])) {
     $sessionId = $_GET['ernie'];

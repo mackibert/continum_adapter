@@ -1,19 +1,21 @@
 <?php
+require_once __DIR__ . '/config/bootstrap.php';
+
 // =========================
 // DB KONFIGURATION
 // =========================
 $db = [
-  'host' => 'localhost',
-  'db'   => 'DHSADAPTER_STAGE',
-  'user' => 'DHSADAPTER_STAGE_dbu_2',
-  'pass' => 'Chah8Fei:nooKah%',
-  'charset' => 'utf8mb4',
+  'host' => dhsRequiredEnv('APP_DB_HOST'),
+  'db'   => dhsRequiredEnv('APP_DB_NAME'),
+  'user' => dhsRequiredEnv('APP_DB_USER'),
+  'pass' => dhsRequiredEnv('APP_DB_PASS'),
+  'charset' => dhsEnvValue('APP_DB_CHARSET', 'utf8mb4'),
 ];
 
 $config = [
-  'host' => 'localhost',
-  'db'   => 'DHSADAPTER_STAGE',
-  'user' => 'DHSADAPTER_STAGE_dbu_2',
-  'pass' => 'Chah8Fei:nooKah%',
-  'charset' => 'utf8mb4',
+  'host' => dhsRequiredEnv('APP_DB_HOST'),
+  'db'   => dhsRequiredEnv('APP_DB_NAME'),
+  'user' => dhsRequiredEnv('APP_DB_USER'),
+  'pass' => dhsRequiredEnv('APP_DB_PASS'),
+  'charset' => dhsEnvValue('APP_DB_CHARSET', 'utf8mb4'),
 ];

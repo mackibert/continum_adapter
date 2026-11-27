@@ -1,15 +1,16 @@
 <?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 if (1 == 1) {
                                                       // Mailproperties
     $mailhost     = 'wp1015006.mailout.server-he.de'; // Set the SMTP server to send through
-    $mailuser     = 'wp1015006-infodhs';
-    $mailpassword = '2BQ%LJBmk#p=g!HuQ4Vp'; // SMTP password
+    $mailuser     = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_STAGE_PHP_7B5319CC_MAILUSER_1');
+    $mailpassword = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_STAGE_PHP_7B5319CC_MAILPASSWORD_1'); // SMTP password
     $mailsendfrom = "info@herzstiftung.de";
 
                                                            // Mailproperties DSHF
     $mailhost_DSHF     = 'wp1015006.mailout.server-he.de'; // Set the SMTP server to send through
-    $mailuser_DSHF     = 'wp1015006-infodshf';
-    $mailpassword_DSHF = 'tyhdyt-hUdcy0-fipquh'; // SMTP password
+    $mailuser_DSHF     = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_STAGE_PHP_7B5319CC_MAILUSER_DSHF_1');
+    $mailpassword_DSHF = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_STAGE_PHP_7B5319CC_MAILPASSWORD_DSHF_1'); // SMTP password
     $mailsendfrom_DSHF = "info@dshf.de";
 }
 
@@ -38,8 +39,8 @@ if (! $dbNav) {
     exit("Verbindungsfehler: " . mysqli_connect_error());
 }
 
-$mail_user     = 'info@dhs-frankfurt.de';
-$mail_password = 'pyqde3-gYtzon-zohtig1';
+$mail_user     = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_STAGE_PHP_7B5319CC_MAIL_USER_1');
+$mail_password = dhsRequiredEnv('DHS_MIGRATED_HELPER_CONNECT_STAGE_PHP_7B5319CC_MAIL_PASSWORD_1');
 
 function mailTo($to, $subject, $body)
 {

@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 
 // Definiere erlaubte Origins für CORS-Sicherheit
 $allowed_origins = [
@@ -115,13 +116,13 @@ $log .= "DB: " . $db_name . "\n";
 
 /*
 $db_address = "87.106.153.72";
-$db_user    = "admin";
-$db_pass    = "1303mack";
+$db_user    = dhsRequiredEnv('DHS_MIGRATED_BA_BABASKET_PHP_EE1452D5_DB_USER_1');
+$db_pass    = dhsRequiredEnv('DHS_MIGRATED_BA_BABASKET_PHP_EE1452D5_DB_PASS_1');
 $port	    = 24964;
 */
 $db_address = "app01-live";
-$db_user    = "DHSADAPTER_STAGE_dbu_2";
-$db_pass    = "Chah8Fei:nooKah%";
+$db_user    = dhsRequiredEnv('DHS_MIGRATED_BA_BABASKET_PHP_EE1452D5_DB_USER_2');
+$db_pass    = dhsRequiredEnv('DHS_MIGRATED_BA_BABASKET_PHP_EE1452D5_DB_PASS_2');
 $port       = 3306;
 
 $mysqli = new mysqli($db_address, $db_user, $db_pass, $db_name, $port);

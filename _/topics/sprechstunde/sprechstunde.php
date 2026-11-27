@@ -15,7 +15,7 @@ include $project_root .	'helper/dbAdapter.php';
 require_once '/data/app/vhosts/adapter/mailservice/mailerLib.php';
 
 // Zentrale Konfiguration aus der globalen .env (statt Hardcoding)
-require_once '/data/app/vhosts/adapter/_/topics/env_loader.php';
+require_once dirname(__DIR__) . '/env_loader.php';
 $cfg = loadEnv('/data/app/vhosts/adapter/.env');
 
 ini_set('display_errors', '1');

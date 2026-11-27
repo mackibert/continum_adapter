@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/config/bootstrap.php';
 /**
  * Migration: mitgliederliste-{$mitglVersion} + user  ->  tempuser
  *
@@ -18,8 +19,8 @@
 // -----------------------------------------------------------------------------
 $dbHost = 'app01-live';
 $dbName = 'DHSADAPTER_STAGE';
-$dbUser = 'DHSADAPTER_STAGE_dbu_2';
-$dbPass = 'Chah8Fei:nooKah%';
+$dbUser = dhsRequiredEnv('DHS_MIGRATED_SYNC_USER_SHORT_PHP_64FBE1CD_DBUSER_1');
+$dbPass = dhsRequiredEnv('DHS_MIGRATED_SYNC_USER_SHORT_PHP_64FBE1CD_DBPASS_1');
 
 $versionFile = __DIR__ . '/version.php';
 if (!file_exists($versionFile)) {

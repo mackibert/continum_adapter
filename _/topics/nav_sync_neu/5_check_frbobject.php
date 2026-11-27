@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 3) . '/config/bootstrap.php';
 /**
  * check_frbobject + Konsistenz-Abgleich gegen mitgliederliste-{version}
  *
@@ -29,8 +30,8 @@
 // -----------------------------------------------------------------------------
 $dbHost = 'app01-live';
 $dbName = 'DHSADAPTER_STAGE';
-$dbUser = 'DHSADAPTER_STAGE_dbu_2';
-$dbPass = 'Chah8Fei:nooKah%';
+$dbUser = dhsRequiredEnv('DHS_MIGRATED_TOPICS_NAV_SYNC_NEU_5_CHECK_FRBOBJECT_PHP_2604FC76_DBUSER_1');
+$dbPass = dhsRequiredEnv('DHS_MIGRATED_TOPICS_NAV_SYNC_NEU_5_CHECK_FRBOBJECT_PHP_2604FC76_DBPASS_1');
 
 $versionFile = __DIR__ . '/version.php';
 if (!file_exists($versionFile)) {

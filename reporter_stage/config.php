@@ -63,51 +63,12 @@ if (!empty($_SESSION['admin_logged_in']) && empty($_SESSION['login_time'])) {
 
 }
 
-// .env Datei parsen
-function loadEnv(string $path): array {
-    $env = [];
-    if (!file_exists($path)) {
-        if (defined('DHS_API_REQUEST') && DHS_API_REQUEST) throw new RuntimeException('API configuration missing');
-        die('<div style="color:red;font-family:sans-serif;padding:2rem;">Fehler: .env Datei nicht gefunden unter: ' . htmlspecialchars($path) . '</div>');
-    }
-    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    foreach ($lines as $line) {
-        $line = trim($line);
-        if ($line === '' || str_starts_with($line, '#')) {
-            continue;
-        }
-        if (strpos($line, '=') === false) {
-            continue;
-        }
-        [$key, $value] = explode('=', $line, 2);
-        $key = trim($key);
-        $value = trim($value);
-        // Anführungszeichen entfernen
-        if ((str_starts_with($value, '"') && str_ends_with($value, '"')) ||
-            (str_starts_with($value, "'") && str_ends_with($value, "'"))) {
-            $value = substr($value, 1, -1);
-        }
-        $env[$key] = $value;
-    }
-    return $env;
-}
-
-// .env laden — lokale .env als Basis, zentrale .env (parent) überschreibt bei Konflikten.
-// Schlüssel die nur lokal definiert sind (z.B. CRON_LOG_DIR) bleiben erhalten.
-$parentEnvPath = dirname(__DIR__) . '/.env';
-$localEnvPath  = __DIR__ . '/.env';
-if (file_exists($parentEnvPath) && file_exists($localEnvPath)) {
-    $env = array_merge(loadEnv($localEnvPath), loadEnv($parentEnvPath));
-} elseif (file_exists($parentEnvPath)) {
-    $env = loadEnv($parentEnvPath);
-} else {
-    $env = loadEnv($localEnvPath);
-}
+require_once dirname(__DIR__) . '/config/bootstrap.php';
+dhsLoadRootEnv();
 
 // Hilfsfunktion für Umgebungsvariablen
 function env(string $key, string $default = ''): string {
-    global $env;
-    return $env[$key] ?? $default;
+    return dhsEnvValue($key, $default) ?? $default;
 }
 
 function defaultMemberCredential(): string {

@@ -7,8 +7,8 @@
 declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 
-loadEnvFile('/data/app/vhosts/adapter/.env');
-loadEnvFile(__DIR__ . '/.env');
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
+dhsLoadRootEnv();
 
 $host = getenv('DHS_DB_HOST') ?: '127.0.0.1';
 $port = getenv('DHS_DB_PORT') ?: '3306';

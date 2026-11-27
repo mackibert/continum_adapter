@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 if (isset($_SERVER['HTTP_ORIGIN'])) {
     header("Access-Control-Allow-Origin: {$_SERVER['HTTP_ORIGIN']}");
     header('Access-Control-Allow-Credentials: true');
@@ -30,7 +31,7 @@ $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 // --- API-Konfiguration ---
 $url  = "https://api.fundraisingbox.com/v1/transactions.json?criteria[token]=" . $tid;
-$auth = "bHpzcWhkeG53ZTE2ajV4NHNzNGNmN3JlZm1nNGk0ZGw6WA=="; // Base64-codierter API-Key
+$auth = dhsRequiredEnv('DHS_MIGRATED_CRONS_TCHECK_TRANSACTION_PHP_4F747F76_AUTH_1'); // Base64-codierter API-Key
 
 // --- API-Aufruf ---
 $ch = curl_init();

@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 include '/home/paths.php';
 global $project_root;
 include $project_root .	'helper/connect.php';
@@ -67,13 +68,13 @@ if (isset($_SERVER['HTTP_REFERER'])) {
     }
 }
 
-$db_user = "admin";
-$db_pass = "1303mack";
+$db_user = dhsRequiredEnv('DHS_MIGRATED_HELPER_MAILER_PHP_B7B4A430_DB_USER_1');
+$db_pass = dhsRequiredEnv('DHS_MIGRATED_HELPER_MAILER_PHP_B7B4A430_DB_PASS_1');
 
 $db_address = "app01-live";
-$db_user    = "DHSADAPTER_STAGE_dbu_2";
+$db_user    = dhsRequiredEnv('DHS_MIGRATED_HELPER_MAILER_PHP_B7B4A430_DB_USER_2');
 $db_name    = "DHSADAPTER_STAGE";
-$db_pass    = "Chah8Fei:nooKah%";
+$db_pass    = dhsRequiredEnv('DHS_MIGRATED_HELPER_MAILER_PHP_B7B4A430_DB_PASS_2');
 $port       = 3306;
 
 //$mysqli = new mysqli($db_address, $db_user, $db_pass, $db_name);

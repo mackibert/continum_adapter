@@ -1,5 +1,6 @@
 #!/usr/bin/env php
 <?php
+require_once dirname(__DIR__, 2) . '/config/bootstrap.php';
 /**
  * copy_user.php
  *
@@ -14,8 +15,8 @@
 
 $DB_HOST = '127.0.0.1';
 $DB_NAME = 'DHSADAPTER_TEST';
-$DB_USER = 'admin';
-$DB_PASS = '1303mack';
+$DB_USER = dhsRequiredEnv('DHS_MIGRATED_TOOLS_USERCOPY_PHP_0654368E_DB_USER_1');
+$DB_PASS = dhsRequiredEnv('DHS_MIGRATED_TOOLS_USERCOPY_PHP_0654368E_DB_PASS_1');
 $DB_CHARSET = 'utf8mb4';
 
 $SOURCE_TABLE = 'user_last';
