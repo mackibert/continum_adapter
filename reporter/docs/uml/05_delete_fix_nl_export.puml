@@ -1,0 +1,130 @@
+'==============================================================
+' DHS Admin-Backend — Löschung, Fix, NL-Reset, Export
+' Endpunkte: delete, fix_member, nl_reset, export
+'==============================================================
+
+@startuml delete
+title POST ?action=delete
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+database "DB\n(user)" as DB
+participant "SmtpMailer" as M
+
+A -> R : POST ?action=delete\n(uid, csrf_token)
+R -> R : verifyCsrf()
+R -> R : canDelete()
+
+alt CSRF-Fehler oder keine Berechtigung
+    R --> A : Flash "keine Berechtigung"\nredirect → ?action=list
+end
+
+R -> DB : SELECT * FROM user WHERE uid = ?
+DB --> R : user
+
+alt nicht gefunden
+    R --> A : Flash "nicht gefunden"\nredirect → ?action=list
+end
+
+alt protected_user gesetzt
+    R --> A : Flash "geschütztes Mitglied"\nredirect → ?action=view
+end
+
+R -> DB : DELETE FROM user WHERE uid = ?
+R -> M  : sendNotification("Mitglied gelöscht",\n{UID, ID, Name, E-Mail})
+R --> A : Flash "gelöscht"\nredirect → ?action=list
+
+@enduml
+
+
+@startuml fix_member
+title POST ?action=fix_member
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+database "DB\n(user)" as DB
+
+A -> R : POST ?action=fix_member\n(uid, csrf_token)
+R -> R : verifyCsrf()
+R -> DB : SELECT * FROM user WHERE uid = ?
+DB --> R : user
+
+alt nicht gefunden
+    R --> A : redirect → ?action=list
+end
+
+opt uid <= 0
+    R -> R : firstFreeUid(db)
+    R -> DB : UPDATE user SET uid = firstFreeUid
+end
+
+opt access_token oder onetimetoken ≠ DEFAULT_MEMBER_CREDENTIAL
+    R -> DB : UPDATE user SET\naccess_token = DEFAULT_MEMBER_CREDENTIAL,\nonetimetoken = DEFAULT_MEMBER_CREDENTIAL
+end
+
+opt username oder userid ≠ email
+    R -> DB : UPDATE user SET\nusername = email, userid = email
+end
+
+R --> A : Flash "Korrekturen angewendet"\nredirect → ?action=view
+
+@enduml
+
+
+@startuml nl_reset
+title POST ?action=nl_reset
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+database "DB\n(user, newsletter)" as DB
+
+A -> R : POST ?action=nl_reset\n(uid, csrf_token)
+R -> R : verifyCsrf()
+R -> R : canDelete()
+
+alt keine Berechtigung
+    R --> A : Flash "keine Berechtigung"\nredirect → ?action=list
+end
+
+R -> DB : SELECT uid,id,email FROM user WHERE uid = ?
+DB --> R : user
+
+alt nicht gefunden
+    R --> A : Flash "nicht gefunden"\nredirect → ?action=list
+end
+
+R -> DB : DELETE FROM newsletter WHERE email = ?
+DB --> R : deleted count
+
+R --> A : Flash "NL-Sperre zurückgesetzt (n Einträge)"\nredirect → ?action=view
+
+@enduml
+
+
+@startuml export
+title GET ?action=export[&q=...]
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+database "DB\n(user)" as DB
+participant "SmtpMailer" as M
+
+A -> R : GET ?action=export
+R -> R : isAdmin()
+
+alt kein Admin
+    R --> A : 403 Zugriff verweigert
+end
+
+alt q gesetzt (gefiltert)
+    R -> DB : SELECT * FROM user\nWHERE firstname|lastname|email LIKE %q%\nORDER BY timestamp DESC
+else alle Datensätze
+    R -> DB : SELECT * FROM user\nORDER BY timestamp DESC
+end
+DB --> R : rows (stream)
+
+R --> A : CSV-Stream\n(BOM + Semikolon-Trenner)\nContent-Disposition: attachment
+
+R -> M : sendNotification("CSV-Export",\n{Suchbegriff, Zeitpunkt})
+
+@enduml

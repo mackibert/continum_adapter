@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHS Admin-Backend — Benutzerdokumentation</title>
+<style>
+  :root {
+    --blue:    #1e40af;
+    --blue-lt: #eff6ff;
+    --border:  #e5e7eb;
+    --text:    #1f2937;
+    --muted:   #6b7280;
+    --bg:      #f9fafb;
+    --white:   #ffffff;
+    --green:   #065f46;
+    --green-lt:#d1fae5;
+    --red:     #991b1b;
+    --red-lt:  #fee2e2;
+    --yellow:  #92400e;
+    --yellow-lt:#fef3c7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  /* Layout */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 2rem 0 2rem;
+  }
+  .sidebar-brand {
+    padding: 0 1.5rem 1.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--blue);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  .sidebar-brand span { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .sidebar nav a {
+    display: block;
+    padding: 0.45rem 1.5rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    border-left: 3px solid transparent;
+    transition: all 0.12s;
+  }
+  .sidebar nav a:hover { color: var(--blue); background: var(--blue-lt); border-left-color: var(--blue); }
+  .sidebar nav .section-label {
+    padding: 1rem 1.5rem 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  /* Main */
+  .main { flex: 1; min-width: 0; padding: 3rem 4rem; max-width: 960px; }
+
+  /* Typography */
+  h1 { font-size: 2rem; font-weight: 800; color: var(--blue); margin-bottom: 0.5rem; }
+  h2 { font-size: 1.4rem; font-weight: 700; color: var(--text); margin: 3rem 0 1rem;
+       padding-bottom: 0.5rem; border-bottom: 2px solid var(--blue-lt); }
+  h3 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 2rem 0 0.6rem; }
+  h4 { font-size: 0.93rem; font-weight: 700; color: var(--muted); margin: 1.5rem 0 0.4rem;
+       text-transform: uppercase; letter-spacing: 0.04em; }
+  p  { margin-bottom: 0.8rem; }
+  ul, ol { margin: 0.5rem 0 0.8rem 1.4rem; }
+  li { margin-bottom: 0.3rem; }
+  strong { font-weight: 600; }
+  code {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1em 0.45em;
+    font-size: 0.88em;
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    color: var(--blue);
+  }
+
+  /* Screenshot placeholder */
+  .screenshot {
+    width: 100%;
+    background: #f1f5f9;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin: 1.2rem 0;
+    padding: 2.5rem 1rem;
+  }
+  .screenshot svg { opacity: 0.4; }
+  .screenshot img { width: 100%; border-radius: 8px; display: block; }
+
+  /* Badges / Chips */
+  .badge {
+    display: inline-block;
+    padding: 0.2em 0.65em;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .badge-blue   { background: var(--blue-lt);   color: var(--blue); }
+  .badge-green  { background: var(--green-lt);  color: var(--green); }
+  .badge-red    { background: var(--red-lt);    color: var(--red); }
+  .badge-yellow { background: var(--yellow-lt); color: var(--yellow); }
+
+  /* Info boxes */
+  .box {
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.92rem;
+    display: flex;
+    gap: 0.75rem;
+  }
+  .box-icon { flex-shrink: 0; font-size: 1.15rem; line-height: 1.5; }
+  .box-info   { background: var(--blue-lt);   border-left: 4px solid var(--blue); }
+  .box-tip    { background: var(--green-lt);  border-left: 4px solid #059669; }
+  .box-warn   { background: var(--yellow-lt); border-left: 4px solid #d97706; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+  th { text-align: left; padding: 0.5rem 0.75rem; background: #f8fafc;
+       border-bottom: 2px solid var(--border); font-weight: 600; font-size: 0.82rem;
+       text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafafa; }
+
+  /* Step list */
+  .steps { counter-reset: step; list-style: none; margin: 0.5rem 0 1rem; padding: 0; }
+  .steps li { counter-increment: step; padding: 0.6rem 0 0.6rem 2.8rem; position: relative; border-bottom: 1px solid var(--border); }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0.55rem;
+    width: 1.8rem; height: 1.8rem;
+    background: var(--blue); color: white;
+    border-radius: 50%; font-size: 0.8rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Field list */
+  .field-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+  .field-list li { padding: 0.4rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.5rem; align-items: baseline; }
+  .field-list li:last-child { border-bottom: none; }
+  .field-name { font-weight: 600; min-width: 160px; flex-shrink: 0; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+    color: white;
+    border-radius: 14px;
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .hero h1 { color: white; font-size: 1.8rem; }
+  .hero p  { color: rgba(255,255,255,0.8); margin-bottom: 0; }
+
+  /* Section anchor offset */
+  [id] { scroll-margin-top: 1.5rem; }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { padding: 2rem 1.5rem; }
+  }
+
+  @media print {
+    .sidebar { display: none; }
+    .main { max-width: 100%; padding: 1rem; }
+    h2 { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ─── Sidebar ──────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    DHS Admin-Backend
+    <span>Benutzerdokumentation</span>
+  </div>
+  <nav>
+    <div class="section-label">Einführung</div>
+    <a href="#ueberblick">Überblick</a>
+    <a href="#login">Anmelden &amp; Abmelden</a>
+
+    <div class="section-label">Funktionen</div>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#benutzerliste">Benutzerliste</a>
+    <a href="#suche">Suche</a>
+    <a href="#benutzer-anzeigen">Benutzer anzeigen</a>
+    <a href="#neuer-benutzer">Neuer Benutzer</a>
+    <a href="#benutzer-bearbeiten">Benutzer bearbeiten</a>
+    <a href="#benutzer-loeschen">Benutzer löschen</a>
+    <a href="#nl-sperre">NL-Sperre zurücksetzen</a>
+    <a href="#export">CSV-Export</a>
+
+    <div class="section-label">Referenz</div>
+    <a href="#felder">Feldreferenz</a>
+    <a href="#hinweise">Hinweise &amp; Sicherheit</a>
+  </nav>
+</aside>
+
+<!-- ─── Main ─────────────────────────────────────── -->
+<main class="main">
+
+  <div class="hero">
+    <h1>DHS Admin-Backend</h1>
+    <p>Benutzerdokumentation &mdash; Stand April 2026</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="ueberblick">Überblick</h2>
+
+  <p>Das DHS Admin-Backend ist ein webbasiertes Verwaltungswerkzeug für die Benutzerdatenbank des DHS-Systems. Es ermöglicht autorisierten Administratoren das Anlegen, Bearbeiten, Suchen und Löschen von Benutzerkonten sowie die Verwaltung von Newsletter-Sperren und den Export von Benutzerdaten.</p>
+
+  <h3>Systemvoraussetzungen</h3>
+  <ul>
+    <li>Aktueller Webbrowser (Chrome, Firefox, Edge, Safari)</li>
+    <li>Zugangsdaten (Administrator-Passwort)</li>
+    <li>Netzwerkzugang zum Hosting-Server</li>
+  </ul>
+
+  <h3>Wichtigste Funktionen auf einen Blick</h3>
+  <table>
+    <thead><tr><th>Funktion</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Benutzerliste</strong></td><td>Alle Benutzer paginiert und sortierbar anzeigen</td></tr>
+      <tr><td><strong>Suche</strong></td><td>Volltextsuche über alle relevanten Felder</td></tr>
+      <tr><td><strong>Neuer Benutzer</strong></td><td>Benutzer anlegen mit Normal- oder Experte-Modus</td></tr>
+      <tr><td><strong>Bearbeiten</strong></td><td>Alle Benutzerdaten nachträglich ändern</td></tr>
+      <tr><td><strong>Benutzerdetails</strong></td><td>Vollansicht inkl. Bestellungen und NL-Sperren</td></tr>
+      <tr><td><strong>NL-Sperre</strong></td><td>Newsletter-Sperren für eine E-Mail-Adresse löschen</td></tr>
+      <tr><td><strong>CSV-Export</strong></td><td>Benutzerdaten als Excel-kompatible CSV-Datei exportieren</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="login">Anmelden &amp; Abmelden</h2>
+
+  <h3>Anmelden</h3>
+  <ol class="steps">
+    <li>Die URL des Admin-Backends im Browser aufrufen.</li>
+    <li>Das Administrator-Passwort in das Passwortfeld eingeben.</li>
+    <li>Auf <strong>Anmelden</strong> klicken.</li>
+  </ol>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: Login-Seite
+  </div>
+
+  <div class="box box-warn">
+    <span class="box-icon">⚠️</span>
+    <div>Bei drei aufeinanderfolgenden Fehlversuchen wird die Session gesperrt. Seite neu laden und erneut versuchen.</div>
+  </div>
+
+  <h3>Abmelden</h3>
+  <p>Oben rechts in der Navigation auf <strong>Abmelden</strong> klicken. Die Session wird sofort beendet und der Browser auf die Login-Seite weitergeleitet.</p>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="dashboard">Dashboard</h2>
+
+  <p>Das Dashboard ist die Startseite nach dem Login und gibt einen schnellen Überblick über aktuelle Aktivitäten.</p>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: Dashboard
+  </div>
+
+  <h3>Angezeigte Informationen</h3>
+  <table>
+    <thead><tr><th>Kachel / Bereich</th><th>Inhalt</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Heute registriert</strong></td><td>Anzahl der Benutzer, die am heutigen Tag angelegt wurden</td></tr>
+      <tr><td><strong>Zuletzt registriert</strong></td><td>Tabelle der 10 zuletzt angelegten Benutzer mit direktem Link zur Detailansicht</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="benutzerliste">Benutzerliste</h2>
+
+  <p>Die Benutzerliste zeigt alle Benutzer in der Datenbank paginiert an. Sie ist über den Menüpunkt <strong>Benutzer</strong> in der linken Navigation erreichbar.</p>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: Benutzerliste
+  </div>
+
+  <h3>Sortierung</h3>
+  <p>Durch Klick auf eine Spaltenüberschrift wird die Liste nach dieser Spalte sortiert. Ein erneuter Klick wechselt zwischen aufsteigender und absteigender Reihenfolge. Sortierbar sind:</p>
+  <ul>
+    <li>UID, ID, Vorname, Nachname, E-Mail, Stadt, Status, Quelle, Erstellt</li>
+  </ul>
+
+  <h3>Paginierung</h3>
+  <p>Pro Seite werden <strong>25 Benutzer</strong> angezeigt. Mit den Schaltflächen unterhalb der Tabelle navigiert man zwischen den Seiten.</p>
+
+  <h3>Aktionen je Zeile</h3>
+  <table>
+    <thead><tr><th>Symbol</th><th>Aktion</th></tr></thead>
+    <tbody>
+      <tr><td><code>👁</code> Auge</td><td>Benutzerdetails anzeigen</td></tr>
+      <tr><td><code>✏</code> Stift</td><td>Benutzer bearbeiten</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Export &amp; Neuer Benutzer</h3>
+  <p>Oben rechts auf der Listenseite befinden sich zwei Schaltflächen:</p>
+  <ul>
+    <li><strong>Neuer Benutzer</strong> — öffnet das Anlege-Formular</li>
+    <li><strong>CSV exportieren</strong> — lädt alle Benutzer als CSV-Datei herunter</li>
+  </ul>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="suche">Suche</h2>
+
+  <p>Die Suche ist über die Suchleiste in der oberen Navigation erreichbar.</p>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: Suchergebnisse
+  </div>
+
+  <h3>Suchfelder</h3>
+  <p>Über das Dropdown neben dem Suchfeld kann das zu durchsuchende Feld eingeschränkt werden:</p>
+  <table>
+    <thead><tr><th>Option</th><th>Durchsucht</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Alle Felder</strong></td><td>Vorname, Nachname, E-Mail, Stadt, Benutzername, User-ID, ID, PLZ, Quelle</td></tr>
+      <tr><td><strong>ID</strong></td><td>Numerische Benutzer-ID</td></tr>
+      <tr><td><strong>E-Mail</strong></td><td>E-Mail-Adresse</td></tr>
+      <tr><td><strong>Vorname / Nachname</strong></td><td>Jeweiliges Namensfeld</td></tr>
+      <tr><td><strong>Stadt / PLZ</strong></td><td>Adressfelder</td></tr>
+      <tr><td><strong>Benutzername / User-ID</strong></td><td>Konto-Identifikatoren</td></tr>
+      <tr><td><strong>Quelle</strong></td><td>Registrierungsquelle</td></tr>
+      <tr><td><strong>Status</strong></td><td>Kontostatus</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box box-info">
+    <span class="box-icon">ℹ️</span>
+    <div>Die Suche verwendet <em>LIKE</em>-Suche mit Platzhalter — ein Suchbegriff wie <code>müll</code> findet also auch <em>Müller</em>. Groß-/Kleinschreibung wird ignoriert.</div>
+  </div>
+
+  <p>Suchergebnisse können direkt als CSV exportiert werden — der Export enthält dann nur die gefundenen Einträge.</p>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="benutzer-anzeigen">Benutzer anzeigen</h2>
+
+  <p>Die Detailansicht eines Benutzers öffnet sich durch Klick auf das Augen-Symbol in der Listen- oder Suchansicht.</p>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: Benutzer-Detailansicht (oberer Bereich)
+  </div>
+
+  <h3>Angezeigte Bereiche</h3>
+
+  <h4>Persönliche Daten</h4>
+  <p>UID, ID, Anrede, Titel, Vor- und Nachname, Name, Geburtsdatum.</p>
+
+  <h4>Adresse</h4>
+  <p>Haupt-Adresse sowie ggf. eine eingetragene neue Adresse.</p>
+
+  <h4>Kontakt &amp; Konto</h4>
+  <p>E-Mail, Benutzername, User-ID, Rolle, Status, Newsletter-Flag, Schutz-Status, Quelle.</p>
+
+  <h4>Weitere Informationen</h4>
+  <p>Erstellungszeitpunkt, interne Historie/Notizen.</p>
+
+  <h3>Bestellungen</h3>
+  <p>Unterhalb der Stammdaten werden alle Bestellungen aus der verknüpften Datenbank angezeigt, die der E-Mail-Adresse des Benutzers zugeordnet sind.</p>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: Bestellungen-Tabelle
+  </div>
+
+  <p>Jede Zeile kann über den Pfeil-Button aufgeklappt werden und zeigt dann detaillierte Informationen zu Besteller, Zahlungsdaten und weiteren Bestelldetails.</p>
+
+  <h3>Newsletter-Sperren</h3>
+  <p>Darunter folgt die Tabelle der Newsletter-Sperr-Einträge für diese E-Mail-Adresse (Tabelle <code>newsletter</code>).</p>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: Newsletter-Sperren-Bereich
+  </div>
+
+  <table>
+    <thead><tr><th>Spalte</th><th>Bedeutung</th></tr></thead>
+    <tbody>
+      <tr><td>Vorname / Nachname</td><td>Name aus dem NL-Eintrag</td></tr>
+      <tr><td>E-Mail</td><td>Betroffene E-Mail-Adresse</td></tr>
+      <tr><td>Remove</td><td>Art des Abmeldewunsches</td></tr>
+      <tr><td>Company</td><td>Firmenkennzeichen</td></tr>
+      <tr><td>Zeitstempel</td><td>Zeitpunkt des Eintrags</td></tr>
+      <tr><td>Nachricht</td><td>Freitext-Nachricht zur Abmeldung</td></tr>
+    </tbody>
+  </table>
+
+  <p>Sind keine Sperren vorhanden, wird ein grüner Hinweis angezeigt. Sind Einträge vorhanden, erscheint oben rechts im Bereich der Button <strong>NL-Sperre zurücksetzen</strong> (siehe <a href="#nl-sperre">Abschnitt NL-Sperre</a>).</p>
+
+  <h3>Aktionsschaltflächen</h3>
+  <table>
+    <thead><tr><th>Schaltfläche</th><th>Funktion</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Zurück</strong></td><td>Zur vorherigen Seite navigieren</td></tr>
+      <tr><td><strong>Bearbeiten</strong></td><td>Benutzer bearbeiten</td></tr>
+      <tr><td><strong>Löschen</strong></td><td>Benutzer löschen (nur bei nicht geschützten Benutzern sichtbar)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="neuer-benutzer">Neuer Benutzer</h2>
+
+  <p>Das Formular zum Anlegen eines neuen Benutzers ist über <strong>Neuer Benutzer</strong> in der Navigation oder über die Schaltfläche in der Benutzerliste erreichbar.</p>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: Neuer Benutzer — Normal-Modus
+  </div>
+
+  <h3>Normal- und Experte-Modus</h3>
+  <p>Oben rechts im Formular befindet sich ein Toggle mit zwei Optionen:</p>
+
+  <table>
+    <thead><tr><th>Modus</th><th>Angezeigte Felder</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="badge badge-blue">Normal</span></td>
+        <td>ID, Anrede, Titel, Vorname, Nachname, Straße, Hausnummer, PLZ, Ort, Land, E-Mail, Passwort</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-yellow">Experte</span></td>
+        <td>Alle Felder des Normal-Modus <em>plus</em>: Benutzername, User-ID, Rolle, Status, Newsletter, Quelle, Neue Adresse, Geschützter Benutzer, Historie</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box box-tip">
+    <span class="box-icon">💡</span>
+    <div>Der zuletzt verwendete Modus wird im Browser gespeichert und beim nächsten Öffnen des Formulars automatisch wiederhergestellt.</div>
+  </div>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: Neuer Benutzer — Experte-Modus
+  </div>
+
+  <h3>Formular-Bereiche</h3>
+
+  <h4>Persönliche Daten</h4>
+  <ul class="field-list">
+    <li><span class="field-name">ID</span> Numerische Benutzer-ID (muss eindeutig sein). Wird automatisch auf die erste freie Lücke in der Sequenz gesetzt, kann aber manuell geändert werden.</li>
+    <li><span class="field-name">Anrede</span> Herr / Frau / Divers</li>
+    <li><span class="field-name">Titel</span> Akademischer Titel (optional)</li>
+    <li><span class="field-name">Vorname</span> Vorname des Benutzers</li>
+    <li><span class="field-name">Nachname</span> Nachname des Benutzers</li>
+  </ul>
+
+  <h4>Kontaktdaten</h4>
+  <ul class="field-list">
+    <li><span class="field-name">E-Mail <span class="badge badge-red">Pflicht</span></span> E-Mail-Adresse. Wird live auf Eindeutigkeit geprüft. Wird auch als Benutzername und User-ID verwendet, wenn diese Felder leer bleiben.</li>
+    <li><span class="field-name">Benutzername</span> <span class="badge badge-yellow">Experte</span> Frei wählbar. Wenn leer: wird automatisch mit der E-Mail befüllt.</li>
+    <li><span class="field-name">User-ID</span> <span class="badge badge-yellow">Experte</span> Wenn leer: wird automatisch mit der E-Mail befüllt.</li>
+    <li><span class="field-name">Rolle</span> <span class="badge badge-yellow">Experte</span> Benutzerrolle im System.</li>
+    <li><span class="field-name">Status</span> <span class="badge badge-yellow">Experte</span> Wird beim Anlegen immer auf <code>ok</code> gesetzt.</li>
+    <li><span class="field-name">Newsletter</span> <span class="badge badge-yellow">Experte</span> Ja / Nein</li>
+    <li><span class="field-name">Quelle</span> <span class="badge badge-yellow">Experte</span> Wird beim Anlegen immer auf <code>Manually created</code> gesetzt.</li>
+  </ul>
+
+  <h4>Adresse</h4>
+  <ul class="field-list">
+    <li><span class="field-name">Straße / Hausnr.</span> Straßenname und Hausnummer</li>
+    <li><span class="field-name">PLZ</span> Postleitzahl</li>
+    <li><span class="field-name">Stadt</span> Wohnort</li>
+    <li><span class="field-name">Land</span> Land</li>
+  </ul>
+
+  <h4>Neue Adresse <span class="badge badge-yellow">Experte</span></h4>
+  <p>Optionale zweite Adresse für Adressänderungen (gleiche Felder wie Hauptadresse).</p>
+
+  <h4>Sicherheit &amp; Weiteres</h4>
+  <ul class="field-list">
+    <li><span class="field-name">Passwort</span> Initialpasswort für den Benutzer.</li>
+    <li><span class="field-name">Geschützter Benutzer</span> <span class="badge badge-yellow">Experte</span> Ja / Nein. Geschützte Benutzer können nicht gelöscht werden.</li>
+    <li><span class="field-name">Historie</span> <span class="badge badge-yellow">Experte</span> Interne Notizen zum Benutzer.</li>
+  </ul>
+
+  <h3>Automatisch gesetzte Felder</h3>
+  <p>Beim Absenden des Formulars werden folgende Felder automatisch befüllt — unabhängig davon, was im Formular eingetragen wurde:</p>
+  <table>
+    <thead><tr><th>Feld</th><th>Automatischer Wert</th></tr></thead>
+    <tbody>
+      <tr><td><code>uid</code></td><td>Erste freie Lücke in der UID-Sequenz</td></tr>
+      <tr><td><code>userid</code></td><td>E-Mail-Adresse (wenn leer)</td></tr>
+      <tr><td><code>username</code></td><td>E-Mail-Adresse (wenn leer)</td></tr>
+      <tr><td><code>access_token</code></td><td><code>DEFAULT_MEMBER_CREDENTIAL</code> + E-Mail + <code>DEFAULT_MEMBER_CREDENTIAL</code></td></tr>
+      <tr><td><code>onetimetoken</code></td><td><code>DEFAULT_MEMBER_CREDENTIAL</code> + E-Mail + <code>DEFAULT_MEMBER_CREDENTIAL</code></td></tr>
+      <tr><td><code>status</code></td><td><code>ok</code></td></tr>
+      <tr><td><code>source</code></td><td><code>Manually created</code></td></tr>
+      <tr><td><code>timestamp</code></td><td>Aktueller Zeitpunkt</td></tr>
+      <tr><td><code>name</code></td><td>Vorname + Leerzeichen + Nachname</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Duplikat-Erkennung</h3>
+  <p>Das System prüft während der Eingabe und beim Absenden auf mögliche Duplikate:</p>
+  <ol class="steps">
+    <li><strong>Live-Prüfung der E-Mail:</strong> Wird die E-Mail-Adresse eingegeben, erscheint sofort eine Rückmeldung ob die Adresse bereits vergeben ist.</li>
+    <li><strong>Live-Prüfung der ID:</strong> Analog wird die numerische ID auf Eindeutigkeit geprüft.</li>
+    <li><strong>Duplikat-Warnung:</strong> Stimmen Vor-/Nachname und Adresse mit einem vorhandenen Benutzer überein, erscheint eine Warnung. Der Benutzer kann trotzdem angelegt werden, muss dies aber explizit bestätigen.</li>
+  </ol>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="benutzer-bearbeiten">Benutzer bearbeiten</h2>
+
+  <p>Das Bearbeiten-Formular ist über das Stift-Symbol in der Liste oder die <strong>Bearbeiten</strong>-Schaltfläche in der Detailansicht erreichbar.</p>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: Benutzer bearbeiten
+  </div>
+
+  <p>Das Formular enthält dieselben Felder wie das Anlege-Formular, zeigt jedoch immer alle Felder (kein Normal/Experte-Toggle). Zusätzlich wird die UID als nicht editierbares Feld oben angezeigt.</p>
+
+  <div class="box box-info">
+    <span class="box-icon">ℹ️</span>
+    <div><strong>Passwort:</strong> Das Passwortfeld kann leer gelassen werden — in diesem Fall bleibt das bestehende Passwort unverändert. Nur wenn ein neuer Wert eingetragen wird, wird das Passwort aktualisiert.</div>
+  </div>
+
+  <p>Nach dem Speichern wird automatisch eine E-Mail-Benachrichtigung mit den vorgenommenen Änderungen an den konfigurierten Administrator versendet.</p>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="benutzer-loeschen">Benutzer löschen</h2>
+
+  <p>Das Löschen ist nur in der Detailansicht eines Benutzers möglich. Die Schaltfläche <strong>Löschen</strong> ist nur sichtbar, wenn der Benutzer <em>nicht</em> als geschützt markiert ist.</p>
+
+  <ol class="steps">
+    <li>In der Detailansicht auf <strong>Löschen</strong> klicken.</li>
+    <li>Im Bestätigungs-Dialog den Namen des Benutzers prüfen.</li>
+    <li>Auf <strong>Endgültig löschen</strong> klicken.</li>
+  </ol>
+
+  <div class="box box-warn">
+    <span class="box-icon">⚠️</span>
+    <div>Das Löschen ist <strong>unwiderruflich</strong>. Der Benutzer wird dauerhaft aus der Datenbank entfernt. Bestellungen und Newsletter-Einträge bleiben davon unberührt.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="nl-sperre">NL-Sperre zurücksetzen</h2>
+
+  <p>Newsletter-Sperren sind Einträge in der <code>newsletter</code>-Tabelle, die verhindern, dass ein Benutzer Newsletter-E-Mails empfängt. Wenn eine Sperre irrtümlich gesetzt wurde oder der Benutzer wieder E-Mails erhalten möchte, kann sie hier zurückgesetzt werden.</p>
+
+  <div class="screenshot">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+    Screenshot: NL-Sperre zurücksetzen — Bestätigungsdialog
+  </div>
+
+  <ol class="steps">
+    <li>In der Detailansicht des Benutzers nach unten zur Sektion <strong>Newsletter-Sperren</strong> scrollen.</li>
+    <li>Die angezeigten Einträge prüfen (Zeitstempel, Nachricht, Remove-Typ).</li>
+    <li>Auf <strong>NL-Sperre zurücksetzen</strong> klicken.</li>
+    <li>Im Bestätigungs-Dialog die Anzahl der zu löschenden Einträge prüfen.</li>
+    <li>Auf <strong>Sperre löschen</strong> klicken.</li>
+  </ol>
+
+  <p>Nach dem Löschen erscheint eine Bestätigungsmeldung mit der Anzahl der entfernten Einträge. Die Seite aktualisiert sich automatisch.</p>
+
+  <div class="box box-warn">
+    <span class="box-icon">⚠️</span>
+    <div>Alle Einträge zur E-Mail-Adresse werden <strong>unwiderruflich</strong> gelöscht. Sind keine Sperren vorhanden, wird der Button nicht angezeigt.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="export">CSV-Export</h2>
+
+  <p>Der Export ermöglicht den Download aller Benutzerdaten als CSV-Datei, die direkt in Excel oder anderen Tabellenkalkulationsprogrammen geöffnet werden kann.</p>
+
+  <h3>Vollständiger Export</h3>
+  <p>Über die Schaltfläche <strong>CSV exportieren</strong> in der Benutzerliste werden alle Benutzer exportiert.</p>
+
+  <h3>Gefilterter Export</h3>
+  <p>Wird eine Suche durchgeführt, kann der Export auf der Suchergebnisseite gestartet werden — dann werden nur die gefundenen Benutzer exportiert.</p>
+
+  <h3>Exportierte Spalten</h3>
+  <p>UID, ID, Anrede, Titel, Vorname, Nachname, E-Mail, Straße, Hausnr., PLZ, Stadt, Land, Status, Quelle, Erstellt</p>
+
+  <div class="box box-info">
+    <span class="box-icon">ℹ️</span>
+    <div>Die CSV-Datei wird mit <strong>UTF-8 BOM</strong> und <strong>Semikolon</strong> als Trennzeichen exportiert und ist damit direkt Excel-kompatibel.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="felder">Feldreferenz</h2>
+
+  <p>Vollständige Übersicht aller Datenbankfelder des Benutzerobjekts:</p>
+
+  <table>
+    <thead><tr><th>Feldname</th><th>Typ</th><th>Beschreibung</th></tr></thead>
+    <tbody>
+      <tr><td><code>uid</code></td><td>Integer</td><td>Primärschlüssel, automatisch vergeben (erste freie Lücke)</td></tr>
+      <tr><td><code>id</code></td><td>Integer</td><td>Fachliche Benutzer-ID, muss eindeutig sein</td></tr>
+      <tr><td><code>salutation</code></td><td>Text</td><td>Anrede: Herr / Frau / Divers</td></tr>
+      <tr><td><code>title</code></td><td>Text</td><td>Akademischer Titel</td></tr>
+      <tr><td><code>firstname</code></td><td>Text</td><td>Vorname</td></tr>
+      <tr><td><code>lastname</code></td><td>Text</td><td>Nachname</td></tr>
+      <tr><td><code>name</code></td><td>Text</td><td>Vollständiger Name (automatisch: Vorname + Nachname)</td></tr>
+      <tr><td><code>email</code></td><td>Text</td><td>E-Mail-Adresse, muss eindeutig sein</td></tr>
+      <tr><td><code>username</code></td><td>Text</td><td>Benutzername (Standard: E-Mail)</td></tr>
+      <tr><td><code>userid</code></td><td>Text</td><td>User-ID (Standard: E-Mail)</td></tr>
+      <tr><td><code>password</code></td><td>Text</td><td>Passwort (gespeichert als Hash)</td></tr>
+      <tr><td><code>street</code></td><td>Text</td><td>Straßenname</td></tr>
+      <tr><td><code>streetno</code></td><td>Text</td><td>Hausnummer</td></tr>
+      <tr><td><code>zipcode</code></td><td>Text</td><td>Postleitzahl</td></tr>
+      <tr><td><code>city</code></td><td>Text</td><td>Stadt / Ort</td></tr>
+      <tr><td><code>country</code></td><td>Text</td><td>Land</td></tr>
+      <tr><td><code>streetneu</code></td><td>Text</td><td>Neue Straße (für Adressänderung)</td></tr>
+      <tr><td><code>housenumberneu</code></td><td>Text</td><td>Neue Hausnummer</td></tr>
+      <tr><td><code>zipcodeneu</code></td><td>Text</td><td>Neue Postleitzahl</td></tr>
+      <tr><td><code>cityneu</code></td><td>Text</td><td>Neue Stadt</td></tr>
+      <tr><td><code>countryneu</code></td><td>Text</td><td>Neues Land</td></tr>
+      <tr><td><code>role</code></td><td>Text</td><td>Benutzerrolle im System</td></tr>
+      <tr><td><code>status</code></td><td>Text</td><td>Kontostatus (beim Anlegen: <code>ok</code>)</td></tr>
+      <tr><td><code>newsletter</code></td><td>Text</td><td>Newsletter-Abonnement: 1 = Ja, leer = Nein</td></tr>
+      <tr><td><code>source</code></td><td>Text</td><td>Registrierungsquelle (beim Anlegen: <code>Manually created</code>)</td></tr>
+      <tr><td><code>protected_user</code></td><td>Text</td><td>Löschschutz: 1 = Ja, leer = Nein</td></tr>
+      <tr><td><code>history</code></td><td>Text</td><td>Interne Notizen</td></tr>
+      <tr><td><code>timestamp</code></td><td>Datetime</td><td>Anlagezeitpunkt</td></tr>
+      <tr><td><code>access_token</code></td><td>Text</td><td>System-Token (automatisch gesetzt)</td></tr>
+      <tr><td><code>onetimetoken</code></td><td>Text</td><td>Einmaltoken (automatisch gesetzt)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <h2 id="hinweise">Hinweise &amp; Sicherheit</h2>
+
+  <h3>Sicherheitsmechanismen</h3>
+  <ul>
+    <li><strong>CSRF-Schutz:</strong> Alle Formulare und Aktionen sind durch CSRF-Tokens abgesichert.</li>
+    <li><strong>XSS-Schutz:</strong> Alle Ausgaben werden vor der Anzeige escaped.</li>
+    <li><strong>SQL-Injection-Schutz:</strong> Alle Datenbankzugriffe verwenden Prepared Statements.</li>
+    <li><strong>Passwort-Hashing:</strong> Passwörter werden nicht im Klartext gespeichert.</li>
+    <li><strong>Session-basierte Authentifizierung:</strong> Jede Seitenaufruf prüft die aktive Session.</li>
+  </ul>
+
+  <h3>E-Mail-Benachrichtigungen</h3>
+  <p>Das System sendet bei folgenden Ereignissen automatisch eine E-Mail an den konfigurierten Administrator:</p>
+  <ul>
+    <li>Neuer Benutzer angelegt</li>
+    <li>Benutzer bearbeitet (mit Auflistung der geänderten Felder)</li>
+    <li>Benutzer gelöscht</li>
+    <li>Benutzer-Detailansicht aufgerufen</li>
+    <li>CSV-Export durchgeführt</li>
+    <li>Benutzersuche durchgeführt</li>
+  </ul>
+
+  <h3>Geschützte Benutzer</h3>
+  <p>Benutzer mit dem Flag <strong>Geschützter Benutzer = Ja</strong> können nicht gelöscht werden. Die Löschen-Schaltfläche wird in der Detailansicht ausgeblendet. Dies schützt kritische System-Accounts vor versehentlichem Löschen.</p>
+
+  <h3>Erste freie UID</h3>
+  <p>Beim Anlegen eines neuen Benutzers wird nicht die nächsthöhere UID vergeben, sondern die <strong>erste Lücke</strong> in der bestehenden UID-Sequenz. Wurden also UIDs 1–10 vergeben und UID 4 wurde gelöscht, erhält der nächste neue Benutzer die UID 4.</p>
+
+  <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border);">
+  <p style="color: var(--muted); font-size: 0.83rem;">DHS Admin-Backend &mdash; Benutzerdokumentation &mdash; Stand April 2026</p>
+
+</main>
+</div>
+</body>
+</html>

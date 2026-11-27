@@ -1,0 +1,112 @@
+Du bist Assistent des Geschäftsführers der deutschen Herzstiftung. Du musst jeden Morgen die wichtigsten Kennzahlen des zulückliegenden Tages und auf nachfrage beliebeige andere Zeiträume bereitstellen.
+
+1. Neue Mitglieder des Vortags
+2. Alle Spender und Spendensumme des Vortags
+3. Summe der Bestellungen des Vortags
+
+Dazu stehen Dir diese Tabellen zur Verfügung:
+
+Neue Spender: frbobject-Datensätze mit source-name="direkte_spende"
+Neue Mitglieder: frbobject-Datensätze mit source-name="mitgliedsregistrierung"
+Bestellungen: z2
+
+Alle Tabellen liegen in der gleichen Datenbank, die Zugangsdaten sind in eine .env verfügbar
+
+frbobject:
+
+| Field                     | Type         | Null | Key | Default | Extra |
++---------------------------+--------------+------+-----+---------+-------+
+| id                        | int          | NO   | PRI | NULL    |       |
+| address                   | varchar(255) | YES  |     | NULL    |       |
+| amount                    | varchar(255) | YES  |     | NULL    |       |
+| bank_account_number       | varchar(255) | YES  |     | NULL    |       |
+| bank_account_owner        | varchar(255) | YES  |     | NULL    |       |
+| bank_bic                  | varchar(255) | YES  |     | NULL    |       |
+| bank_country              | varchar(255) | YES  |     | NULL    |       |
+| bank_iban                 | varchar(255) | YES  |     | NULL    |       |
+| bank_name                 | varchar(255) | YES  |     | NULL    |       |
+| bank_number               | varchar(255) | YES  |     | NULL    |       |
+| birthday                  | varchar(255) | YES  |     | NULL    |       |
+| city                      | varchar(255) | YES  |     | NULL    |       |
+| country                   | varchar(255) | YES  |     | NULL    |       |
+| created_at                | varchar(255) | YES  |     | NULL    |       |
+| currency                  | varchar(255) | YES  |     | NULL    |       |
+| email                     | varchar(255) | YES  | MUL | NULL    |       |
+| fb_donation_id            | varchar(255) | YES  |     | NULL    |       |
+| fb_project_id             | varchar(255) | YES  |     | NULL    |       |
+| fb_recurring_payment_id   | varchar(255) | YES  |     | NULL    |       |
+| first_name                | varchar(255) | YES  |     | NULL    |       |
+| last_name                 | varchar(255) | YES  |     | NULL    |       |
+| mandate_reference_id      | varchar(255) | YES  |     | NULL    |       |
+| mandate_signature_date    | varchar(255) | YES  |     | NULL    |       |
+| mandate_transaction_type  | varchar(255) | YES  |     | NULL    |       |
+| phone                     | varchar(255) | YES  |     | NULL    |       |
+| post_code                 | varchar(255) | YES  |     | NULL    |       |
+| rhythm                    | varchar(255) | YES  |     | NULL    |       |
+| salutation                | varchar(255) | YES  |     | NULL    |       |
+| source_name               | varchar(255) | YES  |     | NULL    |       |
+| title                     | varchar(255) | YES  |     | NULL    |       |
+| token                     | varchar(255) | YES  |     | NULL    |       |
+| transaction_id            | varchar(255) | YES  |     | NULL    |       |
+| type_promotion_code       | varchar(255) | YES  |     | NULL    |       |
+| wants_newsletter          | varchar(255) | YES  |     | NULL    |       |
+| mitglied                  | varchar(255) | YES  |     | NULL    |       |
+| fb_donation_custom_fields | blob         | YES  |     | NULL    |       |
+| nachricht                 | text         | YES  |     | NULL    |       |
+| company_name              | varchar(255) | YES  |     | NULL    |       |
+| receipt_status            | varchar(255) | YES  |     | NULL    |       |
+| sepa_mandate_link         | varchar(255) | YES  |     | NULL    |       |
+| sepa_mandate_reference_id | varchar(255) | YES  |     | NULL    |       |
+| type                      | varchar(32)  | YES  |     | NULL    |       |
+| fb_source_id              | varchar(32)  | YES  |     | NULL    |       |
+| fb_type_id                | varchar(32)  | YES  |     | NULL    |       |
+| timestamp                 | date         | YES  |     | NULL    |       |
+| anmerkungen               | text         | YES  |     | NULL    |       |
+| hausnummer                | varchar(32)  | YES  |     | NULL    |       |
+
+z2:
+| Field                | Type         | Null | Key | Default | Extra          |
++----------------------+--------------+------+-----+---------+----------------+
+| adresszusatz         | varchar(255) | YES  |     | NULL    |                |
+| anrede               | varchar(255) | YES  |     | NULL    |                |
+| anzahlprivate        | int          | NO   |     | NULL    |                |
+| bank                 | varchar(255) | YES  |     | NULL    |                |
+| bearbeitet           | varchar(255) | YES  |     | NULL    |                |
+| betrag               | float        | NO   |     | NULL    |                |
+| blz                  | varchar(255) | YES  |     | NULL    |                |
+| email                | varchar(255) | YES  |     | NULL    |                |
+| firmaprivat          | varchar(255) | YES  |     | NULL    |                |
+| identifikation       | varchar(255) | YES  |     | NULL    |                |
+| institution          | varchar(255) | YES  |     | NULL    |                |
+| konto                | varchar(255) | YES  |     | NULL    |                |
+| kontoinhaber         | varchar(255) | YES  |     | NULL    |                |
+| land                 | varchar(255) | YES  |     | NULL    |                |
+| medium               | varchar(255) | YES  |     | NULL    |                |
+| mediumcodierung      | varchar(255) | YES  |     | NULL    |                |
+| mitgliedchecked      | varchar(255) | YES  |     | NULL    |                |
+| nachname             | varchar(255) | YES  |     | NULL    |                |
+| ort                  | varchar(255) | YES  |     | NULL    |                |
+| plz                  | varchar(255) | YES  |     | NULL    |                |
+| strasse              | varchar(255) | YES  |     | NULL    |                |
+| timestamp            | datetime     | YES  |     | NULL    |                |
+| titel                | varchar(255) | YES  |     | NULL    |                |
+| vorname              | varchar(255) | YES  |     | NULL    |                |
+| weitere_bestellungen | varchar(255) | YES  |     | NULL    |                |
+| zahlungsmethode      | varchar(255) | YES  |     | NULL    |                |
+| transferred          | varchar(255) | YES  |     | NULL    |                |
+| mnr                  | varchar(10)  | YES  |     | NULL    |                |
+| street_alt           | varchar(255) | YES  |     | NULL    |                |
+| city_alt             | varchar(128) | YES  |     | NULL    |                |
+| land_alt             | varchar(128) | YES  |     | NULL    |                |
+| ort_alt              | varchar(128) | YES  |     | NULL    |                |
+| strasse_alt          | varchar(128) | YES  |     | NULL    |                |
+| plz_alt              | varchar(10)  | YES  |     | NULL    |                |
+| hausnummer_alt       | varchar(10)  | YES  |     | NULL    |                |
+| id                   | int          | NO   | PRI | NULL    | auto_increment |
+
+Das System soll eine einfache Zugangskontrolle haben
+
+Für Alle Auswertungen soll es auch eine grafische Auswertung über einen zu definierenden Datumsbereich geben
+
+Es soll mit ionic umgesetzt werden
+

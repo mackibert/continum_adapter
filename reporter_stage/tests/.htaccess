@@ -1,0 +1,16 @@
+<IfModule mod_headers.c>
+    <Files "herzstiftung_sprechstunde.spec.js">
+        Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    </Files>
+</IfModule>
+
+
+
+
+# Sensible Dateien und JavaScript-Dateien vor Web-Zugriff schützen
+<FilesMatch "(?i)(^\.|\.env$|\.env\..*|\.(ini|log|sql|js|mjs)$)">
+    Require all denied
+</FilesMatch>
+
+# Verzeichnis-Listing verbieten
+Options -Indexes

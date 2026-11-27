@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Deny direct access to .env
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>

@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../beauftragte_jahr.php';
+require_once __DIR__ . '/../beauftragte_dokumentation_data.php';
+$db = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$db->exec("CREATE TABLE bamaterial (ID INTEGER, versanddatum TEXT, versanddatum2 TEXT); INSERT INTO bamaterial VALUES (1,'2024-01-01','2025-02-01'), (2,'2026-01-01',NULL)");
+$params = [];
+$where = baYearPredicate('bamaterial', ['ID', 'versanddatum', 'versanddatum2'], 2025, $params);
+$query = $db->prepare('SELECT ID FROM bamaterial WHERE 1=1' . $where);
+$query->execute($params);
+if ($query->fetchAll(PDO::FETCH_COLUMN) !== [1]) throw new RuntimeException('Second shipping date missing');
+$filtered = baDocRead($db, 'bamaterial', ['ID' => ['1', '2']], 'test', ['bamaterial' => ['ID', 'versanddatum', 'versanddatum2']], 2025);
+if ($filtered['total'] !== 1 || count($filtered['rows']) !== 1) throw new RuntimeException('Documentation count/year mismatch');
+if (!str_contains($filtered['note'], 'versanddatum2')) throw new RuntimeException('Year basis not documented');
+$params = [];
+if (baYearPredicate('ba', ['memberid', 'timestamp'], 2025, $params) !== '') throw new RuntimeException('Master data filtered');
+if (baYearFields('baorder', ['jahr', 'versanddatum']) !== ['jahr']) throw new RuntimeException('Explicit year precedence');
+if (baYearFields('baaction', ['id', 'memberid']) !== []) throw new RuntimeException('Invented date field');
+$_SESSION = []; $_GET = ['year' => '2025'];
+if (baSelectedYear() !== 2025) throw new RuntimeException('Selection missing');
+$_GET = [];
+if (baSelectedYear() !== 2025) throw new RuntimeException('Navigation loses year');
+$_GET = ['year' => ''];
+if (baSelectedYear() !== null) throw new RuntimeException('Reset failed');
+echo "BA year checks passed.\n";

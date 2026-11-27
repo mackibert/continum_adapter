@@ -1,0 +1,45 @@
+Upload hardening — 2026-10-14
+
+Deployment prerequisites
+- Install ClamAV with current signatures. Set UPLOAD_SCANNER in the private .env
+  to the absolute clamscan executable path (default /usr/bin/clamscan).
+  PHP must be permitted to run proc_open and read the temporary upload files.
+  Admin attachments and REST consultation uploads fail closed on scanner errors,
+  detection or timeout (60 seconds). Do not use a dummy scanner in production.
+- PHP ext-zip is now required for ePaper imports. System unzip is no longer used.
+- Deploy lib/upload_security.php alongside all changed PHP files and .htaccess.
+- Apache must honor the root .htaccess. Direct /uploads, /tests and /lib access
+  is blocked, including internal test JavaScript. Public application JS remains
+  available. Existing attachment files do not need migration; authenticated
+  download handlers remain responsible for serving them.
+- Incorporate config/epaper-upload-hardening.conf in the effective Apache vhost,
+  adapt paths, validate using apachectl configtest, then reload under the normal
+  deployment procedure. Inspect effective PHP handler overrides and any nginx
+  direct-static routes as well. A repository .htaccess cannot protect sibling
+  ePaper directories by itself.
+- The ePaper CSP deliberately omits allow-same-origin. Active HTML/JS remains
+  necessary for ePaper but cannot receive the admin origin through the sandbox.
+  Test viewer fetches, fonts, media and navigation; use a separate cookieless
+  origin if the viewer requires privileges incompatible with sandboxing.
+
+Behavior changes
+- Attachment MIME must match its extension; files are scanned before storage or
+  mail transmission. Some unusual Office files may be rejected by MIME detection.
+- Sprechstunde inline rendering only permits PDF and supported raster MIME types,
+  with a restrictive sandbox policy. Other types download as attachments.
+- ZIP entries use a static asset allowlist. Hidden files, executable extensions
+  (including double extensions), links, encrypted entries and duplicate paths
+  are rejected before extraction. Limits: 20,000 entries, 256 MiB per entry,
+  2 GiB total expanded size, compression ratio 200 above 1 MiB per entry.
+- ePaper chunks are limited to 8 MiB and assembled files to 2 GiB. These are
+  per-upload limits, not a disk quota; configure server request/rate/disk limits.
+- Existing ePaper trees are revalidated before publication. Existing deployed
+  content must separately be inspected; these changes do not clean old files.
+
+Validation
+php tests/security/uploads.php
+PHP syntax checks for every changed PHP source.
+Tests use isolated temporary files; no database, email or live uploads.
+Actual Apache routing, ClamAV/signature availability and ePaper browser behavior
+must be verified after deployment. Malware scanning reduces risk but does not
+prove arbitrary documents safe. No server deployment performed by this change.

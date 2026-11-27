@@ -1,0 +1,26 @@
+Bestellungen: vereinheitlichte Bedienung
+
+Übersicht: z2-Bestellungen suchen, Details und Verlauf öffnen.
+Prüfung & Reparatur: Shopping-Quellen prüfen und fehlende z2-Bestellungen anlegen.
+Die grafische Shopping-z2-Ansicht bleibt eine Zusatzansicht der Prüfung.
+BC-Übertragung: Status pro Bestellung, bewusste erneute Übertragung; administrative
+Zeitraum-Synchronisation und Kennzahlen sind hier untergeordnet.
+Manuelle Bestellung, CSV-Verarbeitung und direkte Abhängigkeiten bleiben unverändert.
+
+Reparaturen erstellen nur z2; keine automatische BC-Übertragung und keine Mail.
+Wiederholte Anlage verwendet weiterhin die vorhandenen Reparatur-Belege.
+BC-Auswahl wird einzeln und sequenziell verarbeitet. Bei einem unklaren Ergebnis
+stoppt die Verarbeitung und die offene Auswahl bleibt erhalten. Eine Bestätigung
+erfordert neue erfolgreiche Nachweise für sämtliche Positionen.
+Der gemeinsame Status berücksichtigt den neuesten Nachweis je Position.
+Eine erfolgreiche Teilmenge wird als teilweise bestätigt angezeigt.
+
+Alte Base-Data- und Deep-Dive-Lesezeichen werden weitergeleitet. Alte Schreibaktionen
+antworten mit HTTP 410. Bereits vorhandene Reparatur-Worker bleiben für Altvorgänge
+erhalten; die neue Oberfläche startet sie nicht mehr.
+
+Deployment: zusammengehörige PHP-Dateien gemeinsam ausrollen. Keine neue
+Datenbankmigration; keine Löschung oder automatische Zusammenführung von Bestellungen.
+Die bestehenden Bestellwerte und die Semantik des externen BC-Skripts bleiben bestehen.
+Proxy-Timeouts und externe Schreibvorgänge müssen in der Zielumgebung geprüft werden.
+Lokale Tests nutzen synthetische Daten, keine echte BC- oder SMTP-Verbindung.

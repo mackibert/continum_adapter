@@ -1,0 +1,3 @@
+config.local.php
+logs/*.log
+logs/*.bak

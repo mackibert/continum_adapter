@@ -1,0 +1,519 @@
+openapi: 3.0.3
+info:
+  title: Microsoft Business Central API (gob/dhs) — Remote-Schnittstelle
+  version: v1.0
+  description: |
+    Technische OpenAPI-Beschreibung der externen Business-Central-API, wie sie vom
+    DHS-Admin-Backend aufgerufen wird (Custom API Publisher `gob`, Gruppe `dhs`,
+    Version `v1.0`). Ergaenzt docs/openapi-bc.yaml (das die Endpunkte *dieses*
+    Backends beschreibt) um die Gegenseite: die tatsaechlich konsumierte
+    Fremd-Schnittstelle.
+
+    Reverse-engineered aus dem Client-Code (bc_contacts.php, bc_member_lookup.php,
+    bc2usersync.php, bc_neue_mitglieder.php, address_streets_data.php, streetdir.php)
+    und fuer `Microsoft.NAV.order` gegen das authentifizierte OData-$metadata
+    geprueft (2026-10-05). Keine offizielle Microsoft-Spezifikation.
+
+    Authentifizierung: OAuth2 Client Credentials gegen Azure AD (Microsoft Entra ID),
+    Scope `https://api.businesscentral.dynamics.com/.default`. Zwei funktional
+    identische Client-Implementierungen im Backend: `bcmlToken()`
+    (bc_member_lookup.php) und `bcGetAccessToken()` (bc_contacts.php).
+
+    Paging: ausschliesslich ueber `@odata.nextLink` (kein `$skip`-Support).
+    Seitengroesse wird per Request-Header `Prefer: odata.maxpagesize=N` gesteuert.
+
+servers:
+  - url: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/gob/dhs/v1.0
+    description: Business Central Online, Custom API "gob/dhs" v1.0
+    variables:
+      environment:
+        default: DHS_PRD
+        description: BC-Environment-Name (im Code als BC_READ_BASE/.env ueberschreibbar)
+
+security:
+  - BCOAuth2ClientCredentials: []
+
+tags:
+  - name: contacts
+    description: Personen-/Firmenkontakte inkl. Mitglieds-Flag
+  - name: orders
+    description: Bestellungen (nur lesend genutzt; Schreiben erfolgt ueber das externe order.php-CLI)
+  - name: companies
+    description: Firmen (nur Entity-Browser, kein Fachprozess)
+  - name: members
+    description: Mitgliedschaften (keine Personenfelder — Status wird ueber contacts.no geprueft)
+  - name: streetdirectories
+    description: Deutsches PLZ/Orts/Strassen-Verzeichnis
+  - name: subscriptions
+    description: Abonnements (nur Entity-Browser)
+
+paths:
+  /companies({companyId})/contacts:
+    parameters:
+      - $ref: '#/components/parameters/CompanyId'
+    get:
+      tags: [contacts]
+      summary: Contacts auflisten/filtern
+      description: |
+        Einziges Entity-Set mit dem Custom-Feld `lastDateModified` (reines Datum) —
+        alle anderen Entity-Sets nutzen stattdessen `systemModifiedAt`
+        (DateTimeOffset). Traegt ausserdem das konfigurierbare Mitglieds-Flag
+        (Standard-Feldname `gobMember`, per Admin-UI/`.env` BC_MEMBER_FIELD änderbar).
+      parameters:
+        - $ref: '#/components/parameters/Filter'
+        - $ref: '#/components/parameters/Select'
+        - $ref: '#/components/parameters/Top'
+        - $ref: '#/components/parameters/OrderBy'
+        - $ref: '#/components/parameters/Count'
+        - $ref: '#/components/parameters/Prefer'
+      responses:
+        "200":
+          description: OData-Collection von Contacts
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ODataCollectionContact' }
+        "400":
+          description: |
+            Ungueltiger $filter (z.B. lastDateModified-Filter mit falschem Literal-Format,
+            oder ein $select/$filter auf ein auf dieser Seite nicht vorhandenes Feld)
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/ODataError' } }
+        "401":
+          description: Token fehlt/abgelaufen
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/ODataError' } }
+
+  /companies({companyId})/orders:
+    parameters:
+      - $ref: '#/components/parameters/CompanyId'
+    get:
+      tags: [orders]
+      summary: Orders auflisten/filtern (nur lesend im Backend)
+      description: |
+        Das live gepruefte EntityType heisst `Microsoft.NAV.order` und verwendet
+        `id` als OData-Key. `bearbeitet` ist ein freier String, kein Status-Enum;
+        es gibt in diesem Modell kein Feld fuer Auftragsbearbeitung oder Lieferung.
+        Eine Stichprobe von 100 Datensaetzen lieferte `bearbeitet` leer.
+      parameters:
+        - $ref: '#/components/parameters/Filter'
+        - $ref: '#/components/parameters/Select'
+        - $ref: '#/components/parameters/Top'
+        - $ref: '#/components/parameters/OrderBy'
+        - $ref: '#/components/parameters/Count'
+        - $ref: '#/components/parameters/Prefer'
+      responses:
+        "200":
+          description: OData-Collection von Orders
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ODataCollectionOrder' }
+    post:
+      tags: [orders]
+      summary: Order anlegen (nicht von diesem Backend — vom externen order.php-CLI)
+      description: |
+        Wird NICHT vom DHS-Admin-Backend selbst aufgerufen, sondern vom separaten
+        CLI-Skript `order.php` (siehe order_sync_doku.md), das Bestellungen aus der
+        Tabelle `z2` ueberträgt. Hier dokumentiert, weil dieselbe Company/Umgebung
+        und derselbe Token-Flow genutzt werden.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OrderCreateRequest' }
+      responses:
+        "201":
+          description: Order angelegt
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/Order' } }
+        "400":
+          description: |
+            Fachlicher Fehler. Sonderfall `Internal_EntityWithSameKeyExists`: die
+            Bestellung existiert bereits in BC — wird vom Aufrufer als Erfolg gewertet
+            (kein erneuter Sendeversuch).
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/ODataError' } }
+
+  /companies:
+    get:
+      tags: [companies]
+      summary: Companies auflisten (Root-EntitySet)
+      parameters:
+        - $ref: '#/components/parameters/Filter'
+        - $ref: '#/components/parameters/Select'
+        - $ref: '#/components/parameters/Top'
+        - $ref: '#/components/parameters/OrderBy'
+        - $ref: '#/components/parameters/Prefer'
+      responses:
+        "200":
+          description: OData-Collection von Companies
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ODataCollectionCompany' }
+
+  /companies({companyId})/members:
+    parameters:
+      - $ref: '#/components/parameters/CompanyId'
+    get:
+      tags: [members]
+      summary: Members auflisten/filtern
+      description: |
+        Besitzt KEINE Personenfelder (`eMail`/`firstName`/`surname`) trotz gleichnamiger
+        Felder im B2U_SELECT-Feldkatalog des Backends — jene werden dort zwar
+        angefragt, sind laut Code-Kommentar aber nur auf `contacts` verlaesslich
+        vorhanden. Suchbar im Backend daher nur nach `systemModifiedAt` und der
+        Schluesselnummer `no`. Das Mitglieds-Flag wird zusaetzlich gegen den
+        gleichnamigen Contact (`contacts.no`) geprueft (bcMemberFlagsForKeys()).
+      parameters:
+        - $ref: '#/components/parameters/Filter'
+        - $ref: '#/components/parameters/Select'
+        - $ref: '#/components/parameters/Top'
+        - $ref: '#/components/parameters/OrderBy'
+        - $ref: '#/components/parameters/Count'
+        - $ref: '#/components/parameters/Prefer'
+      responses:
+        "200":
+          description: OData-Collection von Members
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ODataCollectionMember' }
+        "400":
+          description: |
+            $filter/$select auf eines der auf members nicht vorhandenen Personenfelder
+            (z.B. eMail) — BC antwortet mit "Could not find a property named ...".
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/ODataError' } }
+
+  /companies({companyId})/streetdirectories:
+    parameters:
+      - $ref: '#/components/parameters/CompanyId'
+    get:
+      tags: [streetdirectories]
+      summary: Deutsches Strassenverzeichnis auflisten/filtern
+      description: |
+        Live aus `Microsoft.NAV.streetdirectory` in OData-$metadata bestaetigt.
+        Der OData-Key ist zusammengesetzt aus `cityCodeID`, `streetCodeID`,
+        `fromHouseNoAlpha`, `toHouseNoAlpha` und `status`; `systemId` ist eine
+        separate GUID-Property und wird als lokaler Cache-Schluessel verwendet.
+      parameters:
+        - $ref: '#/components/parameters/Filter'
+        - $ref: '#/components/parameters/Select'
+        - $ref: '#/components/parameters/Top'
+        - $ref: '#/components/parameters/OrderBy'
+        - $ref: '#/components/parameters/Prefer'
+      responses:
+        "200":
+          description: OData-Collection von Strassenverzeichnis-Eintraegen
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ODataCollectionStreetDirectory' }
+
+  /subscriptions:
+    get:
+      tags: [subscriptions]
+      summary: Subscriptions auflisten (Root-EntitySet)
+      parameters:
+        - $ref: '#/components/parameters/Filter'
+        - $ref: '#/components/parameters/Select'
+        - $ref: '#/components/parameters/Top'
+        - $ref: '#/components/parameters/OrderBy'
+        - $ref: '#/components/parameters/Prefer'
+      responses:
+        "200":
+          description: OData-Collection von Subscriptions
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ODataCollectionSubscription' }
+
+  /:
+    get:
+      tags: [contacts, orders, companies, members, streetdirectories, subscriptions]
+      summary: OData-Service-Dokument (Auflistung verfuegbarer Entity-Sets)
+      description: |
+        Service-Root OHNE `/companies(...)`-Segment. Genutzt von bcListEntitySets()
+        (bc_contacts.php), um verfuegbare Entity-Sets zu ermitteln.
+      responses:
+        "200":
+          description: Liste der Entity-Sets
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ODataServiceDocument' }
+
+components:
+  parameters:
+    CompanyId:
+      in: path
+      name: companyId
+      required: true
+      schema: { type: string, format: uuid }
+      description: BC-Company-ID (im Code als BC_READ_BASE/.env fest hinterlegt)
+    Filter:
+      in: query
+      name: $filter
+      schema: { type: string }
+      description: |
+        OData-Filterausdruck. Datumsvergleiche auf reinen Date-Feldern (lastDateModified)
+        ohne Uhrzeit (`ge 2026-01-01`); auf DateTimeOffset-Feldern (systemModifiedAt)
+        vollstaendiges Literal (`ge 2026-01-01T00:00:00Z`), sonst HTTP 400.
+    Select:
+      in: query
+      name: $select
+      schema: { type: string }
+      description: Kommagetrennte Feldliste
+    Top:
+      in: query
+      name: $top
+      schema: { type: integer, minimum: 1 }
+    OrderBy:
+      in: query
+      name: $orderby
+      schema: { type: string }
+    Count:
+      in: query
+      name: $count
+      schema: { type: string, enum: ["true", "false"] }
+      description: Liefert @odata.count zusaetzlich zu den Datensaetzen
+    Prefer:
+      in: header
+      name: Prefer
+      schema: { type: string, example: "odata.maxpagesize=500" }
+      description: Steuert die Seitengroesse; Folgeseiten ueber @odata.nextLink
+
+  securitySchemes:
+    BCOAuth2ClientCredentials:
+      type: oauth2
+      description: |
+        Azure AD (Microsoft Entra ID) App-Registrierung, Client-Credentials-Flow.
+        .env-Variablen: OAUTH_TENANT_ID, OAUTH_CLIENT_ID, OAUTH_CLIENT_SECRET, OAUTH_SCOPE.
+      flows:
+        clientCredentials:
+          tokenUrl: https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token
+          scopes:
+            https://api.businesscentral.dynamics.com/.default: Voller API-Zugriff (Application Permission)
+
+  schemas:
+    ODataError:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:    { type: string }
+            message: { type: string }
+
+    ODataServiceDocument:
+      type: object
+      properties:
+        "@odata.context": { type: string }
+        value:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              kind: { type: string, example: EntitySet }
+              url:  { type: string }
+
+    ODataCollectionContact:
+      type: object
+      properties:
+        "@odata.context":  { type: string }
+        "@odata.count":    { type: integer, nullable: true }
+        "@odata.nextLink": { type: string, nullable: true, description: "Naechste Seite; null/fehlend = Ende erreicht" }
+        value:
+          type: array
+          items: { $ref: '#/components/schemas/Contact' }
+
+    ODataCollectionOrder:
+      type: object
+      properties:
+        "@odata.context":  { type: string }
+        "@odata.nextLink": { type: string, nullable: true }
+        value:
+          type: array
+          items: { $ref: '#/components/schemas/Order' }
+
+    ODataCollectionCompany:
+      type: object
+      properties:
+        "@odata.context":  { type: string }
+        "@odata.nextLink": { type: string, nullable: true }
+        value:
+          type: array
+          items: { $ref: '#/components/schemas/Company' }
+
+    ODataCollectionMember:
+      type: object
+      properties:
+        "@odata.context":  { type: string }
+        "@odata.nextLink": { type: string, nullable: true }
+        value:
+          type: array
+          items: { $ref: '#/components/schemas/Member' }
+
+    ODataCollectionStreetDirectory:
+      type: object
+      properties:
+        "@odata.context":  { type: string }
+        "@odata.nextLink": { type: string, nullable: true }
+        value:
+          type: array
+          items: { $ref: '#/components/schemas/StreetDirectory' }
+
+    ODataCollectionSubscription:
+      type: object
+      properties:
+        "@odata.context":  { type: string }
+        "@odata.nextLink": { type: string, nullable: true }
+        value:
+          type: array
+          items: { $ref: '#/components/schemas/Subscription' }
+
+    Contact:
+      type: object
+      description: Felder gemaess bcEntities()['contacts']['columns'] (bc_contacts.php) + B2U_SELECT (bc2usersync.php)
+      properties:
+        no:               { type: string, description: "Schluessel; entspricht user.id/userid im Backend" }
+        name:             { type: string }
+        searchName:       { type: string }
+        name2:            { type: string }
+        firstName:        { type: string }
+        surname:          { type: string }
+        companyName:      { type: string }
+        address:          { type: string }
+        address2:         { type: string }
+        city:             { type: string }
+        postCode:         { type: string }
+        county:           { type: string }
+        countryRegionCode: { type: string }
+        phoneNo:          { type: string }
+        eMail:            { type: string, format: email }
+        gobGender:        { type: string, nullable: true }
+        gobMember:
+          type: string
+          nullable: true
+          description: |
+            Standard-Feldname des Mitglieds-Flags (konfigurierbar, siehe
+            data/bc_member_config.json bzw. .env BC_MEMBER_FIELD). Truthy-Werte
+            ebenfalls konfigurierbar (Default: 1/true/yes/ja/y).
+        lastDateModified:
+          type: string
+          format: date
+          description: Einziges Entity-Set mit diesem Custom-Feld (reines Datum, kein DateTimeOffset)
+        systemId:         { type: string, format: uuid }
+        systemModifiedAt: { type: string, format: date-time }
+      additionalProperties: true
+
+    Order:
+      type: object
+      description: |
+        Live aus `/$metadata` (EntityType `Microsoft.NAV.order`, 2026-10-05).
+        `bearbeitet` ist Edm.String ohne Enum-Definition. Es existieren keine
+        Properties `status`, `shipmentStatus` oder `documentStatus`; damit stellt
+        dieses API-Modell keinen verlaesslichen BC-Lebenszyklus-/Lieferstatus bereit.
+        `systemCreatedAt` und `systemModifiedAt` sind technische Zeitstempel.
+      properties:
+        id:                  { type: integer, format: int32 }
+        adresszusatz:        { type: string, nullable: true }
+        iban:                { type: string, nullable: true }
+        firmaprivat:         { type: string, nullable: true }
+        email:               { type: string, nullable: true }
+        dublett:             { type: string, nullable: true }
+        blz:                 { type: string, nullable: true }
+        bic:                 { type: string, nullable: true }
+        betrag:              { type: number, format: double, nullable: true }
+        bearbeitet:          { type: string, nullable: true, description: Kein Status-Enum; Stichprobe lieferte ausschliesslich leere Werte. }
+        bank:                { type: string, nullable: true }
+        zahlungsmethode:     { type: string, nullable: true }
+        weitereBestellungen: { type: string, nullable: true }
+        vorname:             { type: string, nullable: true }
+        titel:               { type: string, nullable: true }
+        strasseAlt:          { type: string, nullable: true }
+        strasse:             { type: string, nullable: true }
+        plzAlt:              { type: string, nullable: true }
+        plz:                 { type: string, nullable: true }
+        ortAlt:              { type: string, nullable: true }
+        ort:                 { type: string, nullable: true }
+        nachname:            { type: string, nullable: true }
+        mnr:                 { type: string, nullable: true }
+        mitgliedchecked:     { type: string, nullable: true }
+        mediumcodierung:     { type: string, nullable: true }
+        medium:              { type: string, nullable: true }
+        landAlt:             { type: string, nullable: true }
+        land:                { type: string, nullable: true }
+        kontoinhaber:        { type: string, nullable: true }
+        konto:               { type: string, nullable: true }
+        institution:         { type: string, nullable: true }
+        identifikation:      { type: string, nullable: true }
+        anzahl:              { type: integer, format: int32, nullable: true }
+        createdOnWebsite:    { type: string, format: date-time, nullable: true }
+        anrede:              { type: string, nullable: true }
+        systemModifiedAt:    { type: string, format: date-time, nullable: true }
+        systemCreatedAt:     { type: string, format: date-time, nullable: true }
+
+    OrderCreateRequest:
+      type: object
+      description: |
+        Payload des externen order.php-CLI (nicht dieses Backend) — Feldnamen aus
+        buildPayload() in order.php, siehe order_sync_doku.md. Wird hier nur
+        referenziert, nicht im Detail spezifiziert, da order.php ausserhalb dieses
+        Repos liegt.
+      additionalProperties: true
+
+    Company:
+      type: object
+      description: |
+        Root-EntitySet `companies` (nicht company-scoped); live aus OData-$metadata
+        bestaetigt. Schluessel ist `id` (Edm.Guid), Aenderungsfeld `systemModifiedAt`.
+      properties:
+        id:               { type: string, format: uuid }
+        systemModifiedAt: { type: string, format: date-time }
+      additionalProperties: true
+
+    Member:
+      type: object
+      description: |
+        Feldkatalog aus B2U_SELECT (bc2usersync.php). Enthaelt trotz Anfrage KEINE
+        verlaesslichen Personenfelder — siehe Beschreibung des GET-Endpunkts.
+      properties:
+        no:                { type: string }
+        eMail:             { type: string, format: email, nullable: true }
+        firstName:         { type: string, nullable: true }
+        surname:           { type: string, nullable: true }
+        companyName:       { type: string, nullable: true }
+        name:              { type: string, nullable: true }
+        countryRegionCode: { type: string, nullable: true }
+        address:           { type: string, nullable: true }
+        postCode:          { type: string, nullable: true }
+        city:              { type: string, nullable: true }
+        gobGender:         { type: string, nullable: true }
+        gobMember:         { type: string, nullable: true }
+        systemModifiedAt:  { type: string, format: date-time }
+      additionalProperties: true
+
+    StreetDirectory:
+      type: object
+      description: |
+        Live aus `Microsoft.NAV.streetdirectory` in OData-$metadata bestaetigt.
+        Der zusammengesetzte OData-Key besteht aus `cityCodeID`, `streetCodeID`,
+        `fromHouseNoAlpha`, `toHouseNoAlpha` und `status`. `systemId` dient dem
+        lokalen Cache und als Probe-Property.
+      properties:
+        cityCodeID:       { type: string }
+        streetCodeID:     { type: string }
+        fromHouseNoAlpha: { type: string }
+        toHouseNoAlpha:   { type: string }
+        status:           { type: string }
+        systemId:         { type: string, format: uuid }
+        postCode:         { type: string, description: "Kandidaten: postCode, postcode, zipCode, plz" }
+        city:             { type: string, description: "Kandidaten: city, cityName, place, ort" }
+        street:           { type: string, description: "Kandidaten: street, streetName, name, strasse, streetname" }
+        systemModifiedAt: { type: string, format: date-time }
+      additionalProperties: true
+
+    Subscription:
+      type: object
+      description: Live aus `Microsoft.NAV.subscriptions` in OData-$metadata bestaetigt.
+      properties:
+        subscriptionId:   { type: string }
+        systemModifiedAt: { type: string, format: date-time }
+      additionalProperties: true

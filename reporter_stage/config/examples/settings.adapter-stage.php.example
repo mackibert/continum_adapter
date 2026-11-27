@@ -1,0 +1,6 @@
+<?php
+// Copy these settings into Stage's settings.local.php (default site and BB as needed).
+// Replace the origin if Stage's admin backend is served by another virtual host.
+$settings['dhs_adapter_restful_server'] = 'http://app01-live/rest';
+$settings['dhs_adapter_rest_service_key'] = '';
+// DHS_REST_BASE_URL / DHS_REST_SERVICE_KEY in PHP-FPM take precedence if present.

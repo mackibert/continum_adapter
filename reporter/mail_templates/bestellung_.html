@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ihre Bestellung</title>
+  <style>
+    body { margin: 0; padding: 0; background: #faf4f5; font-family: Arial, sans-serif; color: #191919; }
+    .bg { background: #faf4f5; }
+    .outer { padding: 24px 12px; }
+    .mail { max-width: 720px; width: 100%; background: #ffffff; border-collapse: collapse; }
+    .brand { padding: 24px 28px; background: #eed3d7; color: #a82536; font-size: 13px; font-weight: 600; }
+    .headline-wrap { padding: 20px 28px 12px 28px; }
+    .headline { margin: 0; font-size: 30px; line-height: 1.2; color: #a82536; }
+    .content { padding: 8px 28px 28px 28px; font-size: 16px; line-height: 1.55; }
+    .help { padding: 24px 28px; background: #a82536; color: #ffffff; }
+    .help h2 { margin: 0 0 10px 0; font-size: 22px; line-height: 1.2; color: #ffffff; }
+    .help p { margin: 0 0 6px 0; }
+    .help .phone { font-size: 28px; font-weight: 600; }
+    .help .last { margin: 0; }
+    .legal { padding: 14px 28px; background: #8d1f2d; color: #ffffff; font-size: 12px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="bg">
+    <tr>
+      <td align="center" class="outer">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="720" class="mail">
+          <tr>
+            <td class="brand">Deutsche Herzstiftung e.V.</td>
+          </tr>
+          <tr>
+            <td class="headline-wrap">
+              <h1 class="headline">Ihre Bestellung</h1>
+            </td>
+          </tr>
+          <tr>
+            <td class="content">
+              {{ANREDE}},<br>
+              <br>
+              herzlichen Dank fuer Ihre Bestellung. Gerne bestaetigen wir Ihnen den Eingang Ihrer
+              Bestellung mit der Bestellnummer: {{ORDERNUMBER}}<br>
+              <br>
+              Sobald die Ware versandfertig ist, wird sie an die von Ihnen angegebene Lieferadresse
+              versendet.<br>
+              <br>
+              <b>Zusammenfassung Ihrer Bestellung: {{ORDERNUMBER}}</b><br>
+              <br>
+              {{BASKET}}
+              <br>
+              <b>{{TITEL}}</b><br>
+              <br>
+              {{USER}}
+              <br>
+              <br>
+              {{KOSTEN}}
+              {{VORKASSE}}
+              {{LASTSCHRIFT}}
+              {{FREI}}
+              <br>
+              Mit herzlichen Gruessen<br>
+              Ihre Deutsche Herzstiftung<br>
+              <br>
+              <br>
+              <b>Bitte beachten Sie: Diese E-Mail wurde automatisch erstellt. Hierauf bitte nicht antworten.</b>
+            </td>
+          </tr>
+          <tr>
+            <td class="help">
+              <h2>Fragen zur Bestellung?</h2>
+              <p>Rufen Sie uns an:</p>
+              <p>Informationsservice</p>
+              <p class="phone">069 955128-400</p>
+              <p>Mo-Fr: 09.00-16.00 Uhr.</p>
+              <p class="last">E-Mail: bestellung@herzstiftung.de</p>
+            </td>
+          </tr>
+          <tr>
+            <td class="legal">
+              Datenschutz: https://www.herzstiftung.de/datenschutz<br>
+              Impressum: https://www.herzstiftung.de/impressum<br>
+              &copy; Deutsche Herzstiftung 2022
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

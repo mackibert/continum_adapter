@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<title>Admin Konsole</title>
+<style>
+  body {
+    font-family: 'DIN Alternate', Arial, sans-serif;
+    background-color: #f6f7f8;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h3 {
+    font-weight: normal;
+    color: #222;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 4px;
+    margin-top: 40px;
+  }
+
+  label {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  input[type="date"] {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 15px;
+  }
+
+  .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  button {
+    background-color: #005b96;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-family: inherit;
+  }
+
+  button:hover {
+    background-color: #003f67;
+  }
+
+  button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+  }
+</style>
+</head>
+<body>
+
+<h3>Reports</h3>
+<div class="button-group">
+  <button onclick="starteSkript('topics/reports/report.php')">Report GF</button>
+  <button onclick="starteSkript('topics/reports/stats.php')">Bestellstatistik (<small>stats.php</small>)</button> &nbsp;<button onclick="starteSkript('topics/reports/stats.php', { debug: '1' })">test</button>
+</div>
+
+<h3>Spender / Mitglieder</h3>
+
+<label for="datumInput">Datum des Reports:</label>
+<input type="date" id="datumInput" value="<?php echo date('Y-m-d'); ?>">
+
+<div class="button-group">
+  <button onclick="starteMitglieder('Spender')">Liste neue Spenden</button>
+  <button onclick="starteMitglieder('Mitglieder')">Liste neue Mitglieder</button>
+  <button onclick="starteMitglieder('SpenderDSHF')">Liste neue Spenden DSHF</button>
+</div>
+
+<h3>BA</h3>
+<div class="button-group">
+  <button onclick="starteSkript('topics/ba/ap_sync.php')">Sync AP</button>
+  <button onclick="starteSkript('topics/ba/ba_sync.php')">Sync BA</button>
+</div>
+
+<h3>Ordernumber</h3>
+<div class="button-group">
+  <button onclick="starteSkript('topics/ordernumber/ordernumber.php')">Ordernumber</button>
+  <button onclick="starteSkript('topics/ordernumber/ordernumber.php', { mode: 'orderNumberCompanies' })">Ordernumber Company</button>
+  <button onclick="starteSkript('topics/ordernumber/ordernumber_beauftragte.php')">Ordernumber BA</button>
+</div>
+
+<script>
+function starteMitglieder(modus) {
+  const datum = document.getElementById('datumInput').value;
+  if (!datum) {
+    alert('Bitte wählen Sie ein Datum aus.');
+    return;
+  }
+  starteSkript('topics/mitgliederSpender/spender.php', {
+    datum: datum,
+    modus: modus
+  });
+}
+
+function starteSkript(scriptPath, params = {}) {
+  let url = 'run.php?script=' + encodeURIComponent(scriptPath);
+  Object.keys(params).forEach(key => {
+    url += '&' + encodeURIComponent(key) + '=' + encodeURIComponent(params[key]);
+  });
+
+  fetch(url)
+    .then(response => response.text())
+    .then(data => {
+      alert('Ausgabe:\n' + data);
+    })
+    .catch(error => {
+      console.error('Fehler:', error);
+      alert('Es ist ein Fehler aufgetreten.');
+    });
+}
+</script>
+
+</body>
+</html>
+
+<script>
+function starteSkript(scriptPath, params = {}) {
+  // Basis-URL
+  let url = 'run.php?script=' + encodeURIComponent(scriptPath);
+
+  // Weitere Parameter anhängen
+  Object.keys(params).forEach(key => {
+    url += '&' + encodeURIComponent(key) + '=' + encodeURIComponent(params[key]);
+  });
+
+  fetch(url)
+    .then(response => response.text())
+    .then(data => {
+      alert('Ausgabe:\n' + data);
+    })
+    .catch(error => {
+      console.error('Fehler:', error);
+      alert('Es ist ein Fehler aufgetreten.');
+    });
+}
+
+function starteMitglieder(mode) {
+  const datum = document.getElementById('datumInput').value;
+  if (!datum) {
+    alert('Bitte ein Datum wählen.');
+    return;
+  }
+  starteSkript('topics/mitgliederSpender/spender.php', {
+    mode: mode,
+    datum: datum
+  });
+}
+
+
+</script>

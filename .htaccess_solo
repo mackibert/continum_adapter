@@ -1,0 +1,12 @@
+# Schutz sensibler Dateien vor Web-Zugriff
+<FilesMatch "(^\.env|\.env$|\.env\..*|^\.|\.ini$|\.log$|\.sql$)">
+    Require all denied
+</FilesMatch>
+
+# Ausnahme: .secscan von aussen erreichbar
+<Files ".secscan">
+    Require all granted
+</Files>
+
+# Verzeichnis-Listing verbieten
+Options -Indexes

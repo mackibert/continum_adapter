@@ -1,0 +1,153 @@
+'==============================================================
+' DHS Admin-Backend — FundraisingBox Module
+' Dateien: frb_no_user.php, frb_monitor.php,
+'          monitoring/events.php
+'==============================================================
+
+@startuml frb_no_user_list
+title GET frb_no_user.php (Liste "FRB nachbearbeiten")
+
+actor Admin as A
+participant "frb_no_user.php" as R
+database "DB\n(frbobject, user, mailer)" as DB
+
+A -> R : GET frb_no_user.php\n[?from=&to=&email=&p=]
+R -> R : requireModule('mitglieder')
+
+R -> DB : COUNT(*) FROM frbobject f\nLEFT JOIN user u ON u.email = f.email\nWHERE (u.email IS NULL\n  OR NOT EXISTS (\n    SELECT 1 FROM mailer m\n    WHERE m.address = f.email\n    AND DATE(m.timestamp) = f.timestamp\n  ))\n[+ Datumsfilter, E-Mail-Filter]
+DB --> R : total
+
+R -> DB : SELECT f.transaction_id, f.email,\nf.first_name, f.last_name,\nf.amount, f.source_name,\nf.mitglied, f.timestamp,\n(COUNT mailer entries) AS mailer_count,\n(SELECT u2.uid ...) AS user_uid\nFROM frbobject f\nLEFT JOIN user u ...\nWHERE ...\nLIMIT 50 OFFSET n
+DB --> R : rows[]
+
+R --> A : renderList(rows[])
+
+note right of R
+  Zeile erscheint wenn:
+  1) Kein User mit gleicher E-Mail, ODER
+  2) Kein Mailer-Eintrag vom gleichen Datum
+end note
+
+@enduml
+
+
+@startuml frb_no_user_send
+title POST frb_no_user.php (Mail senden)
+
+actor Admin as A
+participant "frb_no_user.php" as R
+database "DB\n(frbobject, mailer)" as DB
+participant "SmtpMailer" as M
+participant "Mail-Template\n(mail_templates/)" as T
+
+note over A
+  Aufruf via AJAX (fetch) oder direktes POST
+  AJAX: ?ajax=1 im Body
+end note
+
+A -> R : POST action=send_mail\ntransaction_id, mail_type\n(spende|mitglied|dshf)\ncsrf_token, [ajax=1]
+
+R -> R : verifyCsrf()
+R -> DB : SELECT * FROM frbobject\nWHERE transaction_id = ?
+DB --> R : frb row
+
+alt nicht gefunden
+    R --> A : Fehler (Flash oder JSON)
+end
+
+R -> T : file_get_contents(\n  mail_templates/spende.html\n  oder mitglied.html\n)
+T --> R : HTML-Template
+
+R -> R : str_replace(\n  {{LIEBER}}, {{NACHNAME}},\n  {{INTERVALL}}, {{BETRAG}},\n  {{MAIL}}, {{PASSWORD}}\n)
+
+R -> M : send(\n  an: frb.email\n  subject: "Vielen Dank für Ihre Spende"\n    oder "Ihre Mitgliedschaft..."\n  body: HTML\n)
+M --> R : ok
+
+R -> DB : INSERT IGNORE INTO mailer\n(address, subject, content, checksum,\n timestamp = frb.timestamp + ' 12:00:00')
+
+note right: Timestamp = FRB-Objekt-Datum\n→ entfernt Zeile aus Liste
+
+alt AJAX-Request
+    R --> A : JSON {ok: true, message: "..."}
+else normaler POST
+    R --> A : Flash + redirect
+end
+
+@enduml
+
+
+@startuml frb_monitor
+title GET frb_monitor.php (FRB-Proxy Monitoring-Dashboard)
+
+actor Admin as A
+participant "frb_monitor.php" as R
+database "DB\n(frb_monitor_events)" as DB
+
+A -> R : GET frb_monitor.php
+R -> R : requireModule('fundraisingbox')
+
+R -> DB : CREATE TABLE IF NOT EXISTS\nfrb_monitor_events\n(auto-create beim ersten Aufruf)
+
+R -> DB : SELECT COUNT(*) requests,\nSUM(CASE amount) transactions,\nSUM(CASE WARN) warnings,\nSUM(CASE ERROR) errors\nFROM frb_monitor_events\nWHERE ts >= NOW() - INTERVAL 24 HOUR
+DB --> R : kpis
+
+R -> DB : SELECT MAX(ts) last_ts,\nSUM(severity='ERROR') errors,\nSUM(severity='WARN') warnings\nFROM frb_monitor_events\nWHERE ts >= NOW() - INTERVAL 15 MINUTE
+DB --> R : status15min
+
+note right of R
+  Ampel-Logik:
+  - Rot:  ERROR in 15 min
+  - Gelb: WARN in 15 min
+  - Grün: keine Events
+  - Grau: keine Daten
+end note
+
+R -> DB : SELECT event_type, severity,\nCOUNT(*) AS cnt\nFROM frb_monitor_events\nWHERE ts >= NOW() - INTERVAL 24 HOUR\nGROUP BY event_type, severity
+DB --> R : breakdown[]
+
+R -> DB : SELECT ts, event_type, severity,\ncontext, request_id\nFROM frb_monitor_events\nWHERE severity IN ('WARN','ERROR')\nORDER BY ts DESC LIMIT 20
+DB --> R : recentAlerts[]
+
+R --> A : renderDashboard(\n  kpis, status15min,\n  breakdown[], recentAlerts[]\n)
+
+note right of A
+  Auto-Refresh alle 60s
+  (Countdown-JS im Browser)
+end note
+
+@enduml
+
+
+@startuml monitoring_events
+title POST monitoring/events.php (FRB-Proxy → Admin-Backend)
+
+participant "FRB-Adapter\n(Proxy)" as FRB
+participant "monitoring/\nevents.php" as R
+database "DB\n(frb_monitor_events)" as DB
+
+FRB -> R : POST /monitoring/events\nHeader: Authorization: Bearer <TOKEN>\nBody: JSON {\n  request_id,\n  timestamp (ISO-8601),\n  source,\n  event_type,\n  severity (INFO|WARN|ERROR),\n  context: {...}\n}
+
+R -> R : hash_equals(\n  'Bearer '+MONITOR_AUTH_TOKEN,\n  Authorization header\n)
+
+alt Token ungültig
+    R --> FRB : 401 JSON {error: "unauthorized"}
+end
+
+alt Methode != POST
+    R --> FRB : 405 JSON {error: "method_not_allowed"}
+end
+
+R -> R : json_decode(body)
+alt JSON ungültig
+    R --> FRB : 400 JSON {error: "invalid_json"}
+end
+
+R -> R : Pflichtfelder prüfen:\nrequest_id, timestamp,\nsource, event_type, severity
+
+R -> R : DateTimeImmutable::createFromFormat(\n  DateTime::ATOM, timestamp\n)\n→ Y-m-d H:i:s.v
+
+R -> DB : INSERT INTO frb_monitor_events\n(request_id, ts, source,\n event_type, severity, context)
+
+R --> FRB : 204 No Content
+
+@enduml

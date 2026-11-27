@@ -1,0 +1,133 @@
+'==============================================================
+' DHS Admin-Backend — AJAX-Endpunkte & API
+' Endpunkte: check_email, check_id, check_duplicate,
+'            send_token, mailer_entries, log_access
+'==============================================================
+
+@startuml check_email
+title GET ?action=check_email (AJAX)
+
+participant "Browser\n(Formular-JS)" as B
+participant "index.php" as R
+database "DB\n(user)" as DB
+
+B -> R : GET ?action=check_email\n&email=...&exclude_uid=...
+R -> DB : SELECT uid,firstname,lastname\nFROM user WHERE email = ?\n(AND uid != excludeUid)
+DB --> R : result
+
+R --> B : JSON {exists: bool, user: {...}|null}
+
+note right of B
+  Aufruf bei jedem Keystroke im E-Mail-Feld
+  (debounced); zeigt Inline-Warnung im Formular
+end note
+
+@enduml
+
+
+@startuml check_id
+title GET ?action=check_id (AJAX)
+
+participant "Browser\n(Formular-JS)" as B
+participant "index.php" as R
+database "DB\n(user)" as DB
+
+B -> R : GET ?action=check_id\n&id=...&exclude_uid=...
+R -> DB : SELECT uid,firstname,lastname\nFROM user WHERE id = ?\n(AND uid != excludeUid)
+DB --> R : result
+
+R --> B : JSON {exists: bool, user: {...}|null}
+
+@enduml
+
+
+@startuml check_duplicate
+title GET ?action=check_duplicate (AJAX)
+
+participant "Browser\n(Formular-JS)" as B
+participant "index.php" as R
+database "DB\n(user)" as DB
+
+B -> R : GET ?action=check_duplicate\n&firstname=...&lastname=...\n&street=...&zipcode=...&city=...\n&exclude_uid=...
+
+R -> DB : SELECT uid,id,firstname,lastname,\nstreet,streetno,zipcode,city,email\nFROM user\nWHERE firstname=? AND lastname=?\n[AND street|zipcode|city=?]\n[AND uid != excludeUid]\nLIMIT 5
+DB --> R : duplicates[]
+
+R --> B : JSON {found: bool, duplicates: [...]}
+
+@enduml
+
+
+@startuml send_token
+title POST ?action=send_token (AJAX) — Zugangslink senden
+
+participant "Browser\n(Detailseite)" as B
+participant "index.php" as R
+participant "FRB-Adapter\n(tokentool)" as FRB
+
+note over B
+  Button nur aktiv wenn $isMember = true
+end note
+
+B -> R : POST ?action=send_token\n(id, uid, csrf_token)
+R -> R : verifyCsrf()
+
+alt CSRF ungültig
+    R --> B : JSON {ok: false, error: "CSRF"}
+end
+
+R -> FRB : GET /tokentool/sendtoken.php\n?id=memberId&uid=memberUid\n(timeout: 10s)
+FRB --> R : response text
+
+alt Request fehlgeschlagen
+    R --> B : JSON {ok: false, error: "Request failed"}
+else Erfolg
+    R --> B : JSON {ok: true, response: "..."}
+end
+
+@enduml
+
+
+@startuml mailer_entries
+title GET ?action=mailer_entries (AJAX)
+
+participant "Browser\n(Detailseite)" as B
+participant "index.php" as R
+database "DB\n(mailer)" as DB
+
+B -> R : GET ?action=mailer_entries&email=...
+R -> R : requireLogin()
+
+R -> DB : SELECT id,timestamp,address,\nsubject,content\nFROM mailer WHERE address = ?\nORDER BY timestamp DESC LIMIT 50
+DB --> R : entries[]
+
+R --> B : JSON [{id, timestamp, address,\nsubject, content}, ...]
+
+@enduml
+
+
+@startuml log_access
+title POST ?action=log_access (API — öffentlich, API-Key-geschützt)
+
+participant "Externe App\n(DHS-Adapter)" as EXT
+participant "index.php" as R
+database "DB\n(user_access_log)" as DB
+
+EXT -> R : POST ?action=log_access\nHeader: X-API-Key: ...\nBody: user_id, action (login|logout)\n       ip, user_agent
+
+R -> R : hash_equals(API_KEY, provided)
+
+alt API-Key ungültig
+    R --> EXT : 401 JSON {ok:false, error:"Unauthorized"}
+end
+
+alt Pflichtfelder fehlen oder action ungültig
+    R --> EXT : 400 JSON {ok:false, error:"Invalid params"}
+end
+
+R -> DB : ensureAccessLog()\nINSERT INTO user_access_log\n(user_id, action, ip_address, user_agent)
+DB --> R : ok
+
+R --> EXT : 200 JSON {ok: true}
+
+@enduml

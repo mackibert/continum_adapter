@@ -1,0 +1,14 @@
+# Speichere diese Datei als .htaccess im selben Verzeichnis wie proxy.php
+# Leitet alle Anfragen an proxy.php weiter (außer wenn die Datei direkt existiert)
+
+Options -Indexes
+CGIPassAuth On
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Echte Dateien direkt ausliefern (z.B. proxy.php selbst)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Alles andere → proxy.php
+RewriteRule ^ proxy.php [QSA,L]

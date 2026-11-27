@@ -1,0 +1,7 @@
+# Schutz sensibler Dateien vor Web-Zugriff
+<FilesMatch "(^\.env|\.env$|\.env\..*|^\.|\.ini$|\.log$|\.sql$)">
+    Require all denied
+</FilesMatch>
+
+# Verzeichnis-Listing verbieten
+Options -Indexes

@@ -1,0 +1,3 @@
+# Verzeichnis für die zentrale Konfiguration.
+# registry.php (versioniert) definiert alle Config-Schlüssel.
+# audit.log (nicht versioniert) protokolliert Änderungen über konfiguration.php.

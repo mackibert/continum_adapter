@@ -1,0 +1,7 @@
+# Authorization-Header an PHP-CGI/FastCGI weiterleiten
+CGIPassAuth On
+
+# Fallback fuer aeltere Apache-Versionen / mod_rewrite
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

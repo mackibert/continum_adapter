@@ -1,0 +1,13 @@
+# /admin/monitoring/.htaccess
+# Webhook-Endpoint, eigene Bearer-Token-Auth in events.php — Basic-Auth raus
+AuthType None
+Require all granted
+Satisfy Any
+
+RewriteEngine On
+
+# FRB-Proxy Monitoring Endpoint: /monitoring/events → monitoring/events.php
+# RewriteRule ^monitoring/events$ monitoring/events.php [L]
+
+# Apple Wallet PassKit Web Service
+RewriteRule ^v1(/.*)?$ wallet_service.php [L,QSA]

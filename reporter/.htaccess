@@ -1,0 +1,88 @@
+Options -Indexes
+RewriteEngine On
+
+
+
+RewriteRule ^wallet/certs(?:/|$) - [F,L,NC]
+
+RewriteRule ^(?:lib|tests)(?:/|$) - [F,L,NC]
+
+# Defense in depth: runtime data, hidden files and local artifacts are not web content.
+RewriteRule ^data(?:/|$) - [F,L,NC]
+RewriteRule ^uploads(?:/|$) - [F,L,NC]
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L,NC]
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)(?:\.(?:sql(?:\.(?:gz|bz2|xz))?|dump|log|bak|backup|old|orig|save|swp|ini|conf|pem|key|crt|sqlite|sqlite3|db)|\.php(?:_|~|\.bak|\.old|\.orig|\.save))$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "(?i)(?:\.(?:sql(?:\.(?:gz|bz2|xz))?|dump|log|bak|backup|old|orig|save|swp|ini|conf|pem|key|crt|sqlite|sqlite3|db)|\.php(?:_|~|\.bak|\.old|\.orig|\.save))$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Authorization-Header an PHP durchreichen (Apache/PHP-FPM verwirft ihn sonst,
+# wodurch "Authorization: Bearer …" bei API-Aufrufen nicht ankommt → 401).
+<IfModule mod_setenvif.c>
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+</IfModule>
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# FRB-Proxy Monitoring Endpoint: /monitoring/events → monitoring/events.php
+RewriteRule ^monitoring/events$ monitoring/events.php [L]
+
+# Push-Exporter REST-Endpunkte mit tokenbasierter Authentifizierung.
+RewriteRule ^rf_status/?$ rf_api.php?endpoint=rf_status [L,QSA]
+RewriteRule ^rf_events/?$ rf_api.php?endpoint=rf_events [L,QSA]
+RewriteRule ^rf_landkreise/?$ rf_api.php?endpoint=rf_landkreise [L,QSA]
+RewriteRule ^rf_aktionspartner/?$ rf_api.php?endpoint=rf_aktionspartner [L,QSA]
+RewriteRule ^rf_ba_bestellungen/?$ rf_api.php?endpoint=rf_ba_bestellungen [L,QSA]
+RewriteRule ^rf_lksk/?$ rf_api.php?endpoint=rf_lksk [L,QSA]
+
+# Deutsches PLZ/Ort/Straßen-Verzeichnis für Drupal (oss_page2, Warenkorb-Adressfelder)
+RewriteRule ^addresses/de/postal-codes/([^/]+)/streets/?$ address_streets_api.php?plz=$1&mode=streets [L,QSA]
+RewriteRule ^addresses/de/postal-codes/([^/]+)/?$ address_streets_api.php?plz=$1 [L,QSA]
+
+# Server-zu-Server-Aufruf (Drupal): eigene Bearer-Token-Auth in address_streets_api.php,
+# daher hier von einer evtl. vorgeschalteten Basic-Auth (z.B. Stage-Vhost) ausnehmen.
+# Greift nur, wenn diese per .htaccess/<Directory> mit AllowOverride AuthConfig gesetzt ist —
+# Plesk "Protected Directories" muss stattdessen im Panel ausgenommen werden.
+<IfModule mod_authz_core.c>
+    <Files "address_streets_api.php">
+        Require all granted
+    </Files>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <Files "address_streets_api.php">
+        Satisfy Any
+        Allow from all
+    </Files>
+</IfModule>
+
+# REST-Auth erfolgt in rf_api.php über RF_API_TOKEN.
+<IfModule mod_authz_core.c>
+    <Files "rf_api.php">
+        Require all granted
+    </Files>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <Files "rf_api.php">
+        Satisfy Any
+        Allow from all
+    </Files>
+</IfModule>
+
+# Apple Wallet PassKit Web Service
+RewriteRule ^v1(/.*)?$ wallet_service.php [L,QSA]
+
+# Native adapter replacement. REST_ENABLED controls activation independently.
+RewriteRule ^rest(?:/.*)?$ rest/index.php [L,QSA]
+# Internal services must only be included by PHP, never served directly.
+RewriteRule ^adapter_services/ - [F,L]
+# Analysis downloads pass through the authenticated admin page.
+RewriteRule ^docs/adapter-services\.md$ - [F,L]
+RewriteRule ^tests/adapter/ - [F,L]

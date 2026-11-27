@@ -1,0 +1,304 @@
+<?php
+include '/home/adapter/crons/connect.php';
+
+require_once '/home/adapter/epi/nusoap/nusoap.php';
+require_once '/home/adapter/epi/sanitize.php';
+
+$attributeNames = array('salutation', 'firstname', 'lastname');
+
+//phpinfo();
+
+
+// Document the request
+$fields = [
+    'ernie' => 'email',
+    'ernie_sal' => 'string',
+    'ernie_first' => 'string',
+    'ernie_last' => 'string',
+    'bert' => 'int',
+    'show' => 'string'
+];
+
+
+
+if (1 == 2) {
+
+    $sql_admin = ("select distinct(email), company, firstname, lastname from newsletter where timestamp>'2022-10-31';");
+    $result = mysqli_query($dbAdapter, $sql_admin);
+    foreach ($result as $row) {
+       
+        $attributeValues = array('',$row['firstname'], $row['lastname']);
+
+        if ($row['company'] == "DHS") {
+            ////echo "for DHS<br/>";
+            easyAddToBroadmail($row['email'], $attributeNames, $attributeValues, '');
+        } else {
+            ////echo "for KHS<br/>";
+            
+            easyAddToBroadmailKHS($row['email'], $attributeNames, $attributeValues, '');
+        }
+    }
+    mysqli_close($db);
+
+} else {
+    
+    $message = "TS: " . time() . " ";
+    
+    $fields = [
+        'ernie' => 'email',
+        'ernie_sal' => 'string',
+        'ernie_first' => 'string',
+        'ernie_last' => 'string',
+        'bert' => 'int',
+        'show' => 'string'
+    ];
+    
+    $data = sanitize($_GET, $fields);
+    
+    if (isset($data["ernie"])) {
+        $email = str_replace(" ", "", $data["ernie"]);
+        $salutation = str_replace(" ", "", $data["ernie_sal"]);
+        $firstname = str_replace(" ", "", $data["ernie_first"]);
+        $lastname = str_replace(" ", "", $data["ernie_last"]);
+        $remove = str_replace(" ", "", $data["bert"]);
+        $company = str_replace(" ", "", $data["show"]);
+        
+   
+        
+    } else {
+        /*
+        $email = "r-bausch@t-online.de";
+        $salutation = "Herr";
+        $firstname = "Rainer";
+        $lastname = "Bausch";
+        $remove = "0";
+        $company = "DHS";
+ */
+        $email = "schramm20240213_1@objectix.de";
+        $salutation = "Herr";
+        $firstname = "Markus";
+        $lastname = "Schramm";
+        $remove = "0";
+        $company = "DHS";
+    }
+    $attributeValues = array($salutation, $firstname, $lastname);
+    
+    $myfile = fopen("esc-log.log", "a") or die("Unable to open file!");
+    if ($remove=="0") {
+        $txt = "+" . $email . " " . $remove . " " . $company . "\n";
+    } else {
+        $txt = "-" . $email . " " . $remove . " " . $company . "\n";
+    }
+    fwrite($myfile, $txt);
+    fclose($myfile);
+
+    
+    $sql_admin = ("select email from newsletter where email='" . $email . "';");
+    ////echo $sql_admin;
+    $result = mysqli_query($dbAdapter, $sql_admin);
+    $row_cnt = $result->num_rows;
+    //echo "Count : " . $row_cnt . "\n";
+    
+    /////
+    // Löschen
+    
+    if ($remove==1) {
+       //if ($row_cnt<3) {
+           //echo "remove";
+           store($firstname, $lastname, $email, ($row_cnt + 1000), $company, "REMOVED");
+           $message .= (easyRemoveFromBroadmail($email, [], []));
+       /*} else {
+           //echo "RR" . $row_cnt;
+           store($firstname, $lastname, $email, ($row_cnt + 1000), $company, "REMOVING declined, no further action");
+       }*/
+        //Redirect('https://www.herzstiftung.de/newsletter-abbestellen', false);
+        $myfile = fopen("/home/adapter/unsubscribe/unsubscriber.list", "a") or die("Unable to write unsubscriber.list file!");
+        fwrite($myfile, time() . ";" . date("Y-m-d H:i:s") . ";" . $email . ";confirmed\n");
+        fclose($myfile);
+    }
+    
+    /////
+    // Hinzufügen
+    
+    if ($remove==0) {
+        
+        $myfile = fopen("/home/adapter/unsubscribe/unsubscriber.list", "a") or die("Unable to write unsubscriber.list file!");
+        fwrite($myfile, time() . ";" . date("Y-m-d H:i:s") . ";" . $email . ";confirmed\n");
+        fclose($myfile);
+        
+       if ($row_cnt==0) {
+           //echo "a";
+           if (isset($company) && $company == "DHS") {
+               //echo "ad";
+               $message .= "for DHS<br/>";
+               $message .= easyAddToBroadmail($email, $attributeNames, $attributeValues, $message);
+           }
+
+           if (isset($company) && $company == "KHS") {
+               //echo "dk";
+               $message .= "for KHS<br/>";
+               $message .= easyAddToBroadmailKHS($email, $attributeNames, $attributeValues, $message);
+           }
+           store($firstname, $lastname, $email, ($row_cnt + 1), $company, "ADDED");
+          
+       } else {
+           //echo "RA";
+           store($firstname, $lastname, $email, ($row_cnt + 1), $company, "ADDING declined, no further action");
+       }
+        //Redirect('https://www.herzstiftung.de/newsletter-abbestellen', false);
+    }
+    
+    
+}
+
+
+
+function store($firstname, $lastname, $email, $remove, $company, $message)
+{
+    ////echo $firstname . " " . $lastname . " " . $email . " " . $remove . " " . $company . " " . $message;
+    
+    global $dbAdapter;
+    $sql_admin = ("insert into newsletter (firstname, lastname, email, remove, company, message) values ('" . $firstname . "', '" . $lastname . "', '" . $email . "', '" . $remove . "', '" . $company . "', '" . $message . "')");
+    ////echo $sql_admin;
+    mysqli_query($dbAdapter, $sql_admin);
+}
+
+function easyAddToBroadmail($email, $attributeNames, $attributeValues, $message)
+{
+    $message .= "easyAddToBroadmail<br/>";
+    $sessionId = broadmail_login();
+    $recipientListId = 4055334043;
+    $optinProcessId = 4055334042;
+    $message .= broadmail_add2broadmail($sessionId, $recipientListId, $optinProcessId, $email, $attributeNames, $attributeValues, $message);
+
+    broadmail_logout($sessionId);
+
+    return $message;
+}
+
+function easyAddToBroadmailKHS($email, $attributeNames, $attributeValues, $message)
+{
+    $sessionId = broadmail_login();
+    $recipientListId = 358256932018;
+    $optinProcessId = 361668147118;
+    $message .= broadmail_add2broadmail($sessionId, $recipientListId, $optinProcessId, $email, $attributeNames, $attributeValues, $message);
+
+    broadmail_logout($sessionId);
+
+    return $message;
+}
+
+function easyRemoveFromBroadmail($email, $attributeNames, $attributeValues)
+{
+    $sessionId = broadmail_login();
+    $recipientListId = new SoapVar(XSD_LONG, array('encoding'=>'UTF-8'), '4055334043');
+    $broadmail_result = broadmail_removeFromBroadmail($sessionId, $recipientListId, $email, $attributeNames, $attributeValues);
+
+    broadmail_logout($sessionId);
+
+    return $broadmail_result;
+}
+
+function broadmail_login()
+{
+    //$client = new nusoap_client('https://api.broadmail.de/soap11/RpcSession?wsdl'); //
+    $client = new SoapClient('https://api.campaign.episerver.net/soap11/RpcSession?wsdl');
+
+    $mandatorId = 4055334030;
+    $mandatorId = new SoapVar('4055334030', XSD_LONG); //, array('encoding' => 'UTF-8'));
+
+    $username = 'online@dhs-frankfurt.de';
+    $password = 'Haschen#NsF';
+    
+    //$session = $client->_call('login',array($mandatorId, $mandatorId, $mandatorId));
+    //echo "Trying to login\n";
+    //var_dump($client);
+
+    $session = $client->login($mandatorId, $username, $password);
+    //$session = $client->call('login', array($mandatorId, $username, $password));
+
+    //echo "Login tried\n";
+    //var_dump($session);
+    return $session;
+
+    /*$operation = $webservice->add2($session, $recipientListId, $optinProcessId, $recipientId, $emailAddress, $attributeNames, $attributeValues);
+$message .=  "broadmail_login3<br/>";
+$session = $client->logout($session);
+$message .=  "broadmail_login4<br/>";
+$message .=  '<pre>';
+var_dump($operation);
+$message .=  '</pre>';
+
+$message .=  "broadmail_login<br/>";
+$err = $client->getError();
+if ($err) {
+$message .=  '<h2>Constructor error</h2><pre>' . $err . '</pre>';
+}
+
+$mand = (int)4055334030;
+$mand = new SoapVar(XSD_LONG, '4055334030');
+// bm73eh61
+$param = array('mandatorId' => $mand, 'userID' => 'online@dhs-frankfurt.de', 'password' => 'Haschen#NsF');
+$message .=  var_dump($param) . "<br/>";
+$result = $client->call('login', $param);
+
+// Check for a fault
+if ($client->fault) {
+$message .=  "login-client fault<br/>";
+$message .=  '<h2>Fault</h2><pre>';
+print_r($result);
+$message .=  '</pre>';
+} else {
+// Check for errors
+$err = $client->getError();
+if ($err) {
+// Display the error
+$message .=  '<h2>Error</h2><pre>' . $err . '</pre>';
+} else {
+// Display the result
+//print_r("SESSION_ID from optivo <b>" . $result . "</b>");
+$message .=  "SESSION_ID from optivo <b>" . $result . "</b><br/>";
+return $result;
+}
+}
+ */
+}
+
+function broadmail_logout($sessionId)
+{
+
+    /* $param = array('sessionId' => $sessionId);
+return broadmail_call("logout", $param); */
+}
+
+function broadmail_add2broadmail($sessionId, $recipientListId, $optinProcessId, $email, $attributeNames, $attributeValues, $message)
+{
+
+    $message .= "broadmail_add2broadmail<br/>";
+    $message .= $sessionId . "<br/>";
+    $message .= $recipientListId . "<br/>";
+    $message .= $recipientListId . "<br/>";
+    $message .= $optinProcessId . "<br/>";
+    $message .= $email . "<br/>";
+    $message .= var_dump($attributeNames) . "<br/>";
+    $message .= var_dump($attributeValues) . "<br/>";
+
+    $message .= "broadmail_call prepare<br/>";
+
+    $param = array('sessionId' => $sessionId, 'recipientListId' => $recipientListId, 'optinProcessId' => $optinProcessId, 'recipientId' => $email, 'address' => $email, 'attributeNames' => $attributeNames, 'attributeValues' => $attributeValues);
+    $client = new SoapClient('http://api.campaign.episerver.net/soap11/RpcRecipient?wsdl');
+    $message .= $client->add2($sessionId, $recipientListId, $optinProcessId, $email, $email, $attributeNames, $attributeValues);
+    //$message .= $client->call('add2', $param);
+
+    $message .= "broadmail_call sent<br/>";
+
+    //echo $message;
+
+}
+
+function redirect($url, $statusCode = 303)
+{
+    $url = str_replace("\n", "", $url);
+   header('Location: ' . $url, true, $statusCode);
+   die();
+}

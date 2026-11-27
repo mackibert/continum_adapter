@@ -1,0 +1,10 @@
+# core/ enthält Mailer-Klassen — nur die beiden Endpunkte dürfen direkt aufgerufen werden.
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^(send|send_generic)\.php$">
+    Require all granted
+</FilesMatch>
+
+# Kein Directory-Listing
+Options -Indexes

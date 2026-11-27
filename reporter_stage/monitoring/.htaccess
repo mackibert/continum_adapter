@@ -1,0 +1,5 @@
+# /admin/monitoring/.htaccess
+# Webhook-Endpoint, eigene Bearer-Token-Auth in events.php — Basic-Auth raus
+AuthType None
+Require all granted
+Satisfy Any

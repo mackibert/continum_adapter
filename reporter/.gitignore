@@ -1,0 +1,63 @@
+# ============================================================
+# Credentials & Secrets
+# ============================================================
+.env
+.env.*
+!.env.example
+
+# ============================================================
+# Apple Wallet — Zertifikate niemals committen
+# ============================================================
+wallet/certs/
+
+# ============================================================
+# Laufzeit-Daten
+# ============================================================
+data/frb.sqlite
+geocache.json
+data/sprechstunde/
+data/sessions/
+uploads/
+
+# ============================================================
+# Log-Rotation / versehentliche Riesendateien (nie committen)
+# ============================================================
+*.log
+*.log.*
+
+# ============================================================
+# Node / Playwright
+# ============================================================
+node_modules/
+test-results/
+playwright-report/
+# playwright-browsers/ enthält das plattformspezifische Chromium-Binary.
+# Nach dem ersten erfolgreichen Lauf auf dem Server kann der Ordner
+# committed werden, um künftige Deployments ohne Download-Schritt zu ermöglichen:
+#   git add -f playwright-browsers/
+playwright-browsers/
+
+# ============================================================
+# Claude Code — nur lokale Einstellungen ignorieren
+# settings.json (projektweite Regeln) wird committed
+# ============================================================
+.claude/settings.local.json
+.claude/projects/
+
+# ============================================================
+# macOS
+# ============================================================
+.DS_Store
+data/monitor_config.json
+data/monitor_alert_state.json
+data/monitor_history_state.json
+data/monitor_ack.json
+# Fehlgeschlagene Mails: „erneut versendet"-Status liegt jetzt in der DB;
+# alte dateibasierte Ablage + Migrations-Marker nicht committen
+data/mail_resent.json*
+# Konfigurationsoberfläche: Audit-Log + automatische Backups (Laufzeit)
+config/audit.log
+.env.bak-*
+data/*.bak-*
+# Start-Seite: gecachte Drupal-Version (Laufzeit)
+data/drupal_version_cache.json

@@ -1,0 +1,659 @@
+openapi: 3.0.3
+info:
+  title: DHS Admin Backend - BC Integration
+  version: 1.1.0
+  description: |
+    Reverse-engineered OpenAPI-Beschreibung aller Business-Central(BC)-nahen Schnittstellen
+    im DHS-Admin-Backend. Begleitdokument: docs/bc-integrations-overview.md.
+
+    Scope:
+    - Eingehende Endpunkte in diesem Backend (Maschinen-/Cron-Token-Endpunkte und
+      Admin-UI-AJAX-Endpunkte), die BC-Daten lesen, spiegeln oder abgleichen.
+    - Ausgehende Calls von diesem Backend zur Microsoft Business Central API
+      (dokumentiert als Vendor Extension x-outbound-bc-api, da BC selbst kein
+      Bestandteil dieses Repos ist).
+
+    Diese Beschreibung ist reverse-engineered aus dem bestehenden PHP-Code
+    (bc_contacts.php, bc_member_lookup.php, bc_contacts_local.php, bc2usersync.php,
+    bc_neue_mitglieder.php, bc_search_endpoint.php, bc_contact_search.php,
+    address_database_data.php) und erhebt keinen Anspruch auf eine offizielle
+    BC-API-Spezifikation.
+
+servers:
+  - url: http://app01-live/reporter_stage
+    description: Stage
+
+tags:
+  - name: bc-inbound-machine
+    description: Token-geschuetzte Endpunkte fuer Cron/Maschinen-Clients (kein Modul-Login)
+  - name: bc-inbound-admin
+    description: Admin-UI-AJAX-Endpunkte (Modul-Login, teils CSRF)
+  - name: bc-outbound
+    description: Calls vom Backend zu Microsoft Business Central
+
+paths:
+  /bc_contacts.php:
+    get:
+      tags: [bc-inbound-machine, bc-inbound-admin]
+      summary: BC-Multiplex-Controller (Entity-Browser, Maschinen-Lookup, Sync, Cron)
+      description: |
+        Ein Controller mit vielen Aktionen, gesteuert ueber `action`/`ajax`/sonstige
+        Query-Parameter. Ohne `action`/`ajax` liefert er das HTML-Dashboard fuer die
+        gewaehlte `entity` (contacts | orders | companies | members | subscriptions).
+
+        `action=member_lookup` (Maschinen-API, Bearer- oder Query-Token, IMMER JSON):
+        Mitgliedspruefung per E-Mail oder BC-Contact-Nummer. Fachliches
+        Treffer/Nicht-Treffer-Ergebnis liefert immer HTTP 200; nur ein fehlender/falscher
+        Token fuehrt zu 401.
+
+        `action=member_sync` (Cron-Token ODER Modul-Login `bc`):
+        Delta-Uebernahme neuer/aktualisierter Mitglieds-Contacts (Mitglieds-Flag) in
+        die `user`-Tabelle. `dry=1` = reine Vorschau ohne Schreiboperation.
+
+        `ajax=sync` (Modul-Login `bc`): schrittweiser Voll-/Delta-Sync eines Entity-Sets
+        mit Fortschritts-Polling (`phase=start` initialisiert, `phase=step`
+        verarbeitet einen Zeit-/Mengen-begrenzten Ausschnitt).
+
+        `ajax=import_users` (POST + CSRF): markierte lokale Contacts-Datensaetze in
+        `user` importieren.
+
+        `ajax=member_fields` / `ajax=member_save`: Detektor bzw. Konfiguration des
+        Mitglieds-Flag-Feldnamens.
+
+        Der alte `ajax=streetdir`-Lookup und `entity=streetdirectories` sind
+        entfernt (HTTP 410). Verzeichnisquelle ist ausschliesslich
+        `address_database_records`; externe Lookups verwenden die Adress-API.
+
+        `ajax=validate_address` (POST + CSRF): lokale Pruefung gegen die
+        Adressdatenbank, ohne Google-/AV-/BC-Aufruf.
+
+        `build_index=1` / `debuglog` / `debuglog=clear`: Wartungs-/Diagnosefunktionen.
+      parameters:
+        - in: query
+          name: action
+          required: false
+          schema:
+            type: string
+            enum: [member_lookup, member_sync]
+        - in: query
+          name: ajax
+          required: false
+          schema:
+            type: string
+            enum: [sync, import_users, member_fields, member_save, validate_address]
+        - in: query
+          name: entity
+          required: false
+          schema:
+            type: string
+            enum: [contacts, orders, companies, members, subscriptions]
+            default: contacts
+        - in: query
+          name: email
+          required: false
+          schema:
+            type: string
+            format: email
+          description: Fuer action=member_lookup
+        - in: query
+          name: memberId
+          required: false
+          schema:
+            type: string
+          description: Fuer action=member_lookup (BC-Contact-Nummer `no`)
+        - in: query
+          name: token
+          required: false
+          schema:
+            type: string
+          description: Bearer- oder Query-Token fuer action=member_lookup/member_sync
+        - in: query
+          name: dry
+          required: false
+          schema:
+            type: string
+            enum: ["0", "1"]
+          description: Nur fuer action=member_sync; 1 = keine Schreiboperation
+        - in: query
+          name: phase
+          required: false
+          schema:
+            type: string
+            enum: [start, step]
+          description: Nur fuer ajax=sync
+        - in: query
+          name: type
+          required: false
+          schema:
+            type: string
+            enum: [full, delta]
+          description: Nur fuer ajax=sync
+        - in: query
+          name: build_index
+          required: false
+          schema:
+            type: string
+            enum: ["1"]
+        - in: query
+          name: debuglog
+          required: false
+          schema:
+            type: string
+            enum: ["1", "clear"]
+      security:
+        - BCLookupBearer: []
+        - BCQueryToken: []
+        - {}
+      responses:
+        "200":
+          description: Erfolgreiche Antwort (Lookup, Sync, AJAX-JSON oder HTML-Dashboard)
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/MemberLookupResponse'
+                  - $ref: '#/components/schemas/MemberSyncResponse'
+                  - $ref: '#/components/schemas/AjaxSyncResponse'
+              examples:
+                lookupFound:
+                  summary: Mitglied gefunden und erlaubt
+                  value:
+                    ok: true
+                    allowed: true
+                    found: true
+                    matched_by: email
+                    source: bc
+                    query: { email: max@example.org, memberId: "" }
+                    ts: "2026-09-16T12:10:00+00:00"
+                    contact: { no: "123456", eMail: max@example.org, name: Max Mustermann }
+                    member_flag: { configured: true, field: gobMember, value: "true", truthy: true }
+                lookupDenied:
+                  summary: Mitglied nicht berechtigt
+                  value:
+                    ok: true
+                    allowed: false
+                    found: true
+                    matched_by: memberId
+                    source: bc
+                    query: { email: "", memberId: "654321" }
+                    ts: "2026-09-16T12:11:00+00:00"
+                    contact: { no: "654321", eMail: denied@example.org, name: Test User }
+                    member_flag: { configured: true, field: gobMember, value: "false", truthy: false }
+                syncDryRun:
+                  summary: Dry-Run Mitglieds-Synchronisation
+                  value: { ok: true, dry_run: true, scanned: 1250, inserted: 0, updated: 0, skipped: 1250 }
+                ajaxSyncStep:
+                  summary: AJAX-Sync-Schritt (noch nicht fertig)
+                  value: { ok: true, done: false, fetched: 1500, inserted: 40, updated: 12, unchanged: 1448 }
+            text/html:
+              schema:
+                type: string
+              description: Entity-Dashboard (ohne action/ajax-Parameter)
+        "401":
+          description: Unauthorized (fehlender/falscher Token)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+              example: { allowed: false, error: unauthorized }
+        "403":
+          description: Forbidden (fehlende Modulrechte oder ungueltiges CSRF-Token)
+          content:
+            text/html: { schema: { type: string } }
+        "500":
+          description: Interner Fehler
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+
+  /bc_contacts_local.php:
+    get:
+      tags: [bc-inbound-admin]
+      summary: Lokale BC-Contacts-Kopie (dynamisches Schema) durchsuchen
+      description: |
+        Dashboard mit Datenbestand, Attributliste und optional den disjunkten
+        Werten eines gewaehlten Attributs (`?attr=`).
+      parameters:
+        - in: query
+          name: attr
+          required: false
+          schema: { type: string }
+      security: [{ SessionCookie: [] }]
+      responses:
+        "200": { description: HTML-Dashboard, content: { text/html: { schema: { type: string } } } }
+    post:
+      tags: [bc-inbound-admin]
+      summary: Voll-Download aller BC-Contacts in bc_contacts_local (NDJSON-Stream)
+      description: |
+        `?action=sync_stream` (POST + CSRF): laedt alle Contacts seitenweise
+        (Prefer odata.maxpagesize=1000) und upsertet sie per BC-Nummer (`no`) in eine
+        dynamisch typisierte Tabelle. Antwort ist ein NDJSON-Stream
+        (`phase: start | progress | done | error`).
+      parameters:
+        - in: query
+          name: action
+          required: true
+          schema: { type: string, enum: [sync_stream] }
+      security: [{ SessionCookie: [] }]
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties: { csrf_token: { type: string } }
+              required: [csrf_token]
+      responses:
+        "200":
+          description: NDJSON-Stream (eine JSON-Zeile je Ereignis)
+          content:
+            application/x-ndjson:
+              schema: { $ref: '#/components/schemas/NdjsonSyncEvent' }
+
+  /bc_search_endpoint.php:
+    get:
+      tags: [bc-inbound-admin]
+      summary: Asynchrone Live-Suche gegen BC-Contacts
+      description: |
+        Wird per fetch() aus bc_search_async_view.php aufgerufen; sucht live in BC
+        (bcContactLiveSearch) und liefert einen fertig gerenderten HTML-Ausschnitt
+        als JSON zurueck (`{html: "..."}`), damit die aufrufende Seite ihn direkt
+        einbetten kann.
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string, maxLength: 500 }
+        - in: query
+          name: field
+          required: true
+          schema:
+            type: string
+            enum: [all, id, userid, email, firstname, lastname, city, zipcode]
+      security: [{ SessionCookie: [] }]
+      responses:
+        "200":
+          description: Gerenderter HTML-Ausschnitt der Treffer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: { html: { type: string } }
+        "400":
+          description: Ungueltige Suchparameter
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } }
+
+  /bc2usersync.php:
+    get:
+      tags: [bc-inbound-machine, bc-inbound-admin]
+      summary: Vorwaerts-Migration aller BC-Member (gobMember=true) in die user-Tabelle
+      description: |
+        `?action=status`: aktueller Fortschritt eines laufenden/letzten Chunk-Laufs
+        (fuer Resume nach Page-Reload).
+
+        `?action=cron&token=<BC_CRON_TOKEN>[&dry=1]`: unbeaufsichtigter Lauf am Stueck
+        (kein Login).
+
+        Ohne Parameter: Dashboard mit Flow-Diagramm, Buttons und Live-Report.
+      parameters:
+        - in: query
+          name: action
+          required: false
+          schema: { type: string, enum: [status, cron] }
+        - in: query
+          name: token
+          required: false
+          schema: { type: string }
+          description: BC_CRON_TOKEN, nur fuer action=cron
+        - in: query
+          name: dry
+          required: false
+          schema: { type: string, enum: ["0", "1"] }
+      security:
+        - BCQueryToken: []
+        - SessionCookie: []
+      responses:
+        "200":
+          description: Statusobjekt, Cron-Report oder HTML-Dashboard
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/B2UStatusResponse' } }
+            text/html: { schema: { type: string } }
+    post:
+      tags: [bc-inbound-admin]
+      summary: Client-getriebener Chunk-Lauf (Vorschau oder Migration)
+      description: |
+        `?action=start` initialisiert einen Lauf (`mode=preview|execute`).
+        `?action=step` verarbeitet genau eine Seite (Keyset-Pagination `no lt <last>`,
+        absteigend) und kehrt sofort zurueck; der Client ruft dies wiederholt auf, bis
+        `done=true`.
+      parameters:
+        - in: query
+          name: action
+          required: true
+          schema: { type: string, enum: [start, step] }
+      security: [{ SessionCookie: [] }]
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                csrf_token: { type: string }
+                mode: { type: string, enum: [preview, execute] }
+              required: [csrf_token]
+      responses:
+        "200":
+          description: Fortschritt des aktuellen Chunk-Laufs
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/B2UStatusResponse' } }
+
+  /bc_neue_mitglieder.php:
+    get:
+      tags: [bc-inbound-machine, bc-inbound-admin]
+      summary: Neue/geaenderte BC-Contacts seit Stichzeitpunkt + Mitgliedsstatus-Abgleich
+      description: |
+        `?action=cron&token=<BC_CRON_TOKEN>[&since=][&dry=1]`: stuendlicher Delta-Import
+        neuer/geaenderter Contacts (Wasserzeichen `systemModifiedAt`/`lastDateModified`)
+        in `user`, inkl. E-Mail-Bericht.
+
+        `?action=status_cron&token=<BC_CRON_TOKEN>[&full=1][&dry=1]`: prueft
+        (delta oder vollstaendig) den Mitgliedsstatus bestehender `user`-Datensaetze
+        gegen BC (Herab-/Hochstufung `status`).
+
+        Ohne Parameter: Dashboard-Ansicht (Modul-Login `bc`).
+      parameters:
+        - in: query
+          name: action
+          required: false
+          schema: { type: string, enum: [cron, status_cron] }
+        - in: query
+          name: token
+          required: false
+          schema: { type: string }
+          description: BC_CRON_TOKEN
+        - in: query
+          name: since
+          required: false
+          schema: { type: string, format: date-time }
+        - in: query
+          name: full
+          required: false
+          schema: { type: string, enum: ["1"] }
+        - in: query
+          name: dry
+          required: false
+          schema: { type: string, enum: ["0", "1"] }
+      security:
+        - BCQueryToken: []
+        - SessionCookie: []
+      responses:
+        "200":
+          description: Cron-Ergebnis oder HTML-Dashboard
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/BcNewMemberCronResponse' } }
+            text/html: { schema: { type: string } }
+        "401":
+          description: Unauthorized (fehlender/falscher Cron-Token)
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } }
+    post:
+      tags: [bc-inbound-admin]
+      summary: Mitgliedsstatus-Abgleich mit Fortschrittsanzeige (NDJSON-Stream)
+      description: |
+        `?action=status_stream` (POST + CSRF). `status_mode=execute` schreibt,
+        sonst reine Vorschau. `status_scope=delta|full` steuert den Umfang.
+      parameters:
+        - in: query
+          name: action
+          required: true
+          schema: { type: string, enum: [status_stream] }
+      security: [{ SessionCookie: [] }]
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                csrf_token: { type: string }
+                status_mode: { type: string, enum: [preview, execute] }
+                status_scope: { type: string, enum: [delta, full] }
+              required: [csrf_token]
+      responses:
+        "200":
+          description: NDJSON-Stream (phase start/contacts/progress/done)
+          content:
+            application/x-ndjson:
+              schema: { $ref: '#/components/schemas/NdjsonSyncEvent' }
+
+components:
+  securitySchemes:
+    BCLookupBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: BC_LOOKUP_TOKEN
+      description: Token ueber Authorization Bearer fuer action=member_lookup
+    BCQueryToken:
+      type: apiKey
+      in: query
+      name: token
+      description: Query-Token (BC_LOOKUP_TOKEN, bcMemberConfig-Token oder BC_CRON_TOKEN je nach Endpunkt)
+    SessionCookie:
+      type: apiKey
+      in: cookie
+      name: DHSADMIN
+      description: Admin-Session-Cookie (Modul-Login), CSRF-Token zusaetzlich bei POST-Endpunkten
+    BCOAuth2ClientCredentials:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token
+          scopes:
+            https://api.businesscentral.dynamics.com/.default: Zugriff auf BC API
+
+  schemas:
+    MemberLookupResponse:
+      type: object
+      properties:
+        ok: { type: boolean }
+        allowed: { type: boolean }
+        found: { type: boolean }
+        matched_by: { type: string, nullable: true, enum: [email, memberId, null] }
+        source: { type: string, example: bc }
+        query: { type: object, additionalProperties: true }
+        ts: { type: string, format: date-time }
+        contact: { type: object, nullable: true, additionalProperties: true }
+        member_flag: { type: object, nullable: true, additionalProperties: true }
+        warning: { type: string, nullable: true }
+        error: { type: string, nullable: true }
+      required: [ok, allowed, found]
+
+    MemberSyncResponse:
+      type: object
+      properties:
+        ok: { type: boolean }
+        field: { type: string }
+        executed: { type: boolean }
+        candidates: { type: integer }
+        watermark_from: { type: string }
+        watermark_to: { type: string }
+        batch: { type: integer }
+        more: { type: boolean }
+        inserted: { type: integer }
+        updated: { type: integer }
+        skipped: { type: integer }
+        errors: { type: integer }
+        error: { type: string, nullable: true }
+      required: [ok]
+
+    AjaxSyncResponse:
+      type: object
+      properties:
+        ok: { type: boolean }
+        done: { type: boolean }
+        fetched: { type: integer }
+        inserted: { type: integer }
+        updated: { type: integer }
+        unchanged: { type: integer }
+        error: { type: string, nullable: true }
+      required: [ok]
+
+    NdjsonSyncEvent:
+      type: object
+      description: Eine Zeile eines NDJSON-Streams (application/x-ndjson)
+      properties:
+        phase: { type: string, enum: [start, contacts, progress, done, error] }
+        done: { type: integer }
+        total: { type: integer }
+        contacts: { type: integer }
+        insert: { type: integer }
+        update: { type: integer }
+        downgraded: { type: integer }
+        upgraded: { type: integer }
+        in_bc: { type: integer }
+        stats: { type: object, additionalProperties: true }
+        result: { type: object, additionalProperties: true }
+        mail: { type: string, nullable: true }
+        error: { type: string, nullable: true }
+      required: [phase]
+
+    B2UStatusResponse:
+      type: object
+      properties:
+        fetched: { type: integer }
+        inserted: { type: integer }
+        updated: { type: integer }
+        unchanged: { type: integer }
+        skipped: { type: integer }
+        skipped_nonmember: { type: integer }
+        errors: { type: integer }
+        done: { type: boolean }
+        total_bc: { type: integer }
+
+    BcNewMemberCronResponse:
+      type: object
+      properties:
+        ok: { type: boolean }
+        dry: { type: boolean }
+        since: { type: string, format: date-time }
+        field: { type: string }
+        fetched: { type: integer }
+        inserted: { type: integer }
+        updated: { type: integer }
+        unchanged: { type: integer }
+        skipped_nonmember: { type: integer }
+        errors: { type: integer }
+        mail: { type: string, nullable: true }
+      required: [ok]
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+x-outbound-bc-api:
+  description: |
+    Ausgehende Schnittstellen von diesem Backend zur BC-API. Alle GET-Operationen
+    unterstuetzen OData ($filter, $select, $top, $orderby, $count) sowie Paging ueber
+    @odata.nextLink; kein $skip. Seitengroesse per Header Prefer: odata.maxpagesize=N.
+
+    Technische Detailbeschreibung (echte OpenAPI paths/schemas statt dieser
+    Kurzuebersicht): siehe docs/openapi-bc-remote.yaml.
+  security:
+    - BCOAuth2ClientCredentials: []
+  baseUrl: https://api.businesscentral.dynamics.com/v2.0/{tenant}/api/gob/dhs/v1.0/companies({companyId})
+  operations:
+    - name: GetAccessToken
+      method: POST
+      path: https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token
+      body: "grant_type=client_credentials&client_id={id}&client_secret={secret}&scope={scope}"
+      notes:
+        - "Zwei parallele Implementierungen: bcmlToken() in bc_member_lookup.php und
+          bcGetAccessToken() in bc_contacts.php (funktional identisch)"
+        - Externes CLI-Skript order.php nutzt denselben Flow eigenstaendig
+
+    - name: GetServiceDocument
+      method: GET
+      path: / (Service-Root, ohne /companies(...))
+      headers:
+        Authorization: Bearer {access_token}
+      notes:
+        - Nutzung in bcListEntitySets() (bc_contacts.php) zur Auflistung verfuegbarer Entity-Sets
+
+    - name: GetContacts
+      method: GET
+      path: /contacts
+      headers:
+        Authorization: Bearer {access_token}
+      query: [$filter, $select, $top, $orderby, $count]
+      keyField: no
+      modifiedField: lastDateModified (Date)
+      notes:
+        - Einziges Entity-Set mit dem Custom-Feld lastDateModified
+        - Traegt das (konfigurierbare) Mitglieds-Flag, z.B. gobMember
+        - Nutzung in bc_contacts.php, bc_member_lookup.php, bc_contact_search.php,
+          bc_contacts_local.php, bc2usersync.php, bc_neue_mitglieder.php
+
+    - name: GetOrders
+      method: GET
+      path: /orders
+      headers:
+        Authorization: Bearer {access_token}
+      keyField: no
+      modifiedField: systemModifiedAt (DateTimeOffset)
+      notes:
+        - Nur lesend im Backend (Entity-Browser bc_contacts.php?entity=orders)
+        - Schreiben (POST) erfolgt separat ueber das externe CLI-Skript order.php
+
+    - name: GetCompanies
+      method: GET
+      path: /companies
+      headers:
+        Authorization: Bearer {access_token}
+      keyField: no
+      modifiedField: systemModifiedAt (DateTimeOffset)
+      notes: [Nur Entity-Browser, kein spezifischer Fachprozess]
+
+    - name: GetMembers
+      method: GET
+      path: /members
+      headers:
+        Authorization: Bearer {access_token}
+      keyField: no
+      modifiedField: systemModifiedAt (DateTimeOffset)
+      notes:
+        - Besitzt keine Personenfelder (eMail/firstName/surname)
+        - Mitgliedsstatus wird zusaetzlich gegen den gleichnamigen Contact (no) geprueft
+          (bcMemberFlagsForKeys() in bc_contacts.php)
+
+    - name: GetStreetDirectories
+      method: GET
+      path: /streetdirectories
+      headers:
+        Authorization: Bearer {access_token}
+      keyField: no
+      modifiedField: systemModifiedAt (DateTimeOffset)
+      notes:
+        - Quelle des deutschen PLZ/Orts/Strassen-Verzeichnisses
+        - Ausschliesslich der Adressdatenbank-Sync importiert nach address_database_records
+        - Keine parallele Speicherung in bc_records oder separaten PLZ-/Strassentabellen
+
+    - name: GetSubscriptions
+      method: GET
+      path: /subscriptions
+      headers:
+        Authorization: Bearer {access_token}
+      keyField: no
+      modifiedField: systemModifiedAt (DateTimeOffset)
+      notes: [Nur Entity-Browser]
+
+    - name: CreateOrder
+      method: POST
+      path: /orders
+      headers:
+        Authorization: Bearer {access_token}
+        Content-Type: application/json
+      notes:
+        - Nutzung im externen Order-Sync-CLI (order.php, siehe order_sync_doku.md)
+        - HTTP 400 mit Internal_EntityWithSameKeyExists wird als Erfolg gewertet (Duplikat bereits in BC)
+        - Ziel-URL konfigurierbar ueber BC_API_URL (eigene .env des CLI-Skripts)

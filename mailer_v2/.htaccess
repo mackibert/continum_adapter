@@ -1,0 +1,9 @@
+# Zugriff auf .env, composer.json und vendor/ von außen verweigern
+<FilesMatch "^\.env$|^composer\.(json|lock)$|^schema\.sql$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^vendor/ - [F,L]
+</IfModule>

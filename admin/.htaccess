@@ -1,0 +1,16 @@
+AuthType Basic
+AuthName "Geschützter Bereich"
+AuthUserFile /data/app/vhosts/.htpasswd
+
+# API und Status ohne Auth
+SetEnvIf Request_URI "^/wiki/api/" NOAUTH=1
+SetEnvIf Request_URI "^/wiki/status/" NOAUTH=1
+SetEnvIf Request_URI "^/wiki/_ms_intern_/" NOAUTH=1
+
+# Require: wenn NOAUTH gesetzt, dann all granted, sonst valid-user
+<If "%{ENV:NOAUTH} == 1">
+  Require all granted
+</If>
+<Else>
+  Require valid-user
+</Else>

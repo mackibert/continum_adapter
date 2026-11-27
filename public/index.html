@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DHS Reporter</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ LOGIN ══ -->
+<div id="view-login" class="view">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-dhs">DHS</span>
+        <span class="brand-reporter">Reporter</span>
+      </div>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="username">Benutzername</label>
+          <input id="username" type="text" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Passwort</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" id="login-btn" class="btn-primary btn-block">Anmelden</button>
+      </form>
+      <p id="login-error" class="error-msg" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ DASHBOARD ══ -->
+<div id="view-dashboard" class="view hidden">
+
+  <header class="app-header">
+    <span id="dash-username" class="header-user"></span>
+    <span class="header-title">DHS Reporter</span>
+    <button id="logout-btn" class="btn-icon" title="Abmelden">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+    </button>
+  </header>
+
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" data-tab="kpi" role="tab" aria-selected="true">Kennzahlen</button>
+    <button class="tab-btn"        data-tab="chart"    role="tab" aria-selected="false">Grafiken</button>
+    <button class="tab-btn"        data-tab="analysis" role="tab" aria-selected="false">Interpretation</button>
+  </nav>
+
+  <main class="dash-main">
+
+    <!-- ── KPI TAB ──────────────────────────────────────────────────────── -->
+    <div class="tab-content" data-tab="kpi" role="tabpanel">
+
+      <div class="card">
+        <div class="card-header">Zeitraum auswählen</div>
+        <form id="kpi-form" class="date-form">
+          <div class="date-row">
+            <div class="field">
+              <label for="kpi-from">Von</label>
+              <input id="kpi-from" type="date">
+            </div>
+            <div class="field">
+              <label for="kpi-to">Bis</label>
+              <input id="kpi-to" type="date">
+            </div>
+          </div>
+          <button type="submit" id="kpi-btn" class="btn-primary btn-block" data-label="Auswerten">
+            Auswerten
+          </button>
+        </form>
+      </div>
+
+      <p id="kpi-error" class="error-msg" aria-live="polite"></p>
+
+      <div id="kpi-content" class="hidden">
+        <div class="kpi-card">
+          <button class="kpi-row members-row" onclick="App.openDetail('members')">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span class="kpi-info">
+              <span class="kpi-label">Neue Mitglieder</span>
+            </span>
+            <span id="kpi-members-count" class="kpi-value">—</span>
+            <span class="kpi-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <div class="kpi-divider"></div>
+
+          <button class="kpi-row donations-row" onclick="App.openDetail('donations')">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </span>
+            <span class="kpi-info">
+              <span class="kpi-label">Spenden</span>
+              <span id="kpi-donations-count" class="kpi-sub">—</span>
+            </span>
+            <span id="kpi-donations-total" class="kpi-value">—</span>
+            <span class="kpi-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <div class="kpi-divider"></div>
+
+          <button class="kpi-row orders-row" onclick="App.openDetail('orders')">
+            <span class="kpi-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </span>
+            <span class="kpi-info">
+              <span class="kpi-label">Bestellungen</span>
+              <span id="kpi-orders-total" class="kpi-sub">—</span>
+            </span>
+            <span id="kpi-orders-count" class="kpi-value">—</span>
+            <span class="kpi-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <button id="map-btn" class="btn-outline btn-block">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:.4em">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+            <line x1="8" y1="2" x2="8" y2="18"/>
+            <line x1="16" y1="6" x2="16" y2="22"/>
+          </svg>
+          Auf Karte anzeigen
+        </button>
+
+        <p id="kpi-period" class="period-note"></p>
+      </div>
+    </div>
+
+    <!-- ── CHART TAB ────────────────────────────────────────────────────── -->
+    <div class="tab-content hidden" data-tab="chart" role="tabpanel">
+
+      <div class="card">
+        <div class="card-header">Datumsbereich</div>
+        <form id="chart-form" class="date-form">
+          <div class="date-row">
+            <div class="field">
+              <label for="chart-from">Von</label>
+              <input id="chart-from" type="date">
+            </div>
+            <div class="field">
+              <label for="chart-to">Bis</label>
+              <input id="chart-to" type="date">
+            </div>
+          </div>
+          <button type="submit" id="chart-btn" class="btn-primary btn-block" data-label="Diagramme laden">
+            Diagramme laden
+          </button>
+        </form>
+      </div>
+
+      <p id="chart-error" class="error-msg" aria-live="polite"></p>
+
+      <div class="card">
+        <div class="card-header">Neue Mitglieder</div>
+        <div class="chart-wrap"><canvas id="chart-members"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header">Spenden (€)</div>
+        <div class="chart-wrap"><canvas id="chart-donations"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header">Bestellungen (Anzahl)</div>
+        <div class="chart-wrap"><canvas id="chart-orders"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ── ANALYSIS TAB ──────────────────────────────────────────────────── -->
+    <div class="tab-content hidden" data-tab="analysis" role="tabpanel">
+
+      <div class="period-toggle" role="group" aria-label="Zeitraum">
+        <button class="period-btn active" data-period="all">Alle Daten</button>
+        <button class="period-btn" data-period="3months">Letzte 3 Monate</button>
+      </div>
+
+      <div id="analysis-loading" class="hidden loading-bar">
+        <div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div>
+      </div>
+      <p id="analysis-error" class="error-msg" aria-live="polite"></p>
+
+      <div id="analysis-content" class="hidden">
+
+        <!-- Mitglieder -->
+        <div class="analysis-section">
+          <div class="section-header members-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Mitglieder
+          </div>
+          <div class="card insight-card"><ul id="insights-members" class="insight-list"></ul></div>
+          <div class="card">
+            <div class="card-subheader">Nach Wochentag</div>
+            <div class="chart-wrap"><canvas id="ac-members-wd"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-subheader">Nach Monat</div>
+            <div class="chart-wrap"><canvas id="ac-members-mo"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Spenden -->
+        <div class="analysis-section">
+          <div class="section-header donations-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            Spenden
+          </div>
+          <div class="card insight-card"><ul id="insights-donations" class="insight-list"></ul></div>
+          <div class="card">
+            <div class="card-subheader">Nach Wochentag (Anzahl + Summe)</div>
+            <div class="chart-wrap"><canvas id="ac-donations-wd"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-subheader">Nach Monat (Anzahl + Summe)</div>
+            <div class="chart-wrap"><canvas id="ac-donations-mo"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Bestellungen -->
+        <div class="analysis-section">
+          <div class="section-header orders-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            Bestellungen
+          </div>
+          <div class="card insight-card"><ul id="insights-orders" class="insight-list"></ul></div>
+          <div class="card">
+            <div class="card-subheader">Nach Wochentag</div>
+            <div class="chart-wrap"><canvas id="ac-orders-wd"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-subheader">Nach Monat</div>
+            <div class="chart-wrap"><canvas id="ac-orders-mo"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-subheader">Nach Uhrzeit</div>
+            <div class="chart-wrap"><canvas id="ac-orders-hr"></canvas></div>
+          </div>
+        </div>
+
+        <p id="analysis-period" class="period-note"></p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ MAP MODAL ══ -->
+<div id="modal-map" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Geografische Verteilung">
+  <div class="modal-fullscreen">
+    <header class="modal-header">
+      <h2>Geografische Verteilung</h2>
+      <button onclick="App.closeMap()" class="btn-icon" aria-label="Schließen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </header>
+    <div class="map-controls">
+      <label class="toggle-label members-toggle">
+        <input type="checkbox" id="toggle-members" checked onchange="App.refreshMapMarkers()">
+        <span class="toggle-dot" style="background:#c8102e"></span> Mitglieder
+      </label>
+      <label class="toggle-label donations-toggle">
+        <input type="checkbox" id="toggle-donations" checked onchange="App.refreshMapMarkers()">
+        <span class="toggle-dot" style="background:#ff8c00"></span> Spender
+      </label>
+      <span id="map-status" class="map-status"></span>
+    </div>
+    <div id="leaflet-map"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ DETAIL MODAL ══ -->
+<div id="modal-detail" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal-sheet">
+    <header class="modal-header">
+      <h2 id="detail-title">Details</h2>
+      <button onclick="App.closeDetail()" class="btn-icon" aria-label="Schließen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </header>
+    <div id="detail-loading" class="hidden loading-bar">
+      <div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div>
+    </div>
+    <p id="detail-error" class="error-msg" aria-live="polite"></p>
+    <div id="detail-content" class="table-wrapper"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/public/app.js"></script>
+</body>
+</html>

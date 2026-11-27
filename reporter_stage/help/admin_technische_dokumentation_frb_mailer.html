@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technische Dokumentation - FRB Mailer Proxy</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1d2430;
+      --muted: #5b6575;
+      --line: #d8dee8;
+      --primary: #1247a6;
+      --ok: #116329;
+      --warn: #9a5b00;
+      --err: #9f1f1f;
+      --code: #f2f4f8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #eef3fb 0%, var(--bg) 160px);
+      color: var(--text);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+    }
+
+    .head {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(18, 71, 166, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 29px;
+      color: #0e2e6d;
+    }
+
+    h2 {
+      margin: 30px 0 10px;
+      font-size: 22px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 18px;
+    }
+
+    p { margin: 8px 0; }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toc {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #f4f7fd;
+      border: 1px solid #cfd9ed;
+      border-radius: 10px;
+    }
+
+    .toc a {
+      color: var(--primary);
+      text-decoration: none;
+      margin-right: 14px;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    ul {
+      margin: 8px 0 10px 22px;
+      padding: 0;
+    }
+
+    li { margin: 4px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th { background: #f1f5fc; }
+
+    code {
+      background: var(--code);
+      border: 1px solid #dde3ef;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 13px;
+    }
+
+    pre {
+      background: #101723;
+      color: #dde7ff;
+      border-radius: 8px;
+      padding: 12px;
+      overflow: auto;
+      font-size: 13px;
+      line-height: 1.45;
+      border: 1px solid #273a67;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-right: 6px;
+      border: 1px solid;
+    }
+
+    .ok { color: var(--ok); border-color: #7fc18f; background: #eff9f1; }
+    .warn { color: var(--warn); border-color: #dfbf80; background: #fff8eb; }
+    .err { color: var(--err); border-color: #dc9c9c; background: #fff1f1; }
+
+    .foot {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      h1 { font-size: 24px; }
+      h2 { font-size: 20px; }
+      .toc a { display: inline-block; margin-bottom: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="head">
+      <h1>Technische Dokumentation: FRB Mailer Proxy</h1>
+      <p>Diese Seite dokumentiert den produktiven Ablauf des PHP-Proxys fuer FundraisingBox-Callbacks, Welcome-Mail-Versand und Redirect-Logik.</p>
+      <p class="meta">Stand: 29.04.2026 | Zielgruppe: Admin, Betrieb, Entwicklung</p>
+      <div class="toc">
+        <a href="#ueberblick">Ueberblick</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#parameter">Parameter</a>
+        <a href="#mailing">Mailing</a>
+        <a href="#redirects">Redirects/Fehler</a>
+        <a href="#logging">Logging</a>
+        <a href="#betrieb">Betrieb</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </div>
+    </section>
+
+    <section id="ueberblick" class="card">
+      <h2>1) System-Ueberblick</h2>
+      <p>Der Proxy in <code>frb_forward.php</code> nimmt FRB-Parameter entgegen, validiert Token vor, ruft das Java-Backend auf <code>localhost:8082</code> auf und redirectet den Browser zur finalen Zielseite.</p>
+      <ul>
+        <li>Pre-Validation gegen FRB API (<code>transactions.json</code>) verhindert bekannte Java-500er bei leerem <code>data[]</code>.</li>
+        <li>Welcome-Mails werden bei bestimmten <code>source_name</code>-Werten versendet.</li>
+        <li>Mail-Log wird optional in DB-Tabelle <code>mailer</code> geschrieben.</li>
+        <li>Technische und fachliche Logs liegen in Dateisystem-Logfiles.</li>
+      </ul>
+      <p>
+        <span class="tag ok">Stabilisierung</span>
+        <span class="tag warn">Fallbacks aktiv</span>
+        <span class="tag err">FRB Credentials aktuell im Code hinterlegt</span>
+      </p>
+    </section>
+
+    <section id="ablauf" class="card">
+      <h2>2) End-to-End Ablauf</h2>
+      <ol>
+        <li>Request mit Pflichtparametern wird entgegengenommen: <code>target</code>, <code>token</code>, <code>amount</code>.</li>
+        <li>Token wird bereinigt (Trennung bei eingebettetem Query-Teil nach <code>?</code>).</li>
+        <li>FRB-Pre-Validation prueft, ob zu Token mindestens ein Datensatz existiert.</li>
+        <li>Bei gueltiger FRB-Antwort wird optional Welcome-Mail auf Basis <code>source_name</code> versendet.</li>
+        <li>Proxy baut Ziel-URL fuer Java-Backend:
+          <ul>
+            <li><code>/users/frb/donation/{token}</code> bei <code>target=donation</code></li>
+            <li><code>/users/frb/register/{token}</code> bei <code>target=member</code></li>
+          </ul>
+        </li>
+        <li>Backend-Response wird ausgewertet (3xx, 4xx, 5xx, 2xx) und finale Redirect-URL bestimmt.</li>
+        <li>Client erhaelt <code>302 Location</code> auf Zielseite oder Fehlerseite.</li>
+      </ol>
+    </section>
+
+    <section id="parameter" class="card">
+      <h2>3) Parameter und Defaults</h2>
+      <h3>Pflichtparameter</h3>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Beschreibung</th><th>Validierung</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>target</code></td><td><code>donation</code> oder <code>member</code></td><td>sonst <code>invalid_target</code></td></tr>
+          <tr><td><code>token</code></td><td>FRB Token</td><td>darf nicht leer sein</td></tr>
+          <tr><td><code>amount</code></td><td>Betrag</td><td>numerisch, sonst Default <code>0</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Optionale Parameter</h3>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Verwendung</th><th>Hinweis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>email</code></td><td>nur <code>member</code></td><td>muss gueltige Mailadresse sein</td></tr>
+          <tr><td><code>successURL</code></td><td>Erfolgsziel</td><td>Fallback: feste Danke-URL</td></tr>
+          <tr><td><code>callback</code></td><td>Ruecksprung bei <code>member</code></td><td>uebersteuert <code>successURL</code></td></tr>
+          <tr><td><code>jwt</code>, <code>usage</code>, <code>housenumber</code>, <code>title</code></td><td>durchgereicht ans Backend</td><td>werden als praesent erzwungen</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Wichtige Konstante Fallbacks</h3>
+      <ul>
+        <li><code>DEFAULT_SUCCESS_URL</code>: Fallback nach erfolgreichem Prozess.</li>
+        <li><code>DEFAULT_ERROR_URL</code>: Fallback bei technischen/validierungsbezogenen Fehlern.</li>
+      </ul>
+    </section>
+
+    <section id="mailing" class="card">
+      <h2>4) Welcome-Mail Versand</h2>
+      <p>Der Versand wird nur ausgeloest, wenn FRB-Pre-Validation erfolgreich war und <code>source_name</code> in der Triggerliste liegt.</p>
+      <h3>Trigger</h3>
+      <ul>
+        <li><code>live_Mitglied</code></li>
+        <li><code>live_Spende</code></li>
+      </ul>
+
+      <h3>Template-Mapping</h3>
+      <table>
+        <thead>
+          <tr><th>Fall</th><th>Template-Datei</th><th>Betreff</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mitglied + PayPal</td><td><code>mail_template_mitglied_paypal.html</code></td><td>Ihre Mitgliedschaft wurde freigeschaltet!</td></tr>
+          <tr><td>Mitglied (ohne PayPal)</td><td><code>mail_template_mitglied.html</code></td><td>Ihre Mitgliedschaft wurde freigeschaltet!</td></tr>
+          <tr><td>Spende + PayPal</td><td><code>mail_template_spende_paypal.html</code></td><td>Danke fuer Ihre Unterstuetzung!</td></tr>
+          <tr><td>Spende (ohne PayPal)</td><td><code>mail_template_spende.html</code></td><td>Danke fuer Ihre Unterstuetzung!</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Template-Variablen</h3>
+      <p>Unterstuetzte Platzhalter: <code>{{LIEBER}}</code>, <code>{{NACHNAME}}</code>, <code>{{INTERVALL}}</code>, <code>{{BETRAG}}</code>, <code>{{MAIL}}</code>, <code>{{PASSWORD}}</code>.</p>
+
+      <h3>SMTP Konfiguration (.env in frb_helper)</h3>
+      <pre>SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+SMTP_SECURE=tls
+SMTP_FROM=
+SMTP_FROM_NAME=</pre>
+
+      <h3>Optionales DB-Logging der Mail</h3>
+      <p>Wenn DB-Zugangsdaten gesetzt sind, wird pro erfolgreicher Mail ein Datensatz in Tabelle <code>mailer</code> gespeichert inkl. SHA-256 Checksumme fuer Dedup/Pruefung.</p>
+      <pre>DB_HOST=
+DB_PORT=3306
+DB_NAME=
+DB_USER=
+DB_PASS=</pre>
+    </section>
+
+    <section id="redirects" class="card">
+      <h2>5) Redirect- und Fehlerlogik</h2>
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>Verhalten</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pflichtparameter fehlt</td><td>Direkt auf Fehlerseite</td><td><code>missing_param_*</code></td></tr>
+          <tr><td>FRB data[] leer</td><td>Direkt auf Fehlerseite</td><td><code>token_invalid</code></td></tr>
+          <tr><td>FRB nicht erreichbar</td><td>Java-Backend wird trotzdem versucht</td><td><code>frb_unreachable</code> intern</td></tr>
+          <tr><td>Backend 5xx</td><td>Fehlerseite</td><td><code>backend_error</code></td></tr>
+          <tr><td>Backend 4xx</td><td>Fehlerseite</td><td><code>backend_4xx</code></td></tr>
+          <tr><td>Backend 3xx + Location</td><td>Location wird verwendet</td><td>-</td></tr>
+          <tr><td>Backend 2xx ohne Redirect</td><td><code>successURL/callback</code> wird verwendet</td><td>-</td></tr>
+          <tr><td>Ziel-URL ungueltig</td><td>Fehlerseite</td><td><code>invalid_redirect</code></td></tr>
+        </tbody>
+      </table>
+      <p><code>?debug=1</code> verhindert den echten Redirect und zeigt stattdessen ein detailliertes Laufzeitprotokoll im Browser.</p>
+    </section>
+
+    <section id="logging" class="card">
+      <h2>6) Logging und Monitoring</h2>
+      <h3>Log-Dateien</h3>
+      <ul>
+        <li><code>proxy_debug.log</code>: detaillierte technische Schrittfolge pro Request.</li>
+        <li><code>frb_helper/frb_mailer.log</code>: fachliches Log mit Levels <code>INFO</code>, <code>MAIL</code>, <code>DB</code>, <code>REDIR</code>, <code>WARN</code>, <code>ERROR</code>.</li>
+      </ul>
+
+      <h3>Empfohlene Betriebschecks</h3>
+      <ul>
+        <li>Taeglich auf <code>ERROR</code>-Eintraege in <code>frb_mailer.log</code> pruefen.</li>
+        <li>Peak-Latenzen fuer FRB-Pre-Validation beobachten.</li>
+        <li>SMTP-Fehler (AUTH/TLS) auf Credentials/Port/Secure-Modus abgleichen.</li>
+      </ul>
+    </section>
+
+    <section id="betrieb" class="card">
+      <h2>7) Betrieb, Deployment, Sicherheit</h2>
+      <h3>Voraussetzungen</h3>
+      <ul>
+        <li>PHP mit cURL und PDO-MySQL.</li>
+        <li>Erreichbarkeit Java-Backend auf <code>localhost:8082</code>.</li>
+        <li>Schreibrechte fuer Log-Dateien.</li>
+        <li>Aktuelle SMTP- und DB-Werte in <code>frb_helper/.env</code>.</li>
+      </ul>
+
+      <h3>Sicherheits-Hinweise</h3>
+      <ul>
+        <li>FRB API Credentials sind derzeit im Sourcecode hinterlegt und sollten in eine geschuetzte Umgebungs-Konfiguration verschoben werden.</li>
+        <li>Logfiles enthalten potenziell personenbezogene Daten (z. B. E-Mail). Aufbewahrung und Zugriff nach Datenschutzvorgaben steuern.</li>
+        <li><code>?debug=1</code> nur intern verwenden und extern absichern.</li>
+      </ul>
+    </section>
+
+    <section id="troubleshooting" class="card">
+      <h2>8) Troubleshooting (Kurzreferenz)</h2>
+      <table>
+        <thead>
+          <tr><th>Symptom</th><th>Wahrscheinliche Ursache</th><th>Pruefung</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nutzer landet auf Fehlerseite mit <code>reason=token_invalid</code></td>
+            <td>FRB Token ungueltig oder bereits verbraucht</td>
+            <td>FRB-Transaktion gegenpruefen, neuen Token erzeugen</td>
+          </tr>
+          <tr>
+            <td>Keine Welcome-Mail</td>
+            <td><code>source_name</code> nicht in Triggerliste oder SMTP-Fehler</td>
+            <td><code>frb_mailer.log</code> auf MAIL/ERROR pruefen</td>
+          </tr>
+          <tr>
+            <td>Redirect auf Fehlerseite nach Backend-Call</td>
+            <td>Backend 4xx/5xx oder ungueltige Redirect-URL</td>
+            <td><code>proxy_debug.log</code>, HTTP-Code und Location-Header analysieren</td>
+          </tr>
+          <tr>
+            <td>DB-Mail-Log fehlt</td>
+            <td>DB-Zugangsdaten unvollstaendig oder Insert-Fehler</td>
+            <td>ERROR-Eintrag im <code>frb_mailer.log</code>, DB-Verbindung testen</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="foot">Hinweis fuer Einbindung im Admin-Backend: Diese Datei kann direkt als statische Hilfe-Seite verlinkt werden (z. B. Menu "Systemdoku > FRB Mailer") oder per Include in eine bestehende Admin-View eingebunden werden.</p>
+  </div>
+</body>
+</html>

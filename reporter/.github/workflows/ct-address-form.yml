@@ -1,0 +1,72 @@
+name: CT Gastadressformular
+
+# Kein schedule-Trigger: herzstiftung.de/adapter blockt GitHub-Actions-Runner-IPs
+# per Cloudflare-Bot-Challenge (HTTP 403 "Just a moment..."), der Check kann von
+# hier aus grundsaetzlich nicht funktionieren. Der eigentliche Check laeuft jetzt
+# serverseitig als lokaler Playwright-Runner (CT_BROWSER_RUNNER=local, Cron auf
+# dem Server: */5 * * * * curl ".../ct.php?action=check&token=<CT_CRON_TOKEN>").
+# workflow_dispatch bleibt nur fuer manuelle Ad-hoc-Diagnose von hier erhalten.
+on:
+  workflow_dispatch:
+
+jobs:
+  guest-address-form:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Formular pruefen und Ergebnis melden
+        env:
+          CT_RESULT_URL: ${{ secrets.CT_RESULT_URL }}
+          CT_CRON_TOKEN: ${{ secrets.CT_CRON_TOKEN }}
+          CT_BASIC_AUTH: ${{ secrets.CT_BASIC_AUTH }}
+          CT_POSTAL_CODE: '64297'
+        run: |
+          set +e
+          # "list" statt "line": der Line-Reporter loescht per ANSI-Cursorcodes
+          # (\x1B[1A\x1B[2K) laufend die letzte Zeile, um seine Fortschrittsanzeige
+          # live zu ueberschreiben - im GitHub-Actions-Log verschluckt das genau
+          # unsere console.log-Diagnosezeilen wieder.
+          npx playwright test --config=playwright.ct.config.js --reporter=list
+          status=$?
+          if [ "$status" -eq 0 ]; then
+            body='{"ok":true,"postal_code":"'"$CT_POSTAL_CODE"'","detail":"GitHub Actions: Formularcheck erfolgreich."}'
+          else
+            body='{"ok":false,"postal_code":"'"$CT_POSTAL_CODE"'","detail":"GitHub Actions: Playwright-Formularcheck fehlgeschlagen. Details im Workflow-Protokoll."}'
+          fi
+          auth_args=()
+          if [ -n "$CT_BASIC_AUTH" ]; then auth_args=(-u "$CT_BASIC_AUTH"); fi
+          # Secrets defensiv von CR/LF und Randleerzeichen befreien (typische Ursache
+          # fuer "curl: (3) URL rejected: Malformed input to a URL function").
+          clean_url="$(printf '%s' "$CT_RESULT_URL" | tr -d '\r\n' | xargs)"
+          clean_token="$(printf '%s' "$CT_CRON_TOKEN" | tr -d '\r\n' | xargs)"
+          if [ -z "$clean_url" ]; then
+            echo "::error::CT_RESULT_URL ist leer oder fehlt als Secret." >&2
+            exit "$status"
+          fi
+          case "$clean_url" in
+            https://*|http://*) ;;
+            *)
+              echo "::error::CT_RESULT_URL ist kein gueltiges http(s)-URL-Format nach Bereinigung (Laenge: ${#clean_url}). Vermutlich enthaelt das Secret einen eingebetteten Zeilenumbruch - im Repo unter Settings > Secrets neu als EINE Zeile ohne Umbruch speichern." >&2
+              exit "$status"
+              ;;
+          esac
+          curl --fail-with-body --silent --show-error "${auth_args[@]}" \
+            --request POST "$clean_url" \
+            --header "Content-Type: application/json" \
+            --header "X-CT-Token: $clean_token" \
+            --data "$body"
+          exit "$status"
+      - name: Testartefakte sichern
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-address-form-results
+          path: test-results/
+          retention-days: 7

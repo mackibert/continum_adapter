@@ -1,0 +1,67 @@
+'==============================================================
+' DHS Admin-Backend — Mitglied Detailansicht
+' Endpunkt: view
+'==============================================================
+
+@startuml view
+title GET ?action=view&id=...&email=... (oder &uid=...)
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+database "DB\n(user, z2, newsletter,\nmailer, consultation)" as DB
+database "FRB-Adapter-DB\n(frbobject)" as FRB
+participant "KIS\n(kis.php)" as KIS
+participant "SmtpMailer" as M
+
+A -> R : GET ?action=view&id=...&email=...
+R -> R : requireLogin()\nhasModule('mitglieder')
+
+R -> DB : SELECT * FROM user\nWHERE id = ? AND email = ?
+DB --> R : user (oder 404)
+
+alt user nicht gefunden
+    R --> A : Flash "nicht gefunden"\nredirect → ?action=list
+end
+
+R -> DB : SELECT * FROM z2\nWHERE email = ? ORDER BY timestamp DESC
+DB --> R : orders[]
+
+R -> DB : SELECT * FROM newsletter\nWHERE email = ? ORDER BY timestamp DESC
+DB --> R : nlEntries[]
+
+R -> FRB : SELECT * FROM frbobject\nWHERE email = ? ORDER BY id DESC
+FRB --> R : frbEntries[]
+
+R -> DB : SELECT id,timestamp,address,subject,content\nFROM mailer WHERE address = ?\nORDER BY timestamp DESC LIMIT 50
+DB --> R : mailerEntries[]
+
+R -> DB : ensureAccessLog()\nSELECT id,action,ip,user_agent,created_at\nFROM user_access_log WHERE user_id = ?\nLIMIT 200
+DB --> R : accessLog[]
+
+R -> DB : SELECT id,title,issue,status,\ncreated_at,taken_at,completed_at\nFROM consultation WHERE userid = ?\nORDER BY created_at DESC
+DB --> R : ssEntries[]
+
+R -> R : validateMember(user)\n→ issues[], fixable[]
+
+opt hasModule('kis')
+    R -> KIS : kisFindByEmail(user.email)
+    KIS --> R : kisRecord
+
+    opt kisNo ≠ user.id (Sync nötig)
+        R -> DB : UPDATE user SET id = kisNo\nWHERE uid = ?
+        note right: implizite KIS-ID-Synchronisation
+    end
+end
+
+R -> R : Compute $isMember\n(id gesetzt ODER\n junger mitgliedsregistrierung-FRB ODER\n frbobject.mitglied != '')
+
+R -> M : sendNotification("Detailansicht aufgerufen",\n{UID, Name, E-Mail, Bestellungen})
+
+R --> A : renderView(user, orders, nlEntries,\nissues, fixable, frbEntries,\nshowPassword, mailerEntries,\naccessLog, kisRecord, ssEntries, isMember)
+
+note right of R
+  "Zugangslink senden" nur aktiv
+  wenn $isMember = true
+end note
+
+@enduml

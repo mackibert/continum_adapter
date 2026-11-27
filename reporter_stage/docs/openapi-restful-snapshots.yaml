@@ -1,0 +1,873 @@
+openapi: 3.0.3
+info:
+  title: DHS Admin Backend Snapshot Push API
+  version: 1.1.0
+  description: |
+    Token-geschuetzte REST-Endpunkte fuer Snapshot-Pushes aus externen Quellsystemen
+    zum DHS Admin Backend. Die Endpunkte werden unter dem PHP-Deployment-Prefix
+    bereitgestellt (aktuell /reporter_stage).
+
+    `/rf_events` ersetzt `event`, `/rf_landkreise` ersetzt `landkreise`,
+    `/rf_aktionspartner` ersetzt `ap`, `/rf_ba_bestellungen` ersetzt `baorder`
+    und `bamaterial` gemeinsam, `/rf_lksk` ersetzt `lksk`. Die Snapshot-
+    Uebernahmen erfolgen transaktional und benoetigen InnoDB-Zieltabellen.
+    `/rf_status` speichert anschliessend separat den vom Sender beobachteten HTTP-
+    Status des Snapshot-Requests und verknuepft ihn ueber `run_id` mit dem Empfangslauf.
+    Alle Requests benoetigen `RF_API_TOKEN` und einen JSON-Body bis maximal 12 MiB.
+servers:
+  - url: http://app01-live/reporter_stage
+    description: Stage / PHP-Admin-Backend
+
+tags:
+  - name: snapshots
+    description: Vollstaendige Snapshot-Pushes, die den Zieltabellenbestand ersetzen
+  - name: monitoring
+    description: Abschlussstatus externer Push-Aufrufer
+  - name: aktionspartner
+    description: HostEurope-Snapshot aktionspartner_adressen nach ap
+  - name: beauftragte-bestellungen
+    description: Gemeinsamer Snapshot aktionspartner_bestellung und aktionspartner_aktionsmaterial
+  - name: lksk
+    description: HostEurope-Landkreisquelle in die Adapter-Zuordnungstabelle lksk
+
+security:
+  - BearerAuth: []
+  - RfTokenHeader: []
+
+paths:
+  /rf_events:
+    post:
+      tags: [snapshots]
+      operationId: pushEventSnapshot
+      summary: Event-Snapshot entgegennehmen
+      description: |
+        Validiert einen vollstaendigen Event-Snapshot und ersetzt `event` innerhalb
+        einer Transaktion. Leere Snapshots werden abgelehnt. Vor der Datenbank-
+        uebernahme wird ein Empfangslauf in `rf_event_runs` als `processing` angelegt;
+        nach Commit wird er `succeeded`, bei einem Importfehler `failed`. Ein leerer
+        `thema`-Wert wird aus `topic` mit Unicode-grossgeschriebenem Anfangsbuchstaben
+        temporaer ergaenzt; fehlen beide Werte, folgt HTTP 400. Zeitspannen mit
+        Endzeit `24:00` werden auf `23:59` korrigiert. Falls Titel oder Zeiten
+        korrigiert wurden, wird eine konfigurierbare, inhaltsdeduplizierte Mail
+        versandt. Deren Versandstatus steht in der Erfolgsantwort; die Mail bestaetigt
+        nicht die nachgelagerte Drupal-Entity-Erstellung.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventSnapshotRequest'
+            example:
+              run_id: e247ccfa8e9c4cf4a5c201c367e30f5a
+              source: event_dump.php
+              events:
+                - id: 1
+                  clean: berlin
+                  event_id: 27157
+                  topic: Vortrag
+                  date_intern: '2026-11-25'
+                  date_extern: 24.11.2026
+                  time: 16:30-18:00
+                  address: Stadtrandstr. 555
+                  zipcode: '13589'
+                  city: Berlin
+                  location: Evangelisches Waldkrankenhaus Spandau
+                  frame: ''
+                  description: Hinweise zur Veranstaltung
+                  speaker_1: Referent
+                  address_1: ''
+                  topic_1: ''
+                  speaker_2: ''
+                  address_2: ''
+                  topic_2: ''
+                  speaker_3: ''
+                  address_3: ''
+                  topic_3: ''
+                  speaker_4: ''
+                  address_4: ''
+                  topic_4: ''
+                  speaker_5: ''
+                  address_5: ''
+                  topic_5: ''
+                  speaker_6: ''
+                  address_6: ''
+                  topic_6: ''
+                  speaker_7: ''
+                  address_7: ''
+                  topic_7: ''
+                  speaker_8: ''
+                  address_8: ''
+                  topic_8: ''
+                  speaker_9: ''
+                  address_9: ''
+                  topic_9: ''
+                  speaker_10: ''
+                  address_10: ''
+                  topic_10: ''
+                  leadx: ''
+                  thema: Veranstaltungsthema
+                  memberid: '7000000'
+                  organizer: https://example.org/event
+                  actions: ''
+      responses:
+        '200':
+          description: Snapshot erfolgreich committet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventSnapshotSuccess'
+              example:
+                ok: true
+                run_id: e247ccfa8e9c4cf4a5c201c367e30f5a
+                received: 66
+                state: succeeded
+                temporary_titles: []
+                time_corrections: []
+                title_notification: not_needed
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          $ref: '#/components/responses/InvalidOrOversizedBody'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /rf_landkreise:
+    post:
+      tags: [snapshots]
+      operationId: pushLandkreiseSnapshot
+      summary: Landkreis-Snapshot entgegennehmen
+      description: |
+        Validiert 1 bis 10.000 Landkreise und ersetzt die Adaptertabelle `landkreise`
+        innerhalb einer Transaktion. `BLKR` muss je Datensatz nichtleer sein.
+        Empfangslaeufe werden in `rf_landkreise_runs` protokolliert. Die Quelltabelle
+        auf HostEurope heisst `Landkreise` (grosses L); dieser Endpoint schreibt in
+        `landkreise` (kleines l).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LandkreiseSnapshotRequest'
+            example:
+              run_id: d341c791d1d444b88a660777e47972ab
+              source: landkreise_dump.php
+              landkreise:
+                - BLKR: '07111'
+                  KREIS: Beispielkreis
+                  SITZ: Beispielstadt
+                  B_NR: '001'
+                  B_NAME: Beispielperson
+                  UMGEBUNG: Beispielregion
+      responses:
+        '200':
+          description: Snapshot erfolgreich committet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SnapshotSuccess'
+              example:
+                ok: true
+                run_id: d341c791d1d444b88a660777e47972ab
+                received: 1
+                state: succeeded
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          $ref: '#/components/responses/InvalidOrOversizedBody'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /rf_aktionspartner:
+    post:
+      tags: [aktionspartner]
+      operationId: pushAktionspartnerSnapshot
+      summary: Aktionspartner-Adresssnapshot entgegennehmen
+      description: |
+        Ersetzt `ap` atomar. `aktionspartner` muss 1 bis 10.000 Zeilen enthalten.
+        Jede Zeile benoetigt eine positive, eindeutige `ID`; alle Zeilen muessen
+        dieselben Quellspalten enthalten. Die Spalten muessen im aktuellen Schema
+        von `ap` existieren. Deutsche Quellfelder werden auf englische Spiegel
+        kopiert: `ort`->`city`, `firma1`->`company1`, `firma2`->`company2`,
+        `plz`->`zipcode`, `strasse`->`street`, `vorname`->`firstname`,
+        `nachname`->`lastname`, `anrede`->`salutation`, `titel`->`title`,
+        `name_zusatz`->`nameaddition`, `briefanrede`->`salutation2`,
+        `email_vorhanden`->`email_present`, `kdnr`->`memberid`,
+        `passwort`->`password`, `telefon`->`phone`. Ziel muss InnoDB sein.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AktionspartnerSnapshotRequest'
+            example:
+              run_id: 8cb8a831c4b14debb2040162d4f12345
+              source: aktionspartner_dump.php
+              aktionspartner:
+                - ID: '123'
+                  kdnr: '0012345'
+                  plz: '07747'
+                  ort: Jena
+                  firma1: Beispielverein
+                  email_vorhanden: kontakt@example.org
+      responses:
+        '200':
+          description: Snapshot atomar übernommen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SnapshotSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          $ref: '#/components/responses/InvalidOrOversizedBody'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /rf_ba_bestellungen:
+    post:
+      tags: [beauftragte-bestellungen]
+      operationId: pushBaBestellungenSnapshot
+      summary: Bestellungen und Aktionsmaterial gemeinsam übernehmen
+      description: |
+        Nimmt 1 bis 10.000 Zeilen pro Teilliste entgegen. Jede Liste darf leer
+        sein, aber nicht beide zugleich. Beide Zieltabellen muessen InnoDB sein;
+        Validierung und Austausch von `baorder` und `bamaterial` geschehen in
+        einer gemeinsamen Transaktion. Ein Insertfehler rollt beide Tabellen
+        zurueck. Positive eindeutige `ID`, skalare Werte, gleichfoermige
+        Zeilenspalten und tatsaechlich vorhandene Zielspalten sind erforderlich.
+        Exklusiv `update` wird auf `ts` abgebildet; gleichzeitige `update`- und
+        `ts`-Spalten werden abgelehnt. `received` ist die Summe beider Listen.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BaBestellungenSnapshotRequest'
+            example:
+              run_id: 19db5a92e9324a5d9ad3cd19bd2b55ac
+              source: ba_bestellungen_dump.php
+              baorder:
+                - ID: '1'
+                  update: '2026-10-12 08:30:00'
+                  kdnr: '0012345'
+                  versanddatum: '2026-10-15'
+              bamaterial:
+                - ID: '1'
+                  update: '2026-10-12 08:30:00'
+                  kdnr: '0012345'
+                  versanddatum: '2026-10-15'
+      responses:
+        '200':
+          description: Beide Snapshots erfolgreich committet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaBestellungenSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          $ref: '#/components/responses/InvalidOrOversizedBody'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /rf_lksk:
+    post:
+      tags: [lksk]
+      operationId: pushLkskSnapshot
+      summary: LKSK-Zuordnungssnapshot entgegennehmen
+      description: |
+        Ersetzt `lksk` atomar. Die Quelle ist wie beim bisherigen Sync die
+        HostEurope-Tabelle `Landkreise`; es handelt sich nicht um eine separate
+        Quelltabelle `lksk`. Jede Zeile muss alle sechs Felder enthalten:
+        `BLKR`, `KREIS`, `SITZ`, `B_NR`, `B_NAME`, `UMGEBUNG`. Werte bleiben
+        Strings/NULL; Feldnamen werden ohne inhaltliche Zuordnung auf das
+        vorhandene Zielschema (Gross-/Kleinschreibung) abgebildet. `BLKR` muss
+        nichtleer und innerhalb des Snapshots eindeutig sein. Es wird kein
+        `memberid` aus `B_NR` abgeleitet. Ziel muss InnoDB sein.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LkskSnapshotRequest'
+            example:
+              run_id: 9e1c2361c5994fb5a2a9bd14109ced16
+              source: lksk_dump.php
+              lksk:
+                - BLKR: '07111'
+                  KREIS: Beispielkreis
+                  SITZ: Beispielstadt
+                  B_NR: '001'
+                  B_NAME: Beispielperson
+                  UMGEBUNG: Beispielregion
+      responses:
+        '200':
+          description: LKSK-Snapshot atomar übernommen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SnapshotSuccess'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          $ref: '#/components/responses/InvalidOrOversizedBody'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /rf_status:
+    post:
+      tags: [monitoring]
+      operationId: reportPushStatus
+      summary: Abschlussstatus eines Push-Laufs melden
+      description: |
+        Speichert eine Statusmeldung in `rf_status_log`. `status` ist der vom
+        Aufrufer beobachtete HTTP-Status des Snapshot-Requests, nicht der Status
+        dieses Status-Requests. `run_id` verbindet den Eintrag mit dem jeweiligen
+        Event- oder Landkreis-Empfangslauf. Bei erfolgreicher Speicherung antwortet
+        dieser Endpoint mit HTTP 201.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PushStatusRequest'
+            example:
+              timestamp: '2026-10-06T12:30:15Z'
+              used_endpoint: /rf_landkreise
+              status: 200
+              description: 420 Landkreise uebertragen; HTTP 200.
+              run_id: d341c791d1d444b88a660777e47972ab
+      responses:
+        '201':
+          description: Statusmeldung gespeichert
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, id]
+                properties:
+                  ok:
+                    type: boolean
+                    enum: [true]
+                  id:
+                    type: integer
+                    format: int64
+              example:
+                ok: true
+                id: 12345
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '405':
+          $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          $ref: '#/components/responses/InvalidOrOversizedBody'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: Gemeinsamer RF_API_TOKEN.
+    RfTokenHeader:
+      type: apiKey
+      in: header
+      name: X-RF-Token
+      description: Alternativer Header mit demselben RF_API_TOKEN.
+
+  schemas:
+    SnapshotSuccess:
+      type: object
+      required: [ok, run_id, received, state]
+      properties:
+        ok:
+          type: boolean
+          enum: [true]
+        run_id:
+          type: string
+          pattern: '^[A-Za-z0-9._:-]{1,64}$'
+        received:
+          type: integer
+          minimum: 1
+        state:
+          type: string
+          enum: [succeeded]
+
+    EventSnapshotSuccess:
+      allOf:
+        - $ref: '#/components/schemas/SnapshotSuccess'
+        - type: object
+          required: [temporary_titles, time_corrections, title_notification]
+          properties:
+            temporary_titles:
+              type: array
+              items:
+                type: object
+                required: [event_id, title]
+                properties:
+                  event_id: {type: integer}
+                  title: {type: string}
+            time_corrections:
+              type: array
+              items:
+                $ref: '#/components/schemas/EventTimeCorrection'
+            title_notification:
+              type: string
+              enum: [sent, failed, invalid_recipient, unchanged, not_needed, sent_state_failed]
+
+    EventTimeCorrection:
+      type: object
+      required: [event_id, title, before, after]
+      properties:
+        event_id: {type: integer}
+        title: {type: string}
+        before: {type: string, example: '18:00-24:00'}
+        after: {type: string, example: '18:00-23:59'}
+
+    EventSnapshotRequest:
+      type: object
+      required: [events]
+      properties:
+        run_id:
+          type: string
+          maxLength: 64
+          pattern: '^[A-Za-z0-9._:-]{1,64}$'
+          description: Optional; wird bei Auslassung vom Adapter generiert.
+        source:
+          type: string
+          maxLength: 120
+          default: event_dump.php
+        events:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          items:
+            $ref: '#/components/schemas/EventRecord'
+
+    EventRecord:
+      type: object
+      required: [id, event_id]
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        clean:
+          type: string
+        event_id:
+          type: integer
+          minimum: 1
+        topic:
+          type: string
+        date_intern:
+          type: string
+        date_extern:
+          type: string
+        time:
+          type: string
+        address:
+          type: string
+        zipcode:
+          type: string
+        city:
+          type: string
+        location:
+          type: string
+        frame:
+          type: string
+        description:
+          type: string
+        speaker_1:
+          type: string
+        address_1:
+          type: string
+        topic_1:
+          type: string
+        speaker_2:
+          type: string
+        address_2:
+          type: string
+        topic_2:
+          type: string
+        speaker_3:
+          type: string
+        address_3:
+          type: string
+        topic_3:
+          type: string
+        speaker_4:
+          type: string
+        address_4:
+          type: string
+        topic_4:
+          type: string
+        speaker_5:
+          type: string
+        address_5:
+          type: string
+        topic_5:
+          type: string
+        speaker_6:
+          type: string
+        address_6:
+          type: string
+        topic_6:
+          type: string
+        speaker_7:
+          type: string
+        address_7:
+          type: string
+        topic_7:
+          type: string
+        speaker_8:
+          type: string
+        address_8:
+          type: string
+        topic_8:
+          type: string
+        speaker_9:
+          type: string
+        address_9:
+          type: string
+        topic_9:
+          type: string
+        speaker_10:
+          type: string
+        address_10:
+          type: string
+        topic_10:
+          type: string
+        leadx:
+          type: string
+        thema:
+          type: string
+        memberid:
+          type: string
+        organizer:
+          type: string
+        actions:
+          type: string
+      additionalProperties: true
+      description: |
+        Die Implementierung behandelt nichtskalare Feldwerte als ungueltig,
+        wandelt skalare Werte in Strings um und setzt nicht uebergebene optionale
+        Eventfelder auf den leeren String. Nicht definierte Felder werden ignoriert.
+
+    AktionspartnerSnapshotRequest:
+      type: object
+      required: [aktionspartner]
+      properties:
+        run_id:
+          type: string
+          maxLength: 64
+          pattern: '^[A-Za-z0-9._:-]{1,64}$'
+        source:
+          type: string
+          maxLength: 120
+          default: aktionspartner_dump.php
+        aktionspartner:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          items:
+            $ref: '#/components/schemas/AktionspartnerRecord'
+
+    AktionspartnerRecord:
+      type: object
+      required: [ID]
+      properties:
+        ID:
+          oneOf:
+            - type: integer
+              minimum: 1
+            - type: string
+              pattern: '^[1-9][0-9]*$'
+        ort: {type: string, nullable: true}
+        firma1: {type: string, nullable: true}
+        firma2: {type: string, nullable: true}
+        plz: {type: string, nullable: true, description: Fuehrende Nullen bleiben erhalten}
+        strasse: {type: string, nullable: true}
+        vorname: {type: string, nullable: true}
+        nachname: {type: string, nullable: true}
+        anrede: {type: string, nullable: true}
+        titel: {type: string, nullable: true}
+        name_zusatz: {type: string, nullable: true}
+        briefanrede: {type: string, nullable: true}
+        email_vorhanden: {type: string, nullable: true}
+        kdnr: {type: string, nullable: true}
+        passwort: {type: string, nullable: true, writeOnly: true}
+        telefon: {type: string, nullable: true}
+      additionalProperties:
+        oneOf:
+          - {type: string, nullable: true}
+          - {type: number}
+          - {type: boolean}
+      description: |
+        Die vollstaendige Zeile enthaelt weitere Quellspalten. Zur Laufzeit muessen
+        alle Quellspalten im realen ap-Zielschema vorhanden und je Zeile identisch
+        sein. Die deutschen Quellfelder werden zusaetzlich auf englische Spiegel kopiert.
+
+    BaBestellungenSnapshotRequest:
+      type: object
+      required: [baorder, bamaterial]
+      properties:
+        run_id:
+          type: string
+          maxLength: 64
+          pattern: '^[A-Za-z0-9._:-]{1,64}$'
+        source:
+          type: string
+          maxLength: 120
+          default: ba_bestellungen_dump.php
+        baorder:
+          type: array
+          maxItems: 10000
+          items: {$ref: '#/components/schemas/BaSnapshotRecord'}
+        bamaterial:
+          type: array
+          maxItems: 10000
+          items: {$ref: '#/components/schemas/BaSnapshotRecord'}
+      description: Beide Listen duerfen einzeln leer, aber nicht gemeinsam leer sein.
+
+    BaSnapshotRecord:
+      type: object
+      required: [ID]
+      properties:
+        ID:
+          oneOf:
+            - {type: integer, minimum: 1}
+            - {type: string, pattern: '^[1-9][0-9]*$'}
+        update:
+          type: string
+          nullable: true
+          description: Wird am Adapter nach ts abgebildet; nicht gemeinsam mit ts senden.
+        ts:
+          type: string
+          nullable: true
+          description: Alternativ zum Quellfeld update.
+      additionalProperties:
+        oneOf:
+          - {type: string, nullable: true}
+          - {type: number}
+          - {type: boolean}
+      description: |
+        Die konkrete Spaltenmenge wird gegen das baorder- bzw. bamaterial-Zielschema
+        validiert. Alle Zeilen einer Teilliste benoetigen dieselben Spalten.
+
+    BaBestellungenSuccess:
+      allOf:
+        - $ref: '#/components/schemas/SnapshotSuccess'
+        - type: object
+          required: [counts]
+          properties:
+            counts:
+              type: object
+              required: [baorder, bamaterial]
+              properties:
+                baorder: {type: integer, minimum: 0}
+                bamaterial: {type: integer, minimum: 0}
+
+    LkskSnapshotRequest:
+      type: object
+      required: [lksk]
+      properties:
+        run_id:
+          type: string
+          maxLength: 64
+          pattern: '^[A-Za-z0-9._:-]{1,64}$'
+        source:
+          type: string
+          maxLength: 120
+          default: lksk_dump.php
+        lksk:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          items:
+            $ref: '#/components/schemas/LkskRecord'
+
+    LkskRecord:
+      type: object
+      required: [BLKR, KREIS, SITZ, B_NR, B_NAME, UMGEBUNG]
+      properties:
+        BLKR: {type: string, minLength: 1}
+        KREIS: {type: string, nullable: true}
+        SITZ: {type: string, nullable: true}
+        B_NR: {type: string, nullable: true}
+        B_NAME: {type: string, nullable: true}
+        UMGEBUNG: {type: string, nullable: true}
+      additionalProperties: false
+      description: BLKR muss im Snapshot eindeutig sein. Es wird kein memberid aus B_NR abgeleitet.
+
+    LandkreiseSnapshotRequest:
+      type: object
+      required: [landkreise]
+      properties:
+        run_id:
+          type: string
+          maxLength: 64
+          pattern: '^[A-Za-z0-9._:-]{1,64}$'
+          description: Optional; wird bei Auslassung vom Adapter generiert.
+        source:
+          type: string
+          maxLength: 120
+          default: landkreise_dump.php
+        landkreise:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          items:
+            $ref: '#/components/schemas/LandkreisRecord'
+
+    LandkreisRecord:
+      type: object
+      required: [BLKR]
+      properties:
+        BLKR:
+          type: string
+          minLength: 1
+          description: Fachlicher Landkreis-Schluessel; nach trim nicht leer.
+        KREIS:
+          type: string
+        SITZ:
+          type: string
+        B_NR:
+          type: string
+        B_NAME:
+          type: string
+        UMGEBUNG:
+          type: string
+      additionalProperties: true
+      description: Optionale Werte werden, falls nicht uebergeben, als leerer String gespeichert. Unbekannte Felder werden ignoriert.
+
+    PushStatusRequest:
+      type: object
+      required: [timestamp, used_endpoint, status, description]
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        used_endpoint:
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: '^/'
+          description: Endpoint-Pfad, dessen HTTP-Ergebnis gemeldet wird.
+        status:
+          type: integer
+          minimum: 100
+          maximum: 599
+          description: Vom Push-Aufrufer beobachteter HTTP-Status des Snapshot-Requests.
+        description:
+          type: string
+          minLength: 1
+          maxLength: 8000
+        run_id:
+          type: string
+          maxLength: 64
+          pattern: '^[A-Za-z0-9._:-]{1,64}$'
+
+    ErrorResponse:
+      type: object
+      required: [ok, error]
+      properties:
+        ok:
+          type: boolean
+          enum: [false]
+        error:
+          type: string
+
+  responses:
+    NotFound:
+      description: Unbekannte REST-Route.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            ok: false
+            error: not_found
+    BadRequest:
+      description: Payload, Run-ID, Zeitstempel oder Felder sind ungueltig.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            ok: false
+            error: invalid_json
+    Unauthorized:
+      description: Token fehlt oder ist ungueltig.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            ok: false
+            error: unauthorized
+    MethodNotAllowed:
+      description: Nur POST wird unterstuetzt.
+      headers:
+        Allow:
+          schema:
+            type: string
+          example: POST
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            ok: false
+            error: method_not_allowed
+    InvalidOrOversizedBody:
+      description: Body fehlt oder ueberschreitet 12 MiB.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            ok: false
+            error: invalid_or_oversized_body
+    ServiceUnavailable:
+      description: Token-Service nicht konfiguriert, Datenbankfehler oder interner Verarbeitungsfehler.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            ok: false
+            error: service_unavailable

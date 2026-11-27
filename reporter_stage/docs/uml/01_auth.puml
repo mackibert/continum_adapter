@@ -1,0 +1,95 @@
+'==============================================================
+' DHS Admin-Backend — Authentifizierung
+' Endpunkte: login, logout, autologin
+'==============================================================
+
+@startuml login
+title POST ?action=login
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+participant "Session" as S
+database "DB\n(backend_user)" as DB
+participant "SmtpMailer" as M
+
+A -> R : POST username, password
+R -> DB : ensureLoginBruteProtection()\ngetLoginLockout(username)
+DB --> R : lockout record
+
+alt gesperrt (locked_until > now)
+    R --> A : renderLogin(Fehlermeldung)
+end
+
+R -> R : password_verify(password,\nADMIN_PASS_HASH)
+
+alt .env-Admin trifft zu
+    R -> DB : clearLoginLockout(username)
+    R -> S  : admin_logged_in, admin_user,\nadmin_role, admin_modules
+    R -> M  : sendNotification("Admin-Login erfolgreich")
+    R --> A : redirect → ?action=home
+
+else DB-Benutzer prüfen
+    R -> DB : SELECT * FROM backend_user\nWHERE username = ? AND is_active = 1
+    DB --> R : dbUser
+
+    alt password_verify trifft zu
+        R -> DB : clearLoginLockout(username)
+        R -> DB : UPDATE backend_user SET last_login = NOW()
+        R -> S  : admin_logged_in, admin_user,\nadmin_role, admin_modules, admin_id
+        R -> M  : sendNotification("Login erfolgreich")
+        R --> A : redirect → ?action=home
+
+    else Login fehlgeschlagen
+        R -> DB : recordFailedLogin(username, ip, ua)
+        R -> M  : sendNotification("Fehlgeschlagener Login-Versuch")
+        R --> A : renderLogin("Ungültige Zugangsdaten")
+    end
+end
+
+@enduml
+
+
+@startuml logout
+title GET ?action=logout
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+participant "Session" as S
+participant "SmtpMailer" as M
+
+A -> R : GET ?action=logout
+R -> M : sendNotification("Admin-Logout",\n{Benutzer, IP})
+R -> S : session_destroy()
+R --> A : redirect → ?action=login
+
+@enduml
+
+
+@startuml autologin
+title GET ?action=autologin&token=...
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+participant "Session" as S
+database "DB\n(backend_autologin_tokens)" as DB
+
+A -> R : GET ?action=autologin&token=...
+
+alt token leer
+    R --> A : redirect → ?action=login
+end
+
+R -> DB : SELECT t.*, u.username, u.role, u.modules\nFROM backend_autologin_tokens t\nJOIN backend_user u ON u.id = t.user_id\nWHERE token = ? AND expires_at > NOW()
+
+DB --> R : row
+
+alt Token ungültig / abgelaufen
+    R --> A : Flash "Link ungültig"\nredirect → ?action=login
+
+else Token gültig
+    R -> DB : UPDATE backend_user SET last_login = NOW()
+    R -> S  : admin_logged_in, admin_user,\nadmin_role, admin_modules, admin_id
+    R --> A : redirect → ?action=home
+end
+
+@enduml

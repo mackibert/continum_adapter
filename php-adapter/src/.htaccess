@@ -1,0 +1,47 @@
+# PHP-Adapter – Apache URL-Rewriting
+#
+# Leitet alle Requests an index.php weiter.
+# Ausnahmen: direkte Dateizugriffe auf vorhandene Dateien (z. B. Bilder, CSS).
+#
+# Voraussetzungen:
+#   - mod_rewrite muss aktiviert sein: a2enmod rewrite
+#   - AllowOverride All (oder FileInfo) in der Apache-Konfiguration
+#
+# Nginx-Äquivalent (in server-Block einfügen):
+#   location / {
+#       try_files $uri $uri/ /index.php$is_args$args;
+#   }
+
+Options -Indexes
+
+# Sicherheit: Logdateien und JSON-Datendateien vor direktem Zugriff schützen
+<FilesMatch "\.(log|bak)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # RewriteBase automatisch auf das aktuelle Verzeichnis setzen.
+    # Liegt der Adapter in /php-adapter/, greift diese Regel korrekt.
+    RewriteBase /php-adapter/
+
+    # Vorhandene Dateien und Verzeichnisse direkt liefern
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Alles andere → index.php mit Query-String
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Fallback falls mod_rewrite nicht verfügbar (Apache 2.2.16+)
+<IfModule !mod_rewrite.c>
+    FallbackResource /php-adapter/index.php
+</IfModule>
+
+# PHP-Konfiguration für dieses Verzeichnis
+<IfModule mod_php.c>
+    php_value display_errors 0
+    php_value log_errors 1
+    php_value error_reporting 32767
+</IfModule>

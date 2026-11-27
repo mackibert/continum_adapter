@@ -1,0 +1,109 @@
+'==============================================================
+' DHS Admin-Backend — Listen & Suche
+' Endpunkte: list, search, dashboard
+'==============================================================
+
+@startuml list
+title GET ?action=list[&page=&sort=&dir=&spender_page=]
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+database "DB\n(user, frbobject)" as DB
+
+A -> R : GET ?action=list
+R -> R : requireLogin()\nhasModule('mitglieder')
+
+R -> DB : COUNT(*) FROM user\nWHERE memberWhere\n(id gesetzt ODER\n junger FRB-User ODER\n frbobject.mitglied != '')
+DB --> R : total
+
+R -> DB : SELECT uid,id,firstname,lastname,\nemail,city,status,timestamp\nFROM user WHERE memberWhere\nORDER BY sort LIMIT 25 OFFSET n
+DB --> R : users[]
+
+R -> DB : COUNT(DISTINCT email)\nFROM frbobject\nWHERE source_name != 'mitgliedsregistrierung'
+DB --> R : spenderTotal
+
+R -> DB : SELECT email, SUM(amount), COUNT(*),\nMAX(is_member subquery)\nFROM frbobject GROUP BY email\nLIMIT 25 OFFSET n
+DB --> R : spender[]
+
+R --> A : renderList(users[], spender[])
+
+note right of R
+  Mitglieder-Icon: bi-patch-check-fill (grün)
+  Spender-Icon: bi-heart-fill (rot) oder
+                bi-patch-check-fill (grün, auch Mitglied)
+end note
+
+@enduml
+
+
+@startuml search
+title GET ?action=search&q=...&field=...
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+database "DB\n(user)" as DB
+participant "KIS\n(kis.php)" as KIS
+participant "SmtpMailer" as M
+
+A -> R : GET ?action=search&q=...&field=...
+
+alt q leer
+    R --> A : redirect → ?action=list
+end
+
+R -> DB : COUNT(*) FROM user WHERE field LIKE %q%
+DB --> R : total
+
+R -> DB : SELECT uid,id,firstname,lastname,email,\ncity,status,source,timestamp\nFROM user WHERE ... LIMIT 25
+DB --> R : users[]
+
+opt hasModule('kis')
+    R -> KIS : kisSearchRows(q)
+    KIS --> R : kisRows[]
+
+    loop für jeden user mit E-Mail-Treffer in KIS
+        R -> DB : UPDATE user SET id = kisNo\nWHERE uid = ?
+        note right: implizite KIS-Synchronisation
+    end
+end
+
+R -> M : sendNotification("Benutzersuche",\n{Suchbegriff, Treffer, Seite})
+R --> A : renderSearch(users[], kisRows[])
+
+@enduml
+
+
+@startuml dashboard
+title GET ?action=dashboard
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+database "DB\n(user, newsletter)" as DB
+
+A -> R : GET ?action=dashboard
+R -> R : requireLogin()\nhasModule('mitglieder')
+
+R -> DB : COUNT(*) FROM user
+DB --> R : totalUsers
+
+R -> DB : COUNT(*) FROM user WHERE DATE(timestamp) = CURDATE()
+DB --> R : todayUsers
+
+R -> DB : COUNT(*) FROM user WHERE newsletter != '' AND != '0'
+DB --> R : newsletter
+
+R -> DB : SELECT status, COUNT(*) GROUP BY status LIMIT 10
+DB --> R : statusStats[]
+
+R -> DB : SELECT source, COUNT(*) GROUP BY source LIMIT 10
+DB --> R : sourceStats[]
+
+R -> DB : SELECT uid,id,firstname,lastname,email,timestamp\nFROM user ORDER BY timestamp DESC LIMIT 10
+DB --> R : recentUsers[]
+
+R -> DB : SELECT n.*, u.id AS user_id\nFROM newsletter n LEFT JOIN user u\nWHERE n.remove = 'cancel'\nORDER BY n.timestamp DESC LIMIT 10
+DB --> R : recentCancels[]
+
+R --> A : renderDashboard(stats)
+
+@enduml

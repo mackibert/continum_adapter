@@ -1,0 +1,120 @@
+'==============================================================
+' DHS Admin-Backend — Mitglied anlegen / bearbeiten
+' Endpunkte: create, edit
+'==============================================================
+
+@startuml create
+title ?action=create
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+database "DB\n(user)" as DB
+participant "SmtpMailer" as M
+
+== GET: Formular anzeigen ==
+
+A -> R : GET ?action=create
+R --> A : renderCreate(leeres Formular)
+
+note right of A
+  Normal-Modus: Kerndaten
+  Experte-Modus: alle Felder
+  (Toggle via localStorage)
+end note
+
+== POST: Speichern ==
+
+A -> R : POST ?action=create\n(Formulardaten)
+R -> R : verifyCsrf()
+
+alt CSRF ungültig
+    R --> A : renderCreate(Fehler)
+end
+
+R -> R : getPostData()\nauto-fill: userid = username = email\naccess_token = onetimetoken = DEFAULT_MEMBER_CREDENTIAL aus .env\nstatus = 'ok', source = 'Manually created'
+
+R -> DB : SELECT uid FROM user\nWHERE email = ? (E-Mail-Duplikat)
+DB --> R : existing?
+
+R -> DB : SELECT uid FROM user\nWHERE id = ? (ID-Duplikat)
+DB --> R : existing?
+
+R -> DB : SELECT uid,id,firstname,lastname,\nstreet,zipcode,city\nFROM user WHERE firstname=? AND lastname=?\nAND street=? AND zipcode=? ... LIMIT 5
+DB --> R : duplicates[]
+
+alt Validierungsfehler
+    R --> A : renderCreate(data, errors[])
+
+else Duplikat-Warnung (nicht bestätigt)
+    R --> A : renderCreate(data, [], duplicateWarning[])
+    A -> R : POST erneut mit confirm_duplicate=1
+
+else keine Fehler
+    R -> DB : SELECT MIN(uid) aus Gap-Query\n(kleinste freie UID)
+    DB --> R : nextUid
+
+    R -> DB : INSERT INTO user (...)\nVALUES (...)
+    DB --> R : newUid (lastInsertId)
+
+    R -> M : sendNotification("Neuer Benutzer angelegt",\n{UID, Name, E-Mail, Stadt})
+    R --> A : Flash "erfolgreich angelegt"\nredirect → ?action=view
+end
+
+@enduml
+
+
+@startuml edit
+title ?action=edit&id=...&email=...
+
+actor Admin as A
+participant "index.php\n(Router)" as R
+database "DB\n(user)" as DB
+participant "SmtpMailer" as M
+
+== GET: Formular mit Daten befüllen ==
+
+A -> R : GET ?action=edit&id=...&email=...
+R -> DB : SELECT * FROM user\nWHERE id = ? AND email = ?
+DB --> R : user
+
+alt nicht gefunden
+    R --> A : Flash "nicht gefunden"\nredirect → ?action=list
+end
+
+opt access_token / onetimetoken ≠ DEFAULT_MEMBER_CREDENTIAL
+    R -> DB : UPDATE user SET\naccess_token = DEFAULT_MEMBER_CREDENTIAL,\nonetimetoken = DEFAULT_MEMBER_CREDENTIAL
+    R -> M  : sendNotification("Auto-Korrektur")
+end
+
+opt uid = 0
+    R -> DB : SELECT MAX(uid) FROM user
+    R -> DB : UPDATE user SET uid = maxUid+1\nWHERE uid = 0
+end
+
+R --> A : renderEdit(user, [])
+
+== POST: Änderungen speichern ==
+
+A -> R : POST ?action=edit (Formulardaten)
+R -> R : verifyCsrf()
+
+R -> DB : SELECT uid FROM user\nWHERE email = ? AND uid != ?\n(E-Mail-Duplikat-Prüfung)
+DB --> R : conflict?
+
+R -> DB : SELECT uid FROM user\nWHERE id = ? AND uid != ?\n(ID-Duplikat-Prüfung)
+DB --> R : conflict?
+
+alt Fehler
+    R --> A : renderEdit(user, errors[])
+else keine Fehler
+    R -> R : Änderungen ermitteln\n(alten vs. neuen Wert vergleichen)
+    R -> DB : UPDATE user SET f1=:v1, f2=:v2, ...\nWHERE uid = ?
+
+    opt Felder geändert
+        R -> M : sendNotification("Benutzer bearbeitet",\n{UID, Name, Feldänderungen})
+    end
+
+    R --> A : Flash "erfolgreich aktualisiert"\nredirect → ?action=view
+end
+
+@enduml

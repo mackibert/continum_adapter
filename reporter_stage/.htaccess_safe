@@ -1,0 +1,23 @@
+RewriteEngine On
+
+# Authorization-Header an PHP durchreichen (Apache/PHP-FPM verwirft ihn sonst,
+# wodurch "Authorization: Bearer …" bei API-Aufrufen nicht ankommt → 401).
+<IfModule mod_setenvif.c>
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+</IfModule>
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# FRB-Proxy Monitoring Endpoint: /monitoring/events → monitoring/events.php
+RewriteRule ^monitoring/events$ monitoring/events.php [L]
+
+# Apple Wallet PassKit Web Service
+RewriteRule ^v1(/.*)?$ wallet_service.php [L,QSA]
+
+# Native adapter replacement. REST_ENABLED controls activation independently.
+RewriteRule ^rest(?:/.*)?$ rest/index.php [L,QSA]
+# Internal services must only be included by PHP, never served directly.
+RewriteRule ^adapter_services/ - [F,L]
+# Analysis downloads pass through the authenticated admin page.
+RewriteRule ^docs/adapter-services\.md$ - [F,L]
+RewriteRule ^tests/adapter/ - [F,L]
