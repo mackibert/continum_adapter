@@ -23,9 +23,7 @@ function eventDumpLoadEnvFile(string $file): bool
         if ($separator === false) continue;
         $key = trim(substr($line, 0, $separator));
         $value = trim(substr($line, $separator + 1));
-        $existingValue = getenv($key);
-        if ($key === '' || !preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/D', $key)
-            || (is_string($existingValue) && $existingValue !== '')) continue;
+        if ($key === '' || !preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/D', $key) || getenv($key) !== false) continue;
         if (strlen($value) >= 2 && (($value[0] === '"' && substr($value, -1) === '"')
             || ($value[0] === "'" && substr($value, -1) === "'"))) {
             $value = substr($value, 1, -1);
@@ -40,18 +38,18 @@ function eventDumpLoadEnvFile(string $file): bool
 function eventDumpDatabaseConfigAvailable(): bool
 {
     foreach (['HOST', 'NAME', 'USER', 'PASS'] as $suffix) {
-        if (eventDumpEnv('DB_' . $suffix . '_kis') === '') return false;
+        if (eventDumpEnv('DB_NAV_' . $suffix) === '') return false;
     }
     return true;
 }
 
 function eventDumpConnect(string $prefix): mysqli
 {
-    $host = eventDumpEnv('DB_HOST_' . $prefix);
-    $name = eventDumpEnv('DB_NAME_' . $prefix);
-    $user = eventDumpEnv('DB_USER_' . $prefix);
-    $password = eventDumpEnv('DB_PASS_' . $prefix);
-    $port = (int)eventDumpEnv('DB_PORT_' . $prefix, '3306');
+    $host = eventDumpEnv('DB_' . $prefix . '_HOST');
+    $name = eventDumpEnv('DB_' . $prefix . '_NAME');
+    $user = eventDumpEnv('DB_' . $prefix . '_USER');
+    $password = eventDumpEnv('DB_' . $prefix . '_PASS');
+    $port = (int)eventDumpEnv('DB_' . $prefix . '_PORT', '3306');
     $connection = @mysqli_connect($host, $user, $password, $name, $port);
     if (!$connection) throw new RuntimeException('Verbindung zur Datenbank DB_' . $prefix . ' fehlgeschlagen.');
     if (!mysqli_set_charset($connection, 'utf8mb4')) {
@@ -72,12 +70,13 @@ try {
     ]);
     foreach (array_unique($envCandidates) as $candidate) {
         eventDumpLoadEnvFile($candidate);
+        if (eventDumpDatabaseConfigAvailable()) break;
     }
     if (!eventDumpDatabaseConfigAvailable()) {
-        throw new RuntimeException('DB_HOST_kis, DB_NAME_kis, DB_USER_kis und DB_PASS_kis müssen gesetzt sein.');
+        throw new RuntimeException('DB_NAV_HOST, DB_NAV_NAME, DB_NAV_USER und DB_NAV_PASS müssen gesetzt sein.');
     }
-    $dbNav = eventDumpConnect('kis');
-    // Legacy-Name wird ausschließlich als Handle-Alias für SQL-Escapes verwendet.
+    $dbNav = eventDumpConnect('NAV');
+    // Legacy-Name wird ausschließlich als Handle-Alias für die SQL-Escapes verwendet.
     $dbAdapter = $dbNav;
 } catch (Throwable $error) {
     error_log('Event dump standalone bootstrap failed: ' . get_class($error));
@@ -175,12 +174,7 @@ function fixeUmlaute($message)
 
 function rfPostJson(string $url, string $token, array $payload): array
 {
-    if ($url === '' || $token === '') {
-        $missing = [];
-        if ($url === '') $missing[] = 'RF_API_BASE_URL (oder RF_EVENTS_URL)';
-        if ($token === '') $missing[] = 'RF_API_TOKEN';
-        return ['status' => 503, 'error' => 'Host-Konfiguration unvollständig: ' . implode(' und ', $missing) . ' fehlt.', 'body' => ''];
-    }
+    if ($url === '' || $token === '') return ['status' => 503, 'error' => 'RF_API_BASE_URL/RF_EVENTS_URL oder RF_API_TOKEN fehlt.', 'body' => ''];
     if (!function_exists('curl_init')) return ['status' => 503, 'error' => 'PHP-cURL ist nicht verfügbar.', 'body' => ''];
     $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
     $host = strtolower((string)parse_url($url, PHP_URL_HOST));
@@ -282,12 +276,8 @@ try {
     if ($result instanceof mysqli_result) {
         $selectedRows = $result->num_rows;
     }
-    $loopRows = 0;
-    $skippedRows = [];
-    $sourceEventIds = [];
 
     mdAddStep($logMd, 'Quelldaten gelesen: ' . $selectedRows . ' Zeilen aus `termineDHS`');
-    mdAddStep($logMd, 'COUNT-CHECK: SQL-Treffer=' . $selectedRows . '; starte Zeilenverarbeitung.');
 
     mdAdd($logMd, '## Importierte Events');
     mdAdd($logMd, '');
@@ -295,13 +285,9 @@ try {
     mdAdd($logMd, '|---:|---:|---|---|---|---|---|---|');
 
     foreach ($result as $row) {
-        $loopRows++;
         if (!isset($row)) {
-            $skippedRows[] = $loopRows;
             continue;
         }
-
-        $sourceEventIds[] = (string)($row['termineDHS_ID'] ?? 'MISSING_ID');
 
         $id += 1;
         $actions = "";
@@ -480,20 +466,6 @@ try {
         );
     }
 
-    $payloadRows = count($eventRecords);
-    $sqlRows = count($sqlStatements);
-    $stageSummary = 'COUNT-CHECK: SQL=' . $selectedRows . ', foreach=' . $loopRows
-        . ', skipped=' . count($skippedRows) . ', events=' . $payloadRows
-        . ', SQL-Audit=' . $sqlRows . ', counter=' . $cnt . '.';
-    mdAddStep($logMd, $stageSummary);
-    $message .= $stageSummary . "\n";
-    if ($skippedRows !== []) {
-        mdAddStep($logMd, 'SKIPPED foreach positions: ' . implode(',', $skippedRows));
-    }
-    if ($selectedRows !== $loopRows || $loopRows !== $payloadRows || $payloadRows !== $sqlRows || $sqlRows !== $cnt) {
-        mdAddStep($logMd, 'COUNT-MISMATCH source IDs: ' . implode(',', $sourceEventIds));
-    }
-
     //////////////////////////////
     $message .= "SQL-Export vorbereitet; Push an Adapter wird ausgeführt\n";
     mdAddStep($logMd, 'Event-INSERTs in SQL-Datei gesammelt; starte POST /rf_events');
@@ -514,15 +486,6 @@ try {
     }
 
     $runId = (string)($eventResponse['run_id'] ?? $runId);
-    $apiReceived = isset($eventResponse['received']) ? (int)$eventResponse['received'] : null;
-    $adapterCountSummary = 'COUNT-CHECK Adapter received=' . ($apiReceived === null ? 'missing' : $apiReceived)
-        . '; POST events=' . count($eventRecords) . '; HTTP=' . $rfEventsHttp . '.';
-    mdAddStep($logMd, $adapterCountSummary);
-    $message .= $adapterCountSummary . "\n";
-    if ($apiReceived !== null && $apiReceived !== count($eventRecords)) {
-        mdAddStep($logMd, 'COUNT-MISMATCH Adapter received count differs from POST payload.');
-        $message .= "COUNT-MISMATCH: Adapter-Anzahl weicht von der POST-Payload ab.\n";
-    }
     $apiTransferSucceeded = true;
     $rfEventsDescription = count($eventRecords) . ' Events erfolgreich an den Adapter übertragen (Run ' . $runId . ').';
     $message .= $rfEventsDescription . "\n";

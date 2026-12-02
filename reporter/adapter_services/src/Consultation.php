@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 namespace Dhs\Rest;
-require_once dirname(__DIR__, 2).'/lib/upload_security.php';
 
 final class Consultation {
     public function __construct(private Store $s,private Auth $auth,private string $directory) {}
@@ -75,8 +74,6 @@ final class Consultation {
         if ($size===false || $size<1 || $size>20*1024*1024) throw new ApiError(413,['error'=>'Datei zu groß oder leer.']);
         $mime=(new \finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
         if (!in_array($mime,['application/pdf','image/jpeg','image/png'],true)) throw new ApiError(415,['error'=>'Erlaubt sind PDF, JPEG und PNG.']);
-        try { \uploadScan($file['tmp_name']); }
-        catch (\RuntimeException $e) { throw new ApiError(503,['error'=>$e->getMessage()]); }
         $directory=realpath($this->directory);
         if (!$directory || !is_writable($directory)) throw new ApiError(503,['error'=>'Upload-Verzeichnis nicht eingerichtet.']);
         $webroot=realpath((string)($_SERVER['DOCUMENT_ROOT']??dirname(__DIR__,2)));

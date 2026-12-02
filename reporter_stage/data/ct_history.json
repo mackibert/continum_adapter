@@ -1,0 +1,247 @@
+[
+    {
+        "run_at": "2026-09-25T04:44:57.754Z",
+        "received_at": "2026-09-25T06:45:03+02:00",
+        "ok": true,
+        "total_tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "duration_ms": 40364,
+        "results": [
+            {
+                "name": "Gastadresse fuellt Orts- und Strassenliste nach PLZ-Eingabe",
+                "status": "pass",
+                "duration_ms": 5765,
+                "error": null
+            },
+            {
+                "name": "BA-Login im Beauftragtenbereich",
+                "status": "pass",
+                "duration_ms": 9722,
+                "error": null
+            },
+            {
+                "name": "Mitglieder-Login und -Logout über die Hauptnavigation",
+                "status": "pass",
+                "duration_ms": 10656,
+                "error": null
+            },
+            {
+                "name": "Suche liefert mehr als 20 Treffer für Aspirin",
+                "status": "pass",
+                "duration_ms": 13393,
+                "error": null
+            }
+        ]
+    },
+    {
+        "run_at": "2026-09-30T06:15:37.550Z",
+        "received_at": "2026-09-30T08:16:06+02:00",
+        "ok": true,
+        "total_tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "duration_ms": 49650,
+        "results": [
+            {
+                "name": "Gastadresse fuellt Orts- und Strassenliste nach PLZ-Eingabe",
+                "status": "pass",
+                "duration_ms": 7706,
+                "error": null
+            },
+            {
+                "name": "BA-Login im Beauftragtenbereich",
+                "status": "pass",
+                "duration_ms": 10206,
+                "error": null
+            },
+            {
+                "name": "Mitglieder-Login und -Logout über die Hauptnavigation",
+                "status": "pass",
+                "duration_ms": 13150,
+                "error": null
+            },
+            {
+                "name": "Suche liefert mehr als 20 Treffer für Aspirin",
+                "status": "pass",
+                "duration_ms": 16270,
+                "error": null
+            }
+        ]
+    },
+    {
+        "run_at": "2026-09-30T11:20:59.542Z",
+        "received_at": "2026-09-30T13:21:52+02:00",
+        "ok": false,
+        "total_tests": 4,
+        "passed": 3,
+        "failed": 1,
+        "duration_ms": 56416,
+        "results": [
+            {
+                "name": "Gastadresse fuellt Orts- und Strassenliste nach PLZ-Eingabe",
+                "status": "pass",
+                "duration_ms": 7783,
+                "error": null
+            },
+            {
+                "name": "BA-Login im Beauftragtenbereich",
+                "status": "pass",
+                "duration_ms": 10307,
+                "error": null
+            },
+            {
+                "name": "Mitglieder-Login und -Logout über die Hauptnavigation",
+                "status": "fail",
+                "duration_ms": 20572,
+                "error": "TimeoutError: locator.click: Timeout 5000ms exceeded. | Call log: | - waiting for locator('button.is-nav-icon-unlocked').first() | - locator resolved to <button type=\"button\" aria-expanded=\"false\" data-js-item=\"root-button\" class=\"Navigation__list-button is-nav-icon-unlocked is-parent\">…<\/button> | - attempting click action | 2 × waiting for element to be visible, enabled and stable"
+            },
+            {
+                "name": "Suche liefert mehr als 20 Treffer für Aspirin",
+                "status": "pass",
+                "duration_ms": 16254,
+                "error": null
+            }
+        ]
+    },
+    {
+        "run_at": "2026-10-01T03:52:48.124Z",
+        "received_at": "2026-10-01T05:52:59+02:00",
+        "ok": true,
+        "total_tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "duration_ms": 51596,
+        "results": [
+            {
+                "name": "Gastadresse fuellt Orts- und Strassenliste nach PLZ-Eingabe",
+                "status": "pass",
+                "duration_ms": 7806,
+                "error": null
+            },
+            {
+                "name": "BA-Login im Beauftragtenbereich",
+                "status": "pass",
+                "duration_ms": 10430,
+                "error": null
+            },
+            {
+                "name": "Mitglieder-Login und -Logout über die Hauptnavigation",
+                "status": "pass",
+                "duration_ms": 13698,
+                "error": null
+            },
+            {
+                "name": "Suche liefert mehr als 20 Treffer für Aspirin",
+                "status": "pass",
+                "duration_ms": 17216,
+                "error": null
+            }
+        ]
+    },
+    {
+        "run_at": "2026-10-05T20:22:02.973Z",
+        "received_at": "2026-10-05T22:22:18+02:00",
+        "ok": true,
+        "total_tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "duration_ms": 41222,
+        "results": [
+            {
+                "name": "Gastadresse fuellt Orts- und Strassenliste nach PLZ-Eingabe",
+                "status": "pass",
+                "duration_ms": 5697,
+                "error": null
+            },
+            {
+                "name": "BA-Login im Beauftragtenbereich",
+                "status": "pass",
+                "duration_ms": 10054,
+                "error": null
+            },
+            {
+                "name": "Mitglieder-Login und -Logout über die Hauptnavigation",
+                "status": "pass",
+                "duration_ms": 11179,
+                "error": null
+            },
+            {
+                "name": "Suche liefert mehr als 20 Treffer für Aspirin",
+                "status": "pass",
+                "duration_ms": 13548,
+                "error": null
+            }
+        ]
+    },
+    {
+        "run_at": "2026-10-06T03:32:03.877Z",
+        "received_at": "2026-10-06T05:32:16+02:00",
+        "ok": false,
+        "total_tests": 4,
+        "passed": 2,
+        "failed": 2,
+        "duration_ms": 137056,
+        "results": [
+            {
+                "name": "Gastadresse fuellt Orts- und Strassenliste nach PLZ-Eingabe",
+                "status": "fail",
+                "duration_ms": 17901,
+                "error": "TimeoutError: locator.click: Timeout 15000ms exceeded. | Call log: | - waiting for locator('.selectric-wrapper').filter({ has: locator('select[name=\"country\"]') }).locator('.selectric')"
+            },
+            {
+                "name": "BA-Login im Beauftragtenbereich",
+                "status": "pass",
+                "duration_ms": 9900,
+                "error": null
+            },
+            {
+                "name": "Mitglieder-Login und -Logout über die Hauptnavigation",
+                "status": "pass",
+                "duration_ms": 46279,
+                "error": null
+            },
+            {
+                "name": "Suche liefert mehr als 20 Treffer für Aspirin",
+                "status": "fail",
+                "duration_ms": 60634,
+                "error": "Test timeout of 60000ms exceeded."
+            }
+        ]
+    },
+    {
+        "run_at": "2026-10-06T05:17:05.620Z",
+        "received_at": "2026-10-06T07:17:19+02:00",
+        "ok": true,
+        "total_tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "duration_ms": 38687,
+        "results": [
+            {
+                "name": "Gastadresse fuellt Orts- und Strassenliste nach PLZ-Eingabe",
+                "status": "pass",
+                "duration_ms": 5754,
+                "error": null
+            },
+            {
+                "name": "BA-Login im Beauftragtenbereich",
+                "status": "pass",
+                "duration_ms": 9848,
+                "error": null
+            },
+            {
+                "name": "Mitglieder-Login und -Logout über die Hauptnavigation",
+                "status": "pass",
+                "duration_ms": 9850,
+                "error": null
+            },
+            {
+                "name": "Suche liefert mehr als 20 Treffer für Aspirin",
+                "status": "pass",
+                "duration_ms": 12463,
+                "error": null
+            }
+        ]
+    }
+]

@@ -1,0 +1,690 @@
+<?php
+declare(strict_types=1);
+
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+
+/**
+ * =========================================================
+ * ORDER SYNC V3
+ * - Konfiguration über ENV / .env
+ * - ein OAuth-Token pro Lauf
+ * - saubere Statuslogik
+ * - CSV-Mapping konsistent
+ * - Prepared Statements
+ * =========================================================
+ */
+
+bootstrapEnv(__DIR__ . '/.env');
+
+const STATUS_PENDING = 'pending';
+const STATUS_SENT    = 'sent';
+
+main();
+
+function main(): void
+{
+    $config = buildConfig();
+
+    logMessage('Bestell-Sync V3 gestartet.', 'INFO', $config);
+
+    $db = dbConnect($config);
+
+    try {
+        ensureCsvFileExists($config['csv_file']);
+
+        $accessToken = getAccessToken($config);
+        logMessage('OAuth-Token erfolgreich geladen.', 'INFO', $config);
+
+        $orders = fetchOrdersToProcess($db, $config);
+        logMessage('Gefundene Kandidaten: ' . count($orders), 'INFO', $config);
+
+        foreach ($orders as $row) {
+            processOrder($db, $row, $accessToken, $config);
+        }
+    } catch (Throwable $e) {
+        logMessage('Fataler Fehler: ' . $e->getMessage(), 'ERROR', $config);
+        echo "Fataler Fehler: " . $e->getMessage() . "\n";
+    } finally {
+        $db->close();
+        logMessage('Datenbankverbindung geschlossen.', 'INFO', $config);
+    }
+
+    logMessage('Bestell-Sync V3 abgeschlossen.', 'INFO', $config);
+    echo "done\n";
+}
+
+/**
+ * =========================================================
+ * BOOTSTRAP / CONFIG
+ * =========================================================
+ */
+
+function bootstrapEnv(string $envFile): void
+{
+    if (!file_exists($envFile)) {
+        return;
+    }
+
+    $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines === false) {
+        throw new RuntimeException("ENV-Datei konnte nicht gelesen werden: {$envFile}");
+    }
+
+    foreach ($lines as $line) {
+        $line = trim($line);
+
+        if ($line === '' || str_starts_with($line, '#')) {
+            continue;
+        }
+
+        $parts = explode('=', $line, 2);
+        if (count($parts) !== 2) {
+            continue;
+        }
+
+        $key = trim($parts[0]);
+        $value = trim($parts[1]);
+
+        if ($value !== '' && (
+            (str_starts_with($value, '"') && str_ends_with($value, '"')) ||
+            (str_starts_with($value, "'") && str_ends_with($value, "'"))
+        )) {
+            $value = substr($value, 1, -1);
+        }
+
+        if (getenv($key) === false) {
+            putenv($key . '=' . $value);
+            $_ENV[$key] = $value;
+            $_SERVER[$key] = $value;
+        }
+    }
+}
+
+function buildConfig(): array
+{
+    $environment = env('APP_ENV', 'stage');
+    $baseDir     = env('APP_BASE_DIR', __DIR__);
+
+    $dbHost = envRequired('DB_HOST');
+    $dbName = envRequired('DB_NAME');
+    $dbUser = envRequired('DB_USER');
+    $dbPass = envRequired('DB_PASS');
+
+    $tenantId     = envRequired('OAUTH_TENANT_ID');
+    $clientId     = envRequired('OAUTH_CLIENT_ID');
+    $clientSecret = envRequired('OAUTH_CLIENT_SECRET');
+    $scope        = env('OAUTH_SCOPE', 'https://api.businesscentral.dynamics.com/.default');
+
+    $bcApiUrl = envRequired('BC_API_URL');
+
+    $config = [
+        'environment' => $environment,
+        'base_dir'    => $baseDir,
+
+        'db' => [
+            'host' => $dbHost,
+            'name' => $dbName,
+            'user' => $dbUser,
+            'pass' => $dbPass,
+        ],
+
+        'oauth' => [
+            'tenant_id'     => $tenantId,
+            'client_id'     => $clientId,
+            'client_secret' => $clientSecret,
+            'scope'         => $scope,
+        ],
+
+        'bc_api_url' => $bcApiUrl,
+
+        'lookback_days' => (int)env('LOOKBACK_DAYS', '1'),
+        'log_file'      => env('LOG_FILE', $baseDir . '/order.log'),
+        'csv_file'      => env('CSV_FILE', $baseDir . '/id_map.csv'),
+        'debug'         => envBool('APP_DEBUG', true),
+
+        'timeouts' => [
+            'connect' => (int)env('HTTP_CONNECT_TIMEOUT', '10'),
+            'request' => (int)env('HTTP_TIMEOUT', '30'),
+        ],
+    ];
+
+    return $config;
+}
+
+function env(string $key, ?string $default = null): ?string
+{
+    $value = getenv($key);
+    if ($value === false) {
+        return $default;
+    }
+    return $value;
+}
+
+function envRequired(string $key): string
+{
+    $value = env($key);
+    if ($value === null || $value === '') {
+        throw new RuntimeException("Fehlende Pflicht-Konfiguration: {$key}");
+    }
+    return $value;
+}
+
+function envBool(string $key, bool $default = false): bool
+{
+    $value = env($key);
+
+    if ($value === null) {
+        return $default;
+    }
+
+    return in_array(strtolower($value), ['1', 'true', 'yes', 'on'], true);
+}
+
+/**
+ * =========================================================
+ * DATENBANK
+ * =========================================================
+ */
+
+function dbConnect(array $config): mysqli
+{
+    $db = new mysqli(
+        $config['db']['host'],
+        $config['db']['user'],
+        $config['db']['pass'],
+        $config['db']['name']
+    );
+
+    if ($db->connect_error) {
+        throw new RuntimeException(
+            'DB-Verbindung fehlgeschlagen (' . $db->connect_errno . '): ' . $db->connect_error
+        );
+    }
+
+    $db->set_charset('utf8mb4');
+    return $db;
+}
+
+function fetchOrdersToProcess(mysqli $db, array $config): array
+{
+    $lookbackDays = max(1, (int)$config['lookback_days']);
+    $startDate = date('Y-m-d 00:00:00', strtotime('-' . $lookbackDays . ' day'));
+
+    $sql = "
+        SELECT z.*
+        FROM z2 z
+        LEFT JOIN orderstatus os ON os.order_id = z.id
+        WHERE z.`timestamp` >= ?
+          AND (os.order_id IS NULL OR os.status LIKE 'error%')
+        ORDER BY z.id ASC
+    ";
+
+    $stmt = $db->prepare($sql);
+    if (!$stmt) {
+        throw new RuntimeException('Prepare fetchOrdersToProcess fehlgeschlagen: ' . $db->error);
+    }
+
+    $stmt->bind_param('s', $startDate);
+
+    if (!$stmt->execute()) {
+        $stmt->close();
+        throw new RuntimeException('Execute fetchOrdersToProcess fehlgeschlagen: ' . $stmt->error);
+    }
+
+    $result = $stmt->get_result();
+    $rows = [];
+
+    while ($row = $result->fetch_assoc()) {
+        $rows[] = $row;
+    }
+
+    $stmt->close();
+    return $rows;
+}
+
+function orderAlreadySent(mysqli $db, int $orderId): bool
+{
+    $sql = "SELECT status FROM orderstatus WHERE order_id = ? LIMIT 1";
+    $stmt = $db->prepare($sql);
+
+    if (!$stmt) {
+        throw new RuntimeException('Prepare orderAlreadySent fehlgeschlagen: ' . $db->error);
+    }
+
+    $stmt->bind_param('i', $orderId);
+
+    if (!$stmt->execute()) {
+        $stmt->close();
+        throw new RuntimeException('Execute orderAlreadySent fehlgeschlagen: ' . $stmt->error);
+    }
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+
+    $stmt->close();
+
+    return is_array($row) && (($row['status'] ?? '') === STATUS_SENT);
+}
+
+function resolveItemId(mysqli $db, string $mediumName): ?string
+{
+    $like = $mediumName . '%';
+
+    $sql = "SELECT item_id FROM item WHERE name LIKE ? ORDER BY item_id ASC LIMIT 1";
+    $stmt = $db->prepare($sql);
+
+    if (!$stmt) {
+        throw new RuntimeException('Prepare resolveItemId fehlgeschlagen: ' . $db->error);
+    }
+
+    $stmt->bind_param('s', $like);
+
+    if (!$stmt->execute()) {
+        $stmt->close();
+        throw new RuntimeException('Execute resolveItemId fehlgeschlagen: ' . $stmt->error);
+    }
+
+    $result = $stmt->get_result();
+    $row = $result->fetch_assoc();
+
+    $stmt->close();
+
+    return $row['item_id'] ?? null;
+}
+
+function upsertOrderStatus(
+    mysqli $db,
+    int $orderId,
+    string $sourceIdentifikation,
+    ?int $externalMapId,
+    string $status,
+    ?int $httpCode = null,
+    ?string $responseBody = null,
+    ?string $errorMessage = null
+): void {
+    $sql = "
+        INSERT INTO orderstatus
+            (order_id, identifikation, external_id, status, http_code, response_body, error_message, updated_at)
+        VALUES
+            (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+        ON DUPLICATE KEY UPDATE
+            identifikation = VALUES(identifikation),
+            external_id = VALUES(external_id),
+            status = VALUES(status),
+            http_code = VALUES(http_code),
+            response_body = VALUES(response_body),
+            error_message = VALUES(error_message),
+            updated_at = CURRENT_TIMESTAMP
+    ";
+
+    $stmt = $db->prepare($sql);
+    if (!$stmt) {
+        throw new RuntimeException('Prepare upsertOrderStatus fehlgeschlagen: ' . $db->error);
+    }
+
+    $stmt->bind_param(
+        'isisiis',
+        $orderId,
+        $sourceIdentifikation,
+        $externalMapId,
+        $status,
+        $httpCode,
+        $responseBody,
+        $errorMessage
+    );
+
+    if (!$stmt->execute()) {
+        $stmt->close();
+        throw new RuntimeException('Execute upsertOrderStatus fehlgeschlagen: ' . $stmt->error);
+    }
+
+    $stmt->close();
+}
+
+/**
+ * =========================================================
+ * VERARBEITUNG
+ * =========================================================
+ */
+
+function processOrder(mysqli $db, array $row, string $accessToken, array $config): void
+{
+    $orderId = (int)($row['id'] ?? 0);
+
+    try {
+        if ($orderId <= 0) {
+            throw new RuntimeException('Ungültige Order-ID.');
+        }
+
+        if (orderAlreadySent($db, $orderId)) {
+            logMessage("Order {$orderId} bereits mit Status 'sent' verarbeitet. Überspringe.", 'INFO', $config);
+            return;
+        }
+
+        $sourceIdentifikation = trim((string)($row['identifikation'] ?? ''));
+        $externalMapId = getNextCsvId($config['csv_file']);
+
+        upsertOrderStatus(
+            $db,
+            $orderId,
+            $sourceIdentifikation,
+            $externalMapId,
+            STATUS_PENDING
+        );
+
+        $itemId = resolveItemId($db, (string)($row['medium'] ?? ''));
+        if ($itemId === null) {
+            throw new RuntimeException(
+                "Kein item_id-Treffer für medium '" . (string)($row['medium'] ?? '') . "'"
+            );
+        }
+
+        $payload = buildPayload($row, $itemId);
+        $payloadJson = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        if ($payloadJson === false) {
+            throw new RuntimeException('JSON-Fehler: ' . json_last_error_msg());
+        }
+
+        logMessage("Sende Order {$orderId} mit externer Mapping-ID {$externalMapId}.", 'INFO', $config);
+
+        $apiResult = sendOrderToBusinessCentral($payloadJson, $accessToken, $config);
+
+        if ($apiResult['httpCode'] >= 400) {
+            upsertOrderStatus(
+                $db,
+                $orderId,
+                $sourceIdentifikation,
+                $externalMapId,
+                'error ' . $apiResult['httpCode'],
+                $apiResult['httpCode'],
+                truncateText($apiResult['responseBody'], 60000),
+                'HTTP-Fehler beim Senden'
+            );
+
+            logMessage(
+                "Order {$orderId} fehlgeschlagen mit HTTP {$apiResult['httpCode']}.",
+                'ERROR',
+                $config
+            );
+            return;
+        }
+
+        appendCsvMapping($config['csv_file'], $externalMapId, $sourceIdentifikation, $orderId);
+
+        upsertOrderStatus(
+            $db,
+            $orderId,
+            $sourceIdentifikation,
+            $externalMapId,
+            STATUS_SENT,
+            $apiResult['httpCode'],
+            truncateText($apiResult['responseBody'], 60000),
+            null
+        );
+
+        logMessage("Order {$orderId} erfolgreich gesendet.", 'INFO', $config);
+    } catch (Throwable $e) {
+        $sourceIdentifikation = trim((string)($row['identifikation'] ?? ''));
+
+        try {
+            upsertOrderStatus(
+                $db,
+                $orderId,
+                $sourceIdentifikation,
+                null,
+                'error',
+                null,
+                null,
+                truncateText($e->getMessage(), 1000)
+            );
+        } catch (Throwable $nested) {
+            logMessage(
+                "Fehler beim Schreiben des Fehlerstatus für Order {$orderId}: " . $nested->getMessage(),
+                'ERROR',
+                $config
+            );
+        }
+
+        logMessage("Order {$orderId} abgebrochen: " . $e->getMessage(), 'ERROR', $config);
+    }
+}
+
+/**
+ * =========================================================
+ * PAYLOAD
+ * =========================================================
+ */
+
+function buildPayload(array $row, string $itemId): array
+{
+    $firma = ((string)($row['firmaprivat'] ?? '') === '<br>') ? '' : (string)($row['firmaprivat'] ?? '');
+
+    $payload = [
+        'id'                  => (int)($row['id'] ?? 0),
+        'adresszusatz'        => (string)($row['adresszusatz'] ?? ''),
+        'iban'                => (string)($row['konto'] ?? ''),
+        'firmaprivat'         => $firma,
+        'email'               => (string)($row['email'] ?? ''),
+        'dublett'             => '',
+        'blz'                 => (string)($row['blz'] ?? ''),
+        'bic'                 => '',
+        'betrag'              => (float)($row['betrag'] ?? 0),
+        'bearbeitet'          => (string)($row['bearbeitet'] ?? ''),
+        'bank'                => (string)($row['bank'] ?? ''),
+        'zahlungsmethode'     => (string)($row['zahlungsmethode'] ?? ''),
+        'weitereBestellungen' => (string)($row['weitere_bestellungen'] ?? ''),
+        'vorname'             => (string)($row['vorname'] ?? ''),
+        'titel'               => (string)($row['titel'] ?? ''),
+        'strasseAlt'          => (string)($row['street_alt'] ?? ''),
+        'strasse'             => (string)($row['strasse'] ?? ''),
+        'plzAlt'              => (string)($row['plz_alt'] ?? ''),
+        'plz'                 => (string)($row['plz'] ?? ''),
+        'ortAlt'              => (string)($row['ort_alt'] ?? ''),
+        'ort'                 => (string)($row['ort'] ?? ''),
+        'nachname'            => (string)($row['nachname'] ?? ''),
+        'mnr'                 => (string)($row['mnr'] ?? ''),
+        'mitgliedchecked'     => (string)($row['mnr'] ?? ''),
+        'medium'              => mb_substr((string)($row['mediumcodierung'] ?? ''), 0, 19),
+        'mediumcodierung'     => $itemId,
+        'landAlt'             => (string)($row['land_alt'] ?? ''),
+        'land'                => (string)($row['land'] ?? ''),
+        'kontoinhaber'        => (string)($row['kontoinhaber'] ?? ''),
+        'konto'               => (string)($row['konto'] ?? ''),
+        'institution'         => (string)($row['institution'] ?? ''),
+        'identifikation'      => (string)($row['identifikation'] ?? ''),
+        'anzahl'              => (string)($row['anzahlprivate'] ?? ''),
+        'anrede'              => (string)($row['anrede'] ?? ''),
+    ];
+
+    array_walk_recursive($payload, static function (&$value): void {
+        if (is_string($value)) {
+            $value = mb_convert_encoding($value, 'UTF-8', 'UTF-8, ISO-8859-1, Windows-1252');
+        }
+    });
+
+    return $payload;
+}
+
+/**
+ * =========================================================
+ * OAUTH / API
+ * =========================================================
+ */
+
+function getAccessToken(array $config): string
+{
+    $tokenUrl = 'https://login.microsoftonline.com/' . $config['oauth']['tenant_id'] . '/oauth2/v2.0/token';
+
+    $ch = curl_init($tokenUrl);
+    if ($ch === false) {
+        throw new RuntimeException('curl_init für Token fehlgeschlagen.');
+    }
+
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query([
+            'grant_type'    => 'client_credentials',
+            'client_id'     => $config['oauth']['client_id'],
+            'client_secret' => $config['oauth']['client_secret'],
+            'scope'         => $config['oauth']['scope'],
+        ]),
+        CURLOPT_HTTPHEADER => ['Content-Type: application/x-www-form-urlencoded'],
+        CURLOPT_CONNECTTIMEOUT => $config['timeouts']['connect'],
+        CURLOPT_TIMEOUT => $config['timeouts']['request'],
+    ]);
+
+    $response = curl_exec($ch);
+
+    if ($response === false) {
+        $error = curl_error($ch);
+        $errno = curl_errno($ch);
+        curl_close($ch);
+        throw new RuntimeException("Token-Request fehlgeschlagen ({$errno}): {$error}");
+    }
+
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($httpCode >= 400) {
+        throw new RuntimeException("Token-Request lieferte HTTP {$httpCode}: {$response}");
+    }
+
+    $data = json_decode($response, true);
+    if (!is_array($data) || empty($data['access_token'])) {
+        throw new RuntimeException('Kein Access Token erhalten: ' . $response);
+    }
+
+    return (string)$data['access_token'];
+}
+
+function sendOrderToBusinessCentral(string $payloadJson, string $accessToken, array $config): array
+{
+    $ch = curl_init($config['bc_api_url']);
+    if ($ch === false) {
+        throw new RuntimeException('curl_init für Order-Request fehlgeschlagen.');
+    }
+
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $payloadJson,
+        CURLOPT_HTTPHEADER => [
+            'Content-Type: application/json; charset=utf-8',
+            'Accept: application/json',
+            'Authorization: Bearer ' . $accessToken,
+        ],
+        CURLOPT_CONNECTTIMEOUT => $config['timeouts']['connect'],
+        CURLOPT_TIMEOUT => $config['timeouts']['request'],
+    ]);
+
+    $responseBody = curl_exec($ch);
+
+    if ($responseBody === false) {
+        $error = curl_error($ch);
+        $errno = curl_errno($ch);
+        curl_close($ch);
+        throw new RuntimeException("cURL Fehler ({$errno}): {$error}");
+    }
+
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    return [
+        'httpCode'     => $httpCode,
+        'responseBody' => $responseBody,
+    ];
+}
+
+/**
+ * =========================================================
+ * CSV-MAPPING
+ * =========================================================
+ */
+
+function ensureCsvFileExists(string $csvFile): void
+{
+    if (file_exists($csvFile)) {
+        return;
+    }
+
+    $fh = fopen($csvFile, 'w');
+    if ($fh === false) {
+        throw new RuntimeException("CSV-Datei konnte nicht angelegt werden: {$csvFile}");
+    }
+
+    fputcsv($fh, ['external_id', 'identifikation', 'order_id']);
+    fclose($fh);
+}
+
+function getNextCsvId(string $csvFile): int
+{
+    $lastId = 0;
+
+    $fh = fopen($csvFile, 'r');
+    if ($fh === false) {
+        throw new RuntimeException("CSV-Datei konnte nicht gelesen werden: {$csvFile}");
+    }
+
+    fgetcsv($fh);
+
+    while (($data = fgetcsv($fh)) !== false) {
+        if (isset($data[0]) && is_numeric($data[0])) {
+            $lastId = (int)$data[0];
+        }
+    }
+
+    fclose($fh);
+
+    return $lastId + 1;
+}
+
+function appendCsvMapping(string $csvFile, int $externalId, string $identifikation, int $orderId): void
+{
+    $fh = fopen($csvFile, 'a');
+    if ($fh === false) {
+        throw new RuntimeException("CSV-Datei konnte nicht zum Schreiben geöffnet werden: {$csvFile}");
+    }
+
+    if (!flock($fh, LOCK_EX)) {
+        fclose($fh);
+        throw new RuntimeException("CSV-Datei konnte nicht gelockt werden: {$csvFile}");
+    }
+
+    fputcsv($fh, [$externalId, $identifikation, $orderId]);
+    fflush($fh);
+    flock($fh, LOCK_UN);
+    fclose($fh);
+}
+
+/**
+ * =========================================================
+ * LOGGING / UTILS
+ * =========================================================
+ */
+
+function logMessage(string $message, string $level = 'INFO', ?array $config = null): void
+{
+    $date = date('Y-m-d H:i:s');
+    $entry = "[{$date}][{$level}] {$message}\n";
+
+    echo $entry;
+
+    $logFile = $config['log_file'] ?? (__DIR__ . '/order.log');
+    file_put_contents($logFile, $entry, FILE_APPEND);
+}
+
+function truncateText(?string $text, int $maxLen): ?string
+{
+    if ($text === null) {
+        return null;
+    }
+
+    if (mb_strlen($text) <= $maxLen) {
+        return $text;
+    }
+
+    return mb_substr($text, 0, $maxLen);
+}

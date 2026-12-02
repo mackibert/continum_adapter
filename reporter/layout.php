@@ -354,6 +354,9 @@ function layoutStart(string $title, string $activeNav = '', string $module = 'mi
                     <i class="bi bi-exclamation-circle-fill"></i><?= t('nav.frb_rework') ?>
                 </a>
                 <?php if (isAdmin()): ?>
+                <a class="nav-link <?= $activeNav === 'member_duplicates' ? 'active' : '' ?>" href="member_duplicates.php">
+                    <i class="bi bi-intersect"></i>Dubletten vergleichen
+                </a>
                 <a class="nav-link <?= $activeNav === 'mitglieder_uebersicht' ? 'active' : '' ?>" href="mitglieder_uebersicht.php">
                     <i class="bi bi-bar-chart-steps"></i>Mitglieder-Übersicht
                 </a>
@@ -430,8 +433,11 @@ function layoutStart(string $title, string $activeNav = '', string $module = 'mi
             <!-- ── Bestellungen ── -->
             <?php if (hasModule('bestellungen')): ?>
             <div class="nav-section-label px-3 mb-1"><?= t('nav.section.orders') ?></div>
-            <a class="nav-link <?= ($module === 'bestellungen' && !in_array($activeNav, ['manuelle_bestellung', 'manuelle_bestellung_admin'], true)) ? 'active' : '' ?>" href="bestellungen.php">
+            <a class="nav-link <?= ($module === 'bestellungen' && !in_array($activeNav, ['bestellungen_live', 'manuelle_bestellung', 'manuelle_bestellung_admin'], true)) ? 'active' : '' ?>" href="bestellungen.php">
                 <i class="bi bi-cart-fill"></i>Bestellungen
+            </a>
+            <a class="nav-link <?= $activeNav === 'bestellungen_live' ? 'active' : '' ?>" href="bestellungen_live.php">
+                <i class="bi bi-activity"></i>Live-Übersicht
             </a>
             <a class="nav-link <?= $activeNav === 'manuelle_bestellung' ? 'active' : '' ?>" href="manuelle_bestellung.php">
                 <i class="bi bi-cart-plus-fill"></i>Manuelle Bestellung
@@ -475,7 +481,7 @@ function layoutStart(string $title, string $activeNav = '', string $module = 'mi
                 <i class="bi bi-activity"></i>Check-BC-Avail
             </a>
             <a class="nav-link <?= (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'check_bc_docs.php') ? 'active' : '' ?>" href="check_bc_docs.php">
-                <i class="bi bi-journal-text"></i>Technische Dokumentation
+                <i class="bi bi-journal-text"></i>BC-Doku
             </a>
             <hr class="mx-3 my-2">
             <?php endif; ?>
@@ -728,11 +734,17 @@ function layoutStart(string $title, string $activeNav = '', string $module = 'mi
             <a class="nav-link <?= $module === 'dbcheck' ? 'active' : '' ?>" href="dbcheck.php">
                 <i class="bi bi-database-check"></i>DB-Check
             </a>
+            <a class="nav-link <?= $activeNav === 'item_name_cleanup' ? 'active' : '' ?>" href="item_name_cleanup.php">
+                <i class="bi bi-eraser"></i>Artikelnamen bereinigen
+            </a>
             <a class="nav-link <?= $activeNav === 'daily_status' ? 'active' : '' ?>" href="daily_status.php">
                 <i class="bi bi-envelope-paper-fill"></i>Tagesstatus
             </a>
             <a class="nav-link <?= $activeNav === 'uid_resequence' ? 'active' : '' ?>" href="uid_resequence.php">
                 <i class="bi bi-sort-numeric-up"></i>UID-Neuvergabe
+            </a>
+            <a class="nav-link <?= $activeNav === 'uid_duplicates' ? 'active' : '' ?>" href="uid_duplicates.php">
+                <i class="bi bi-files"></i>UID-Dubletten
             </a>
             <a class="nav-link <?= $module === 'login_monitor' ? 'active' : '' ?>" href="login_monitor.php">
                 <i class="bi bi-shield-lock"></i>Login-Monitor

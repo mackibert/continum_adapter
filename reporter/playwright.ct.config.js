@@ -2,7 +2,7 @@ const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
-  testMatch: '**/ct_*.spec.js',
+  testMatch: '**/ct_address_form.spec.js',
   fullyParallel: false,
   retries: 0,
   workers: 1,

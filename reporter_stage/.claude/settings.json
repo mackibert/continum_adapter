@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php test_smtp.php --skip-send --skip-db)",
+      "Bash(/usr/bin/php test_smtp.php --skip-send --skip-db)"
+    ]
+  }
+}

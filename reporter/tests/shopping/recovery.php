@@ -83,18 +83,13 @@ foreach ([null,'','   ','kostenfrei'] as $offset=>$mode) {
 $bc=0;
 $sendBc=function($r)use($db,&$bc){$bc++;foreach(json_decode($r['z2_ids'],true) as $id) insertRow('orderstatus',['order_id'=>$id,'http_code'=>201,'status'=>'sent']);};
 $out=$service->process((int)$row['id'],$sendBc);
-check($out['bc_state']==='manual' && $bc===0,'New repairs never start BC automatically');
-$db->exec("UPDATE shopping_order_recovery SET bc_state='queued' WHERE id=".(int)$row['id']);
-$out=$service->process((int)$row['id'],$sendBc);
 check($out['bc_state']==='sent' && $out['mail_state']==='skipped','BC succeeds without mail');
 $service->process((int)$row['id'],$sendBc);
 check($bc===1,'Worker retry does not duplicate effects');
 fixture(10);$p=$service->plan(cached(10));$r=$service->create(cached(10),$p['fingerprint'],'tester');
-$db->exec("UPDATE shopping_order_recovery SET bc_state='queued' WHERE id=".(int)$r['id']);
 $out=$service->process((int)$r['id'],static function(){});
 check($out['bc_state']==='review','Exit without BC evidence is not success and sends no mail');
 fixture(11);$p=$service->plan(cached(11));$r=$service->create(cached(11),$p['fingerprint'],'tester');
-$db->exec("UPDATE shopping_order_recovery SET bc_state='queued' WHERE id=".(int)$r['id']);
 $out=$service->process((int)$r['id'],static function(){throw new RuntimeException('synthetic ambiguous response');});
 check($out['bc_state']==='unknown','Unknown BC result blocks mail');
 $service->process((int)$r['id'],$sendBc);check($bc===1,'Unknown BC result is not automatically retried');

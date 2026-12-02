@@ -92,8 +92,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 // Umgebungsvariablen laden
 $db_address = "app01-live";
 $db_name    = "DHSADAPTER_STAGE";
-$db_user    = dhsRequiredEnv('DHS_MIGRATED_BABASKET_STAGE_PHP_F760E9DD_DB_USER_1');
-$db_pass    = dhsRequiredEnv('DHS_MIGRATED_BABASKET_STAGE_PHP_F760E9DD_DB_PASS_1');
+$db_user    = dhsRequiredEnv('DB_USER_continum_stage');
+$db_pass    = dhsRequiredEnv('DB_PASS_continum_stage');
 $port       = 3306;
 
 $position = 0;

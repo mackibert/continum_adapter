@@ -809,6 +809,7 @@ function renderOrdList(array $groups, array $lines, array $navInfoByIdf, int $to
     </style>
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <span class="text-muted"><?= number_format($total, 0, ',', '.') ?> Bestellungen</span>
+        <a href="bestellungen_live.php" class="btn btn-outline-primary btn-sm"><i class="bi bi-activity me-1"></i>Live-Übersicht</a>
         <form method="get" action="bestellungen.php" class="d-flex gap-2 flex-wrap">
 
             <input type="text" name="q" value="<?= e($q) ?>"

@@ -19,8 +19,8 @@ function bcProbeReport(array $record): bool
         return false;
     }
     $urls = explode(',', (getenv('BC_PROBE_RESULT_URLS') ?: env('BC_PROBE_RESULT_URLS',
-        'http://app01-live/reporter/ct.php?action=event,'
-        . 'http://app01-live/reporter_stage/ct.php?action=event')));
+        'https://adapter.herzstiftung.de/reporter/ct.php?action=event,'
+        . 'https://adapter.herzstiftung.de/reporter_stage/ct.php?action=event')));
     $id = (int)($record['request']['id'] ?? 0);
     $httpCode = (int)($record['http_status'] ?? 0);
     if ($id <= 0 || ($record['environment'] ?? '') !== 'DHS_TEST') return false;

@@ -1,0 +1,13 @@
+[
+    {
+        "id": "SMTP",
+        "name": "SMTP",
+        "host": "smtp.herzstiftung.de",
+        "port": 587,
+        "secure": "tls",
+        "user": "herz-adapter",
+        "pass": "1303mack",
+        "from": "info@herzstiftung.de",
+        "from_name": "Deutsche Herzstiftung e.V."
+    }
+]

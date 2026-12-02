@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 namespace Dhs\Rest;
-require_once dirname(__DIR__,2).'/lib/order_number_allocator.php';
 
 final class Shop {
     public function __construct(private Store $s) {}
@@ -138,10 +137,7 @@ final class Shop {
         return $items;
     }
     private function complete(string $sid): Response {
-        // Reserve and commit before the positions/outbox transaction. Retries reuse the session number.
-        $session=$this->session($sid);
-        $number=(new \OrderNumberAllocator($this->s->db))->reserveSession((int)$session['id']);
-        return $this->s->transaction(function() use($sid,$number) {
+        return $this->s->transaction(function() use($sid) {
             $this->s->lock('shop:'.hash('sha256',$sid));
             if ($this->s->one('SELECT * FROM adapter_order_receipts WHERE session_hash = ?',[hash('sha256',$sid)])) return new Response();
             $se=$this->session($sid); $items=$this->items($sid);
@@ -152,7 +148,7 @@ final class Shop {
             $mode=strtolower((string)($se['paymentmode']??''));
             if (!in_array($mode,['lastschrift','vorkasse','rechnung'],true)) throw new ApiError(400,['error'=>'Ungültige Zahlungsart.']);
             if ($mode==='lastschrift' && (trim((string)($se['iban']??''))==='' || trim((string)($se['holder']??''))==='')) throw new ApiError(400,['error'=>'Bankdaten fehlen.']);
-            if ((int)$se['ordernumber']!==$number) throw new ApiError(409,['error'=>'Sessionreservierung wurde verändert.']);
+            $number=$this->s->insert('ordernumber',['timestamp'=>date('Y-m-d H:i:s')]);
             $ident=($mode==='lastschrift'?'E':($mode==='vorkasse'?'V':'B')).'2020-'.$number;
             $sum=0; $maxShipping=0; $html='<p>Vielen Dank für Ihre Bestellung '.$ident.'.</p><ul>';
             foreach ($items as $item) {

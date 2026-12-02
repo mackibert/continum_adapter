@@ -1,0 +1,416 @@
+{
+    "ts": 1793716458,
+    "results": {
+        "beherzt-handeln.de": {
+            "host": "beherzt-handeln.de",
+            "port": 443,
+            "subject_cn": "www.beherzt-handeln.de",
+            "issuer_o": "GlobalSign nv-sa",
+            "issuer_cn": "GlobalSign GCC R6 AlphaSSL CA 2025",
+            "valid_from": "15.12.2025",
+            "valid_to": "16.01.2027",
+            "days_left": 73,
+            "san": [
+                "www.beherzt-handeln.de",
+                "beherzt-handeln.de"
+            ],
+            "serial": "7658EC71BA459EDA85A3D560",
+            "error": null,
+            "checked_at": 1793716436
+        },
+        "www.beherzt-handeln.de": {
+            "host": "www.beherzt-handeln.de",
+            "port": 443,
+            "subject_cn": "www.beherzt-handeln.de",
+            "issuer_o": "GlobalSign nv-sa",
+            "issuer_cn": "GlobalSign GCC R6 AlphaSSL CA 2025",
+            "valid_from": "15.12.2025",
+            "valid_to": "16.01.2027",
+            "days_left": 73,
+            "san": [
+                "www.beherzt-handeln.de",
+                "beherzt-handeln.de"
+            ],
+            "serial": "7658EC71BA459EDA85A3D560",
+            "error": null,
+            "checked_at": 1793716436
+        },
+        "herzstiftung.de": {
+            "host": "herzstiftung.de",
+            "port": 443,
+            "subject_cn": "herzstiftung.de",
+            "issuer_o": "Google Trust Services",
+            "issuer_cn": "WE1",
+            "valid_from": "22.09.2026",
+            "valid_to": "21.12.2026",
+            "days_left": 48,
+            "san": [
+                "herzstiftung.de",
+                "*.herzstiftung.de"
+            ],
+            "serial": "1D35D3E0DBEEEB6B13E1134DDB95A71B",
+            "error": null,
+            "checked_at": 1793716436
+        },
+        "www.herzstiftung.de": {
+            "host": "www.herzstiftung.de",
+            "port": 443,
+            "subject_cn": "herzstiftung.de",
+            "issuer_o": "Google Trust Services",
+            "issuer_cn": "WE1",
+            "valid_from": "22.09.2026",
+            "valid_to": "21.12.2026",
+            "days_left": 48,
+            "san": [
+                "herzstiftung.de",
+                "*.herzstiftung.de"
+            ],
+            "serial": "1D35D3E0DBEEEB6B13E1134DDB95A71B",
+            "error": null,
+            "checked_at": 1793716436
+        },
+        "webapp.herzstiftung.de": {
+            "host": "webapp.herzstiftung.de",
+            "port": 443,
+            "subject_cn": "webapp.herzstiftung.de",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE1",
+            "valid_from": "20.10.2026",
+            "valid_to": "18.01.2027",
+            "days_left": 76,
+            "san": [
+                "webapp.herzstiftung.de"
+            ],
+            "serial": "062EEAD4E22C73205D2F3C5D6A86EAB883C0",
+            "error": null,
+            "checked_at": 1793716436
+        },
+        "zugangslink.herzstiftung.de": {
+            "host": "zugangslink.herzstiftung.de",
+            "port": 443,
+            "subject_cn": "herzstiftung.de",
+            "issuer_o": "Google Trust Services",
+            "issuer_cn": "WE1",
+            "valid_from": "22.09.2026",
+            "valid_to": "21.12.2026",
+            "days_left": 48,
+            "san": [
+                "herzstiftung.de",
+                "*.herzstiftung.de"
+            ],
+            "serial": "1D35D3E0DBEEEB6B13E1134DDB95A71B",
+            "error": null,
+            "checked_at": 1793716436
+        },
+        "zugangslink-neu.herzstiftung.de": {
+            "host": "zugangslink-neu.herzstiftung.de",
+            "port": 443,
+            "subject_cn": "herzstiftung.de",
+            "issuer_o": "Google Trust Services",
+            "issuer_cn": "WE1",
+            "valid_from": "22.09.2026",
+            "valid_to": "21.12.2026",
+            "days_left": 48,
+            "san": [
+                "herzstiftung.de",
+                "*.herzstiftung.de"
+            ],
+            "serial": "1D35D3E0DBEEEB6B13E1134DDB95A71B",
+            "error": null,
+            "checked_at": 1793716436
+        },
+        "pulse-day.com": {
+            "host": "pulse-day.com",
+            "port": 443,
+            "subject_cn": "pulse-day.com",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE2",
+            "valid_from": "16.09.2026",
+            "valid_to": "15.12.2026",
+            "days_left": 42,
+            "san": [
+                "pulse-day.com",
+                "www.pulse-day.com"
+            ],
+            "serial": "05E286E6A59CCB7F4A236B1E8EC87E3F3E9A",
+            "error": null,
+            "checked_at": 1793716436
+        },
+        "www.pulse-day.com": {
+            "host": "www.pulse-day.com",
+            "port": 443,
+            "subject_cn": "pulse-day.com",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE2",
+            "valid_from": "16.09.2026",
+            "valid_to": "15.12.2026",
+            "days_left": 42,
+            "san": [
+                "pulse-day.com",
+                "www.pulse-day.com"
+            ],
+            "serial": "05E286E6A59CCB7F4A236B1E8EC87E3F3E9A",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "expertenforum-kindersportkardiologie.de": {
+            "host": "expertenforum-kindersportkardiologie.de",
+            "port": 443,
+            "subject_cn": "www.expertenforum-kindersportkardiologie.de",
+            "issuer_o": "Starfield Technologies, Inc.",
+            "issuer_cn": "Starfield Secure Certificate Authority - G2",
+            "valid_from": "15.11.2025",
+            "valid_to": "15.12.2026",
+            "days_left": 41,
+            "san": [
+                "www.expertenforum-kindersportkardiologie.de",
+                "expertenforum-kindersportkardiologie.de"
+            ],
+            "serial": "9911D661825FBC90",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "www.expertenforum-kindersportkardiologie.de": {
+            "host": "www.expertenforum-kindersportkardiologie.de",
+            "port": 443,
+            "subject_cn": "www.expertenforum-kindersportkardiologie.de",
+            "issuer_o": "Starfield Technologies, Inc.",
+            "issuer_cn": "Starfield Secure Certificate Authority - G2",
+            "valid_from": "15.11.2025",
+            "valid_to": "15.12.2026",
+            "days_left": 41,
+            "san": [
+                "www.expertenforum-kindersportkardiologie.de",
+                "expertenforum-kindersportkardiologie.de"
+            ],
+            "serial": "9911D661825FBC90",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "emah-check.de": {
+            "host": "emah-check.de",
+            "port": 443,
+            "subject_cn": "emah-check.de",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE2",
+            "valid_from": "05.09.2026",
+            "valid_to": "04.12.2026",
+            "days_left": 31,
+            "san": [
+                "emah-check.de"
+            ],
+            "serial": "06CA8EC1BFA566A3FEF9C2B8509F21AA4C5A",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "www.emah-check.de": {
+            "host": "www.emah-check.de",
+            "port": 443,
+            "subject_cn": "www.emah-check.de",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE1",
+            "valid_from": "13.09.2026",
+            "valid_to": "12.12.2026",
+            "days_left": 39,
+            "san": [
+                "www.emah-check.de"
+            ],
+            "serial": "05093B158E24AF5DD2622A92B2E2719A1C9A",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "dein-herzlotse.de": {
+            "host": "dein-herzlotse.de",
+            "port": 443,
+            "subject_cn": "dein-herzlotse.de",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE1",
+            "valid_from": "24.10.2026",
+            "valid_to": "22.01.2027",
+            "days_left": 79,
+            "san": [
+                "dein-herzlotse.de",
+                "www.dein-herzlotse.de"
+            ],
+            "serial": "06D646771DDE4B476490FD9F3F172021C37B",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "www.dein-herzlotse.de": {
+            "host": "www.dein-herzlotse.de",
+            "port": 443,
+            "subject_cn": "dein-herzlotse.de",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE1",
+            "valid_from": "24.10.2026",
+            "valid_to": "22.01.2027",
+            "days_left": 79,
+            "san": [
+                "dein-herzlotse.de",
+                "www.dein-herzlotse.de"
+            ],
+            "serial": "06D646771DDE4B476490FD9F3F172021C37B",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "kinderherzstiftung.de": {
+            "host": "kinderherzstiftung.de",
+            "port": 443,
+            "subject_cn": "kinderherzstiftung.de",
+            "issuer_o": "Sectigo Limited",
+            "issuer_cn": "Sectigo Public Server Authentication CA DV R36",
+            "valid_from": "26.01.2026",
+            "valid_to": "27.02.2027",
+            "days_left": 115,
+            "san": [
+                "kinderherzstiftung.de",
+                "www.kinderherzstiftung.de"
+            ],
+            "serial": "4F19688F12C984F45CE848945B2E94B9",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "www.kinderherzstiftung.de": {
+            "host": "www.kinderherzstiftung.de",
+            "port": 443,
+            "subject_cn": "kinderherzstiftung.de",
+            "issuer_o": "Sectigo Limited",
+            "issuer_cn": "Sectigo Public Server Authentication CA DV R36",
+            "valid_from": "26.01.2026",
+            "valid_to": "27.02.2027",
+            "days_left": 115,
+            "san": [
+                "kinderherzstiftung.de",
+                "www.kinderherzstiftung.de"
+            ],
+            "serial": "4F19688F12C984F45CE848945B2E94B9",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "app01-live": {
+            "host": "app01-live",
+            "port": 443,
+            "subject_cn": "adapter-neu.herzstiftung.de",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE2",
+            "valid_from": "30.09.2026",
+            "valid_to": "29.12.2026",
+            "days_left": 56,
+            "san": [
+                "adapter-neu.herzstiftung.de"
+            ],
+            "serial": "05A9ACD0BD1F8862DB6DE3C94D473946D767",
+            "error": "Unable to connect to ssl://app01-live:443 (Unknown error)",
+            "checked_at": 1793716438,
+            "verify_error": "Unable to connect to ssl://app01-live:443 (Unknown error)"
+        },
+        "dshf.de": {
+            "host": "dshf.de",
+            "port": 443,
+            "subject_cn": "dshf.de",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE1",
+            "valid_from": "21.10.2026",
+            "valid_to": "19.01.2027",
+            "days_left": 76,
+            "san": [
+                "dshf.de",
+                "www.dshf.de"
+            ],
+            "serial": "0570EC83ECD3C43BF0F811135F16C33DB6E9",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "www.dshf.de": {
+            "host": "www.dshf.de",
+            "port": 443,
+            "subject_cn": "dshf.de",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE1",
+            "valid_from": "21.10.2026",
+            "valid_to": "19.01.2027",
+            "days_left": 76,
+            "san": [
+                "dshf.de",
+                "www.dshf.de"
+            ],
+            "serial": "0570EC83ECD3C43BF0F811135F16C33DB6E9",
+            "error": null,
+            "checked_at": 1793716437
+        },
+        "frb.herzstiftung.de": {
+            "host": "frb.herzstiftung.de",
+            "port": 443,
+            "error": "Unable to connect to ssl://frb.herzstiftung.de:443 (Connection timed out)",
+            "checked_at": 1793716448
+        },
+        "herzstiftung.net": {
+            "host": "herzstiftung.net",
+            "port": 443,
+            "subject_cn": "herzstiftung.net",
+            "issuer_o": "Starfield Technologies",
+            "issuer_cn": "Starfield TLS Intermediate CA DV - R1v1",
+            "valid_from": "15.10.2026",
+            "valid_to": "01.05.2027",
+            "days_left": 178,
+            "san": [
+                "herzstiftung.net",
+                "www.herzstiftung.net"
+            ],
+            "serial": "0B962609BE33A2D6",
+            "error": null,
+            "checked_at": 1793716458
+        },
+        "www.herzstiftung.net": {
+            "host": "www.herzstiftung.net",
+            "port": 443,
+            "subject_cn": "herzstiftung.net",
+            "issuer_o": "Starfield Technologies",
+            "issuer_cn": "Starfield TLS Intermediate CA DV - R1v1",
+            "valid_from": "15.10.2026",
+            "valid_to": "01.05.2027",
+            "days_left": 178,
+            "san": [
+                "herzstiftung.net",
+                "www.herzstiftung.net"
+            ],
+            "serial": "0B962609BE33A2D6",
+            "error": null,
+            "checked_at": 1793716458
+        },
+        "beauftragte-herzstiftung.de": {
+            "host": "beauftragte-herzstiftung.de",
+            "port": 443,
+            "subject_cn": "beauftragte-herzstiftung.de",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE1",
+            "valid_from": "02.11.2026",
+            "valid_to": "31.01.2027",
+            "days_left": 88,
+            "san": [
+                "beauftragte-herzstiftung.de",
+                "www.beauftragte-herzstiftung.de"
+            ],
+            "serial": "056C18E5BB26DC551FFE43C8675229EBC4FA",
+            "error": null,
+            "checked_at": 1793716458
+        },
+        "www.beauftragte-herzstiftung.de": {
+            "host": "www.beauftragte-herzstiftung.de",
+            "port": 443,
+            "subject_cn": "beauftragte-herzstiftung.de",
+            "issuer_o": "Let's Encrypt",
+            "issuer_cn": "YE1",
+            "valid_from": "02.11.2026",
+            "valid_to": "31.01.2027",
+            "days_left": 88,
+            "san": [
+                "beauftragte-herzstiftung.de",
+                "www.beauftragte-herzstiftung.de"
+            ],
+            "serial": "056C18E5BB26DC551FFE43C8675229EBC4FA",
+            "error": null,
+            "checked_at": 1793716458
+        }
+    }
+}

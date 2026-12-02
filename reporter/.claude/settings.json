@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php test_smtp.php --skip-send --skip-db)",
+      "Bash(/usr/bin/php test_smtp.php --skip-send --skip-db)",
+      "Bash(/opt/homebrew/Cellar/php/8.5.6/bin/php -l sprechstunde.php)",
+      "WebFetch(domain:developer.fundraisingbox.com)",
+      "Bash(grep -niE 'action|handleOrderList|switch|case |\\\\$_GET\\\\['\\\\''action'\\\\''\\\\]|requireModule' bestellungen.php)",
+      "Bash(grep -rn -iE '200|$top|LOOKBACK_DAYS|LIMIT|while|batch|page' /data/app/vhosts/adapter/_/topics/gob_sts/order.php)",
+      "Bash(grep -nF 'elseif \\($force\\)' /tmp/order_lint.php)"
+    ],
+    "additionalDirectories": [
+      "/Users/markusschramm/Library/Containers/org.filezilla-project.filezilla.sandbox/Data/tmp/fz3temp-3"
+    ]
+  }
+}

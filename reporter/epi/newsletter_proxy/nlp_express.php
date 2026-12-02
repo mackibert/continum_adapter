@@ -6,7 +6,7 @@ declare(strict_types=1);
 // --------------------------------------------------
 $csvFile = __DIR__ . '/newsletter.csv';
 $txLog   = __DIR__ . '/transactions.log';
-$baseUrl = 'http://app01-live/epi/esc.php';
+$baseUrl = 'https://adapter.herzstiftung.de/epi/esc.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -39,7 +39,7 @@ declare(strict_types=1);
 // --------------------------------------------------
 $csvFile = __DIR__ . '/newsletter.csv';
 $txLog   = __DIR__ . '/transactions.log';
-$baseUrl = 'http://app01-live/epi/esc.php';
+$baseUrl = 'https://adapter.herzstiftung.de/epi/esc.php';
 
 header('Content-Type: application/json; charset=utf-8');
 

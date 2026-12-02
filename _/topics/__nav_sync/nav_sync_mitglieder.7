@@ -1,0 +1,100 @@
+<?php
+/**
+ * nav_sync_mitglieder.php
+ *
+ * Ablauf:
+ *  1. Version aus version.php lesen, +1, zurückschreiben
+ *  2. Verbindungen zu beiden DB-Servern aufbauen
+ *  3. Snapshot-Tabelle mitgliederliste_{VERSION} auf continum anlegen und mit Daten von hosteurope füllen
+ *  4. Diff zwischen mitgliederliste_{VERSION-1} und mitgliederliste_{VERSION} berechnen
+ *  5. Änderungen in changes-{VERSION}.csv schreiben
+ *  6. Änderungen nach user_playground spiegeln (update/insert/delete)
+ *  7. Alles in user_history und sync-{VERSION}.md dokumentieren
+ */
+
+date_default_timezone_set('Europe/Berlin');
+
+// ---------------------------------------------------------
+// KONFIGURATION
+// ---------------------------------------------------------
+
+$versionFile    = __DIR__ . '/version.php'; // enthält eine Zahl
+$markdownDir    = __DIR__;
+$csvDir         = __DIR__;
+
+$hosteuropeDsn  = 'mysql:host=vwp3955.webpack.hosteurope.de;dbname=db1015006-2;charset=utf8mb4';
+$hosteuropeUser = 'db1015006-z2wei';
+$hosteuropePass = '33!%Xzk2lRtZUA43';
+
+$continumDsn    = 'mysql:host=app01-live;dbname=DHSADAPTER_TEST;charset=utf8mb4';
+$continumUser   = 'DHSADAPTER_TEST_dbu_1';
+$continumPass   = 'ieh7AipeiyieRu]e';
+
+// Mapping mitgliederliste -> user_playground
+$fieldMap = [
+    'No_'                  => 'id',
+    'City'                 => 'city',
+    'E-Mail'               => 'email',
+    'First Name'           => 'firstname',
+    'Surname'              => 'lastname',
+    'Salutation Code'      => 'salutation',
+    // im Schema heißt es "Address Status Code", soll aber auf status gemappt werden:
+    'Address Status Code'  => 'status',
+    'Address'              => 'street',
+    'Job Title'            => 'title',
+    'Country_Region Code'  => 'country',
+];
+
+// ---------------------------------------------------------
+// Hilfsfunktionen
+// ---------------------------------------------------------
+
+$mdLog = [];
+
+function md_log(array &$buffer, string $title, string $body = '')
+{
+    $buffer[] = "## " . $title . "\n\n" . $body;
+}
+
+function readAndIncrementVersion(string $filePath): array
+{
+    $old = 0;
+    if (file_exists($filePath)) {
+        $content = file_get_contents($filePath);
+        if (preg_match('/(\d+)/', $content, $m)) {
+            $old = (int)$m[1];
+        }
+    }
+    $new = $old + 1;
+    file_put_contents($filePath, (string)$new);
+    return [$old, $new];
+}
+
+function createPdo(string $dsn, string $user, string $pass): PDO
+{
+    $options = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4",
+    ];
+    return new PDO($dsn, $user, $pass, $options);
+}
+
+/**
+ * Snapshot-Tabelle auf continum anlegen und mit Daten von hosteurope füllen.
+ * WICHTIG: Hier NUR POSITIONALE Platzhalter verwenden (wegen Spalten mit Leerzeichen)!
+ */
+function createSnapshotTable(PDO $src, PDO $dst, string $snapshotTable, array &$mdLog)
+{
+    // Struktur von hosteurope.mitgliederliste holen
+    $row = $src->query("SHOW CREATE TABLE `mitgliederliste`")->fetch(PDO::FETCH_ASSOC);
+    if (!$row || empty($row['Create Table'])) {
+        throw new RuntimeException("SHOW CREATE TABLE `mitgliederliste` lieferte kein Ergebnis.");
+    }
+
+    $createSql = $row['Create Table'];
+
+    // Tabellennamen anpassen
+    $createSql = preg_replace(
+        '/CREATE TABLE `mitgliederliste`/i',
+        "CREATE TABLE `$s

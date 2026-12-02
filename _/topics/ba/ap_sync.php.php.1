@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Läuft auf dem dbAdapter-Server und führt die SQL-Textdatei des NAV-Exporters aus.
+ * Aufruf: php ap_sync_import.php /pfad/zu/ap_sync_export.txt
+ */
+
+include '/data/app/paths.php';
+include $project_root . 'helper/connect.php';
+
+$inputFile = $argv[1] ?? '';
+if ($inputFile === '' || !is_readable($inputFile)) {
+    throw new RuntimeException('Lesbare SQL-Textdatei als erster Parameter erforderlich.');
+}
+
+$input = fopen($inputFile, 'rb');
+if ($input === false) {
+    throw new RuntimeException('SQL-Textdatei kann nicht geöffnet werden: ' . $inputFile);
+}
+
+$executed = 0;
+$lineNumber = 0;
+while (($line = fgets($input)) !== false) {
+    $lineNumber++;
+    $statement = trim($line);
+    if ($statement === '' || str_starts_with($statement, '--')) {
+        continue;
+    }
+    if (!str_ends_with($statement, ';')) {
+        throw new RuntimeException('Unvollständiges SQL in Zeile ' . $lineNumber . '.');
+    }
+    $statement = substr($statement, 0, -1);
+    if (!mysqli_query($dbAdapter, $statement)) {
+        throw new RuntimeException('SQL-Fehler in Zeile ' . $lineNumber . ': ' . mysqli_error($dbAdapter));
+    }
+    $executed++;
+}
+
+fclose($input);
+mysqli_close($dbAdapter);
+echo 'AP-Sync-Import erfolgreich: ' . $executed . ' SQL-Anweisungen ausgeführt.' . PHP_EOL;

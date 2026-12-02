@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="168" viewBox="0 0 300 168" role="img" aria-labelledby="title desc">
+  <title id="title">CT Comic: Sicherheitsprüfer testet ein Adressformular</title>
+  <desc id="desc">Ein fröhlicher Sicherheitsprüfer mit Lupe prüft ein Adressformular, begleitet von einem grünen Haken.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1">
+      <stop offset="0%" stop-color="#eef6ff"/>
+      <stop offset="100%" stop-color="#fef7d9"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" x2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#edf4ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="300" height="168" rx="14" fill="url(#bg)"/>
+  <rect x="32" y="28" width="160" height="94" rx="10" fill="url(#panel)" stroke="#b8c9e6" stroke-width="2"/>
+  <rect x="42" y="38" width="50" height="8" rx="4" fill="#dfeafc"/>
+  <rect x="98" y="38" width="36" height="8" rx="4" fill="#dfeafc"/>
+  <rect x="42" y="52" width="116" height="9" rx="4" fill="#eef2fb"/>
+  <rect x="42" y="66" width="92" height="9" rx="4" fill="#eef2fb"/>
+  <rect x="42" y="79" width="110" height="9" rx="4" fill="#eef2fb"/>
+  <rect x="42" y="92" width="69" height="9" rx="4" fill="#eef2fb"/>
+
+  <g transform="translate(180 22)">
+    <circle cx="54" cy="38" r="24" fill="#ffd2a8"/>
+    <path d="M46 30c3-8 17-9 21 0l-2 8h-17l-2-8z" fill="#2f3d56"/>
+    <circle cx="44" cy="38" r="2.5" fill="#1d2430"/>
+    <circle cx="64" cy="38" r="2.5" fill="#1d2430"/>
+    <path d="M47 48c6 6 15 6 21 0" fill="none" stroke="#1d2430" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M74 58 L98 82" stroke="#7b8ca6" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="102" cy="90" r="12" fill="none" stroke="#7b8ca6" stroke-width="6"/>
+    <path d="M99 76l-12-12" stroke="#6b7a95" stroke-width="4" stroke-linecap="round"/>
+    <path d="M58 8 l16 0 l-5 15 h-11 z" fill="#f3b15a"/>
+    <path d="M70 14c6 0 12 5 12 12v4h-24v-4c0-7 6-12 12-12z" fill="#d45959"/>
+    <path d="M65 20v15" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(170 98)">
+    <circle cx="0" cy="0" r="15" fill="#7dbd70"/>
+    <path d="M-8 1 L-1 8 L10 -8" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="20" y="148" font-size="12" font-family="Verdana, Arial, sans-serif" fill="#345" font-weight="600">CT-Check</text>
+</svg>

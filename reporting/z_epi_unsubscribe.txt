@@ -1,0 +1,80 @@
+array (
+  'link' => 'https://news.herzstiftung.de/go/7/6ULE7UB0-6U106GT7-1V2FVRM-1D3V16CD-U.html',
+  'email' => 'ritanf@icloud.com',
+)
+ritanf@icloud.com /go/7/6ULE7UB0-6U106GT7-1V2FVRM-1D3V16CD-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/7/6ULE7UB0-6U106GT7-1V2FVRM-1D3V16CD-U.html',
+  'email' => 'ritanf@icloud.com',
+)
+ritanf@icloud.com /go/7/6ULE7UB0-6U106GT7-1V2FVRM-1D3V16CD-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72MFKK56-72AFISLZ-1V2FVRM-V06122D-U.html',
+  'email' => 'byzhg.tfeeff@emailn.de',
+)
+byzhg.tfeeff@emailn.de /go/13/72MFKK56-72AFISLZ-1V2FVRM-V06122D-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72PZSYY5-72AFISLZ-1V2FVRM-EN3C4I-U.html',
+  'email' => 'ludwig@ct-liebl.net',
+)
+ludwig@ct-liebl.net /go/13/72PZSYY5-72AFISLZ-1V2FVRM-EN3C4I-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72SN1T33-72AFISLZ-1V2FVRM-LVOLYH-U.html',
+  'email' => 'thomasreichelt@gmx.de',
+)
+thomasreichelt@gmx.de /go/13/72SN1T33-72AFISLZ-1V2FVRM-LVOLYH-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72MJ5USV-72AFISLZ-1V2FVRM-14YLOC-U.html',
+  'email' => 'anke.christian@roche.com',
+)
+anke.christian@roche.com /go/13/72MJ5USV-72AFISLZ-1V2FVRM-14YLOC-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72RUTJT4-72AFISLZ-1V2FVRM-ZFTKVP-U.html',
+  'email' => 'pfeifer.marlies@gmail.com',
+)
+pfeifer.marlies@gmail.com /go/13/72RUTJT4-72AFISLZ-1V2FVRM-ZFTKVP-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72QC2JIB-72AFISLZ-1V2FVRM-CTS13QU-U.html',
+  'email' => 'mhaack@ebe-online.de',
+)
+mhaack@ebe-online.de /go/13/72QC2JIB-72AFISLZ-1V2FVRM-CTS13QU-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72PLBNH3-72AFISLZ-1V2FVRM-13FE16E3-U.html',
+  'email' => 'johann-sperl@web.de',
+)
+johann-sperl@web.de /go/13/72PLBNH3-72AFISLZ-1V2FVRM-13FE16E3-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72MR1H4Q-72AFISLZ-1V2FVRM-2DX1151-U.html',
+  'email' => 'christina.winkel@gmx.de',
+)
+christina.winkel@gmx.de /go/13/72MR1H4Q-72AFISLZ-1V2FVRM-2DX1151-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72MR1H4Q-72AFISLZ-1V2FVRM-2DX1151-U.html',
+  'email' => 'christina.winkel@gmx.de',
+)
+christina.winkel@gmx.de /go/13/72MR1H4Q-72AFISLZ-1V2FVRM-2DX1151-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72T7L37M-72AFISLZ-1V2FVRM-NW914DI-U.html',
+  'email' => 'iufvafzbaaevgg@aol.com',
+)
+iufvafzbaaevgg@aol.com /go/13/72T7L37M-72AFISLZ-1V2FVRM-NW914DI-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72MR1H4Q-72AFISLZ-1V2FVRM-2DX1151-U.html',
+  'email' => 'christina.winkel@gmx.de',
+)
+christina.winkel@gmx.de /go/13/72MR1H4Q-72AFISLZ-1V2FVRM-2DX1151-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72MR1H4Q-72AFISLZ-1V2FVRM-2DX1151-U.html',
+  'email' => 'christina.winkel@gmx.de',
+)
+christina.winkel@gmx.de /go/13/72MR1H4Q-72AFISLZ-1V2FVRM-2DX1151-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/13/72MR1H4Q-72AFISLZ-1V2FVRM-2DX1151-U.html',
+  'email' => 'christina.winkel@gmx.de',
+)
+christina.winkel@gmx.de /go/13/72MR1H4Q-72AFISLZ-1V2FVRM-2DX1151-U
+array (
+  'link' => 'https://news.herzstiftung.de/go/9/6ZC6JDQH-6YZRXB6L-1V2FVRM-13R4MK-U.html',
+  'email' => 'jo7@posteo.de',
+)
+jo7@posteo.de /go/9/6ZC6JDQH-6YZRXB6L-1V2FVRM-13R4MK-U

@@ -4,6 +4,7 @@ define('DHS_API_REQUEST', true);
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/restful_services_data.php';
 require_once __DIR__ . '/restful_ap_data.php';
+require_once __DIR__ . '/restful_ba_data.php';
 require_once __DIR__ . '/restful_ba_orders_data.php';
 require_once __DIR__ . '/restful_lksk_data.php';
 require_once __DIR__ . '/restful_services_notifications.php';
@@ -21,7 +22,7 @@ function rfRespond(int $code, array $body): never
 
 $path = parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
 $endpoint = (string)($_GET['endpoint'] ?? basename((string)$path));
-$routes = ['rf_status' => 'status', 'rf_events' => 'events', 'rf_landkreise' => 'landkreise', 'rf_aktionspartner' => 'aktionspartner', 'rf_ba_bestellungen' => 'ba_bestellungen', 'rf_lksk' => 'lksk'];
+$routes = ['rf_status' => 'status', 'rf_events' => 'events', 'rf_landkreise' => 'landkreise', 'rf_aktionspartner' => 'aktionspartner', 'rf_ba' => 'ba', 'rf_ba_bestellungen' => 'ba_bestellungen', 'rf_lksk' => 'lksk'];
 if (!isset($routes[$endpoint])) rfRespond(404, ['ok' => false, 'error' => 'not_found']);
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     header('Allow: POST');
@@ -154,6 +155,29 @@ try {
         rfRespond(200, ['ok' => true, 'run_id' => $runId, 'received' => count($partners), 'state' => 'succeeded']);
     }
 
+    if ($routes[$endpoint] === 'ba') {
+        $engine = $db->query("SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='ba'")->fetchColumn();
+        if (strcasecmp((string)$engine, 'InnoDB') !== 0) {
+            throw new RuntimeException('BA-Snapshot erfordert eine vorhandene InnoDB-Tabelle ba.');
+        }
+        $columns = $db->query('SHOW COLUMNS FROM `ba`')->fetchAll(PDO::FETCH_COLUMN);
+        try {
+            $beauftragte = rfNormalizeBaBatch($payload['ba'] ?? null, $columns);
+        } catch (InvalidArgumentException $error) {
+            rfRespond(400, ['ok' => false, 'error' => $error->getMessage()]);
+        }
+        $source = mb_substr(trim((string)($payload['source'] ?? 'beauftragte_dump.php')), 0, 120);
+        $db->prepare("INSERT INTO rf_ba_runs (run_id, source, state, received_count, result_http, description, started_at, finished_at)
+            VALUES (:run, :source, 'processing', :count, NULL, 'BA-Snapshot wird verarbeitet.', CURRENT_TIMESTAMP(3), NULL)
+            ON DUPLICATE KEY UPDATE source=VALUES(source), state='processing', received_count=VALUES(received_count), result_http=NULL,
+                description='BA-Snapshot wird verarbeitet.', started_at=CURRENT_TIMESTAMP(3), finished_at=NULL")
+            ->execute([':run' => $runId, ':source' => $source, ':count' => count($beauftragte)]);
+        rfReplaceBaSnapshot($db, $beauftragte);
+        $db->prepare("UPDATE rf_ba_runs SET state='succeeded', result_http=200, description=:description, finished_at=CURRENT_TIMESTAMP(3) WHERE run_id=:run")
+            ->execute([':description' => count($beauftragte) . ' Beauftragte erfolgreich in ba übernommen.', ':run' => $runId]);
+        rfRespond(200, ['ok' => true, 'run_id' => $runId, 'received' => count($beauftragte), 'state' => 'succeeded']);
+    }
+
     if ($routes[$endpoint] === 'landkreise') {
         try {
             $rows = rfNormalizeLandkreiseBatch($payload['landkreise'] ?? null);
@@ -246,6 +270,13 @@ try {
     if ($endpoint === 'rf_aktionspartner' && isset($db, $runId) && $db instanceof PDO) {
         try {
             $db->prepare("UPDATE rf_aktionspartner_runs SET state='failed', result_http=503, description='Interner Fehler bei der AP-Verarbeitung.', finished_at=CURRENT_TIMESTAMP(3) WHERE run_id=:run AND state='processing'")
+                ->execute([':run' => $runId]);
+        } catch (Throwable) {
+        }
+    }
+    if ($endpoint === 'rf_ba' && isset($db, $runId) && $db instanceof PDO) {
+        try {
+            $db->prepare("UPDATE rf_ba_runs SET state='failed', result_http=503, description='BA-Snapshot fehlgeschlagen; vorhandener Bestand bleibt erhalten.', finished_at=CURRENT_TIMESTAMP(3) WHERE run_id=:run AND state='processing'")
                 ->execute([':run' => $runId]);
         } catch (Throwable) {
         }

@@ -13,6 +13,9 @@ include $project_root .	'helper/connect_bb.php';
 
 require_once '/data/app/vhosts/adapter/mailservice/mailerLib.php';
 
+$mailhost = dhsRequiredEnv('SMTP_DHS_HOST');
+$mailuser = dhsRequiredEnv('SMTP_USER');
+$mailpassword = dhsRequiredEnv('SMTP_PASS');
 
 //require '/data/app/vhosts/adapter/mailservice/mailerLib.php';
 
@@ -56,9 +59,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
 }
 
 
+$db_address = "app01-live";
 $db_name = "DHSADAPTER_STAGE";
-$db_user = dhsRequiredEnv('DHS_MIGRATED_MAILSERVICE_MAILER_STAGE_PHP_0EC3D296_DB_USER_1');
-$db_pass = dhsRequiredEnv('DHS_MIGRATED_MAILSERVICE_MAILER_STAGE_PHP_0EC3D296_DB_PASS_1');
+$db_user = dhsRequiredEnv('DB_USER_continum_stage');
+$db_pass = dhsRequiredEnv('DB_PASS_continum_stage');
 
 if (isset($_GET['ernie'])) {
     $sessionId = $_GET['ernie'];
@@ -121,7 +125,7 @@ fclose($handle);
 logToFile("templates loaded from /data/app/vhosts/adapter/mailservice/templates/mail_template_lieferschein/intern.html");
 
 // Get Data
-$mysqli = mysqli_connect("app01-live", "DHSADAPTER_STAGE_dbu_2", "Chah8Fei:nooKah%", "DHSADAPTER_STAGE");
+$mysqli = mysqli_connect($db_address, $db_user, $db_pass, $db_name);
 
 if ($mysqli->connect_errno) {
     echo "Trying " . $db_address . " " . $db_name;

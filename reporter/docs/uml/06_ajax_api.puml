@@ -64,7 +64,6 @@ title POST ?action=send_token (AJAX) — Zugangslink senden
 participant "Browser\n(Detailseite)" as B
 participant "index.php" as R
 participant "FRB-Adapter\n(tokentool)" as FRB
-database "DB\n(user)" as DB
 
 note over B
   Button nur aktiv wenn $isMember = true
@@ -77,16 +76,7 @@ alt CSRF ungültig
     R --> B : JSON {ok: false, error: "CSRF"}
 end
 
-R -> DB : SELECT Mitglied WHERE uid = ?\nMitglieds-ID und E-Mail prüfen
-R -> R : neues UUID-v4-Einmal-Token erzeugen
-R -> DB : UPDATE user SET onetimetoken = ? WHERE uid = ?\nWert prüfen + COMMIT
-note over R, DB
-  Bei Speicherfehler: kein Versand.
-  access_token bleibt unverändert.
-end note
-R -> FRB : GET /tokentool/sendtoken.php\n?id=memberId&uid=memberUid\n(timeout: 25s)
-FRB -> DB : gespeichertes user.onetimetoken lesen
-FRB -> FRB : Mail mit genau diesem Token versenden
+R -> FRB : GET /tokentool/sendtoken.php\n?id=memberId&uid=memberUid\n(timeout: 10s)
 FRB --> R : response text
 
 alt Request fehlgeschlagen

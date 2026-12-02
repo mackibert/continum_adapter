@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /**
  * FRB-Proxy Monitoring — Receiver
- * POST http://app01-live/monitoring/events
+ * POST https://app01-live/monitoring/events
  *
  * Erwartet JSON-Body (Monitor::buildPayload-Schema):
  *   request_id, timestamp, source, event_type, severity, context

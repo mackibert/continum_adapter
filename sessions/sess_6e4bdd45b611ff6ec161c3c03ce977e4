@@ -1,0 +1,1 @@
+lang|s:2:"de";admin_logged_in|b:1;admin_user|s:5:"admin";admin_role|s:5:"admin";admin_modules|a:3:{i:0;s:10:"mitglieder";i:1;s:12:"sprechstunde";i:2;s:9:"reporting";}admin_id|N;admin_no_delete|b:0;show_all_attributes|i:0;show_development|i:0;login_time|i:1796134447;csrf_token|s:64:"2a1aa7015145b65b39d2f93a6ae4f45c0a7c533c63fa90294b9ad0ea46d14c99";

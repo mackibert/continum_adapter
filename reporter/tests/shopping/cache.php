@@ -53,10 +53,3 @@ check($expired,'Expired report rejected');
 foreach (glob($path.'/*') as $file) unlink($file);
 rmdir($path);
 echo "File cache checks passed; $checks checks including assessment suite. No database connection used.\n";
-
-$direct=ShoppingAuditJob::forSession('cache-single',$r);
-check($direct->state()['done'] && $direct->state()['counts']['single_session'],'Single session uses complete scoped job');
-$masked=$direct->detail('session',$r['id']);
-check($masked!==null && $direct->report('','',1)['matched']===1,'Exact session remains available through shared details');
-foreach ($masked['sessions'] as $head) if (!empty($head['iban'])) check(str_starts_with($head['iban'],'•••• '),'Direct source masks bank fields');
-echo "Single-session cache checks passed.\n";

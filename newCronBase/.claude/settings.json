@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "/Users/markusschramm/.claude/projects/-Users-markusschramm-Dropbox-Projekte-dhs-newCronBase-topics"
+    ],
+    "allow": [
+      "Bash(grep -l \"dhsDebug\\\\|env_loader\" /Users/markusschramm/Dropbox/Projekte/dhs/newCronBase/topics/ba/*.php /Users/markusschramm/Dropbox/Projekte/dhs/newCronBase/topics/bestellungen/*.php /Users/markusschramm/Dropbox/Projekte/dhs/newCronBase/topics/events/*.php /Users/markusschramm/Dropbox/Projekte/dhs/newCronBase/topics/gob_sts/order.php /Users/markusschramm/Dropbox/Projekte/dhs/newCronBase/topics/mitgliederSpender/spender.php /Users/markusschramm/Dropbox/Projekte/dhs/newCronBase/topics/ordernumber/*.php /Users/markusschramm/Dropbox/Projekte/dhs/newCronBase/topics/nav_sync_neu/nav_sync_neu.php /Users/markusschramm/Dropbox/Projekte/dhs/newCronBase/topics/sync/mailer_sync.php /Users/markusschramm/Dropbox/Projekte/dhs/newCronBase/topics/sprechstunde/sprechstunde.php /Users/markusschramm/Dropbox/Projekte/dhs/newCronBase/topics/transactioncheck/tcheck.php)"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ihre Bestellung</title>
+</head>
+<body style="margin:0;padding:0;background:#f6f2f4;font-family:Arial,Helvetica,sans-serif;color:#1f1f1f;">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f6f2f4;border-collapse:collapse;">
+    <tr>
+      <td align="center" style="padding:0;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="760" style="width:760px;max-width:760px;border-collapse:collapse;background:#f6f2f4;">
+          <tr>
+            <td style="padding:18px 20px 8px 20px;">
+              <span style="display:inline-block;background:#eddde1;color:#b3223a;font-size:14px;line-height:1;letter-spacing:0.6px;text-transform:uppercase;padding:11px 14px;font-weight:400;">
+                Deutsche Herzstiftung e.V.
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:8px 20px 18px 20px;">
+              <h1 style="margin:0;color:#b02239;font-size:26px;line-height:1.15;font-weight:700;">Ihre Bestellung</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 20px 0 20px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#efefef;border-collapse:collapse;">
+                <tr>
+                  <td style="padding:42px 64px 50px 64px;font-size:18px;line-height:1.6;color:#1f1f1f;">
+                    <p style="margin:0 0 22px 0;">Sehr geehrter Herr  Wimbert,</p>
+
+                    <p style="margin:0 0 22px 0;">herzlichen Dank fuer Ihre Bestellung. Gerne bestaetigen wir Ihnen den Eingang Ihrer Bestellung mit der Bestellnummer: 6a31860d6e576.</p>
+
+                    <p style="margin:0 0 22px 0;">Wir bitten um Ihr Verstaendnis, zurzeit kann es vereinzelt zu Lieferverzoegerung kommen.</p>
+
+                    <p style="margin:0 0 24px 0;font-weight:700;">Zusammenfassung Ihrer Bestellung: 6a31860d6e576</p>
+
+                    <div style="margin:0 0 24px 0;line-height:1.55;white-space:normal;"><div style='margin:0 0 24px 0;'><div style='margin:0 0 14px 0;'>10x HERZheute Probe-Exemplar</div><div style='margin:0 0 14px 0;'>10x Informieren.Vorbeugen. Forschung fördern</div><div style='margin:0 0 14px 0;'>100x Blutdruck-Pass</div><div style='margin:0 0 14px 0;'>10x Alarmzeichen: Herzinfarkt</div><div style='margin:0 0 14px 0;'>20x Koronare Herzkrankheit und Herzschwäche - was ist bei Frauen anders?</div><div style='margin:0 0 14px 0;'>6x Frauenherzen im Fokus</div><div style='margin:0 0 14px 0;'>3x Die periphere arterielle Verschlusskrankheit – pAVK</div><div style='margin:0 0 14px 0;'>10x Leben mit Rhythmusstörung</div><div style='margin:0 0 14px 0;'>5x Kalium und Magnesium bei Herzrhythmusstörungen</div><div style='margin:0 0 14px 0;'>10x Bluthochdruck: Herz und Gefäße schützen</div><div style='margin:0 0 14px 0;'>3x Herzklappenerkrankungen</div><div style='margin:0 0 14px 0;'>20x Was gegen hohe Cholesterinwerte hilft (20 Fragen - 20 Antworten)</div><div style='margin:0 0 14px 0;'>10x Hohes Cholesterin: Was tun?</div><div style='margin:0 0 14px 0;'>25x Rezepte – einfach und lecker</div><div style='margin:0 0 14px 0;'>25x Herzgesunde Pausensnacks</div><div style='margin:0 0 14px 0;'>25x Gesunde Gefäße, gesundes Herz mit der mediterranen Küche</div><div style='margin:0 0 14px 0;'>20x 	
+Kugelschreiber</div><div style='margin:0 0 14px 0;'>20x Tragetaschen aus Stoff</div></div></div>
+
+                    <p style="margin:0 0 10px 0;font-weight:700;">Lieferadresse:</p>
+                    <div style="margin:0 0 30px 0;line-height:1.55;white-space:pre-line;">Herr <br />Klaus  Wimbert<br /><br />Am Eisweiher 54 <br />97461 Hofheim<br /><br /></div>
+
+                    <p style="margin:0 0 30px 0;">Versand: kostenfrei</p>
+
+                    <p style="margin:0;">Mit herzlichen Gruessen<br>Ihre Deutsche Herzstiftung</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 0 0 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:28px;background:#b02239;border-collapse:collapse;">
+                <tr>
+                  <td style="padding:24px 20px 28px 20px;color:#ffffff;font-size:15px;line-height:1.45;font-weight:700;">
+                    Bitte beachten Sie: Diese E-Mail wurde automatisch erstellt. Haben Sie Vorschlaege oder Kritik? Dann geben Sie uns gerne Rueckmeldung.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:18px 20px 10px 20px;color:#ffffff;font-size:18px;line-height:1.2;font-weight:700;border-top:1px solid rgba(255,255,255,0.16);">
+                    Informationsservice
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 20px 28px 20px;color:#ffffff;font-size:22px;line-height:1.2;font-weight:700;">
+                    069 955128-400
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

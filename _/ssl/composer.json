@@ -1,0 +1,6 @@
+{
+    "require": {
+        "league/commonmark": "^2.7",
+        "erusev/parsedown": "^1.7"
+    }
+}

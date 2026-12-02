@@ -429,10 +429,11 @@ HTML;
         string $bodyHtml,
         string $triggeredBy = '',
         string $timestamp   = '',
-        array  $attachments = []
+        array  $attachments = [],
+        ?string &$logId = null
     ): bool {
         $ok = $this->send($to, $subject, $bodyHtml, '', $attachments);
-        if (!logMailerEntry($db, $to, $subject, $bodyHtml, "=== {$to} ===\n" . $this->smtpLog[$to], $triggeredBy, $timestamp)) {
+        if (!logMailerEntry($db, $to, $subject, $bodyHtml, "=== {$to} ===\n" . $this->smtpLog[$to], $triggeredBy, $timestamp, $logId)) {
             $this->errors[] = 'Versandprotokoll konnte nicht gespeichert werden. SMTP-Ergebnis unverändert; nicht allein deshalb erneut senden.';
         }
         return $ok;
@@ -681,8 +682,10 @@ function logMailerEntry(
     string $content,
     string $smtpResponse,
     string $triggeredBy = '',
-    string $timestamp   = ''
+    string $timestamp   = '',
+    ?string &$logId = null
 ): bool {
+    $logId = null;
     try {
         $prefix   = $triggeredBy !== '' ? "source: {$triggeredBy}\n" : '';
         $entries = mailerSmtpTrace($smtpResponse);
@@ -709,6 +712,8 @@ function logMailerEntry(
             ':ts'   => $ts,
             ':smtp' => $prefix . $smtpResponse,
         ]);
+        $id = $db->lastInsertId();
+        $logId = $id !== false && $id !== '0' ? $id : null;
         return true;
     } catch (\Throwable $e) {
         error_log('Mailer-Protokollierung fehlgeschlagen: ' . get_class($e) . ' code=' . $e->getCode()

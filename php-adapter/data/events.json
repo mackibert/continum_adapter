@@ -1,0 +1,54 @@
+[
+  {
+    "event_id": "EVT-2024-001",
+    "title": "Herzwochen-Vortrag: Herzinfarkt erkennen",
+    "description": "Informationsveranstaltung im Rahmen der Deutschen Herzwochen. Referent: Dr. Thomas Müller, Kardiologe.",
+    "date": "15.11.2024",
+    "date_end": "15.11.2024",
+    "time": "18:00",
+    "location": "Frankfurt am Main",
+    "plz": "60311",
+    "street": "Paulsplatz 1",
+    "venue": "Bürgerzentrum Frankfurt",
+    "url": "https://www.herzstiftung.de/herzwochen"
+  },
+  {
+    "event_id": "EVT-2024-002",
+    "title": "Herzwochen-Symposium: Vorhofflimmern",
+    "description": "Fachsymposium für Ärzte und interessierte Laien zum Thema Vorhofflimmern und Schlaganfall-Prävention.",
+    "date": "20.11.2024",
+    "date_end": "20.11.2024",
+    "time": "14:00",
+    "location": "München",
+    "plz": "80333",
+    "street": "Marienplatz 8",
+    "venue": "Altes Rathaus München",
+    "url": "https://www.herzstiftung.de/herzwochen"
+  },
+  {
+    "event_id": "EVT-2024-003",
+    "title": "Patientenveranstaltung: Leben mit Herzinsuffizienz",
+    "description": "Praktische Tipps für den Alltag mit Herzinsuffizienz. Mit Austausch in Kleingruppen.",
+    "date": "22.11.2024",
+    "date_end": "22.11.2024",
+    "time": "10:00",
+    "location": "Hamburg",
+    "plz": "20095",
+    "street": "Mönckebergstraße 7",
+    "venue": "Hamburger Volkshochschule",
+    "url": "https://www.herzstiftung.de/herzwochen"
+  },
+  {
+    "event_id": "EVT-2024-004",
+    "title": "Herzcheck: Kostenlose Vorsorgeuntersuchung",
+    "description": "Kostenlose Blutdruckmessung und Herzfrequenzmessung durch geschultes Personal.",
+    "date": "25.11.2024",
+    "date_end": "25.11.2024",
+    "time": "09:00",
+    "location": "Berlin",
+    "plz": "10117",
+    "street": "Unter den Linden 1",
+    "venue": "Humboldt Forum Berlin",
+    "url": "https://www.herzstiftung.de/herzwochen"
+  }
+]

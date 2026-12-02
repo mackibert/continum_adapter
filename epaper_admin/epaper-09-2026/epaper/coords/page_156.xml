@@ -1,0 +1,1768 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages>
+<page id="1" bbox="0.000,0.000,595.280,841.890" rotate="0">
+<textbox id="0" bbox="56.693,740.507,204.060,753.119">
+<textline bbox="56.693,740.507,204.060,753.119">
+<text font="HNZWWD+MinionPro-Regular" bbox="56.693,740.507,63.041,753.119" size="12.612">F</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="62.841,740.507,68.961,753.119" size="12.612">ö</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="68.770,740.507,73.222,753.119" size="12.612">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="73.006,740.507,79.342,753.119" size="12.612">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="79.269,740.507,84.369,753.119" size="12.612">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="84.273,740.507,88.725,753.119" size="12.612">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="88.965,740.507,95.253,753.119" size="12.612">p</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="95.026,740.507,99.478,753.119" size="12.612">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="99.346,740.507,105.466,753.119" size="12.612">o</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="105.222,740.507,108.294,753.119" size="12.612">j</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="108.173,740.507,113.273,753.119" size="12.612">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="113.207,740.507,119.159,753.119" size="12.612">k</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="119.361,740.507,123.021,753.119" size="12.612">t</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="122.949,740.507,128.049,753.119" size="12.612">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="128.049,740.507,130.773,753.119" size="12.612"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="130.773,740.507,137.145,753.119" size="12.612">u</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="137.337,740.507,143.901,753.119" size="12.612">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="143.722,740.507,150.058,753.119" size="12.612">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="150.058,740.507,152.782,753.119" size="12.612"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="152.782,740.507,158.470,753.119" size="12.612">S</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="158.345,740.507,162.005,753.119" size="12.612">t</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="162.209,740.507,165.425,753.119" size="12.612">i</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="165.220,740.507,171.508,753.119" size="12.612">p</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="171.502,740.507,176.602,753.119" size="12.612">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="176.506,740.507,183.070,753.119" size="12.612">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="182.891,740.507,189.227,753.119" size="12.612">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="189.413,740.507,192.629,753.119" size="12.612">i</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="192.492,740.507,197.592,753.119" size="12.612">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="197.496,740.507,204.060,753.119" size="12.612">n</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="1" bbox="62.362,717.909,131.818,727.629">
+<textline bbox="62.362,717.909,131.818,727.629">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="62.362,717.909,67.506,727.629" size="9.720">P</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="67.426,717.909,70.842,727.629" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="70.722,717.909,75.498,727.629" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="75.498,717.909,77.714,727.629" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="77.714,717.909,81.538,727.629" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="81.634,717.909,85.898,727.629" size="9.720">/</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="85.770,717.909,91.098,727.629" size="9.720">S</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="91.018,717.909,94.626,727.629" size="9.720">t</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="94.626,717.909,96.842,727.629" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="96.842,717.909,102.122,727.629" size="9.720">p</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="102.186,717.909,106.962,727.629" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="106.962,717.909,111.882,727.629" size="9.720">n</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="111.882,717.909,117.162,727.629" size="9.720">d</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="117.162,717.909,119.378,727.629" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="119.378,717.909,124.282,727.629" size="9.720">u</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="124.282,717.909,131.818,727.629" size="9.720">m</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="2" bbox="62.354,699.557,155.913,709.037">
+<textline bbox="62.354,699.557,155.913,709.037">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.354,699.557,67.186,709.037" size="9.480">F</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="66.906,699.557,71.898,709.037" size="9.480">ö</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="71.898,699.557,75.114,709.037" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="74.914,699.557,80.146,709.037" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="80.146,699.557,84.762,709.037" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="84.762,699.557,87.978,709.037" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="87.978,699.557,93.226,709.037" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="93.226,699.557,96.442,709.037" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="96.242,699.557,101.234,709.037" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="101.234,699.557,103.234,709.037" size="9.480">j</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="103.234,699.557,107.850,709.037" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="107.850,699.557,112.242,709.037" size="9.480">k</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="112.321,699.557,115.737,709.037" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="115.737,699.557,120.353,709.037" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="120.353,699.557,122.153,709.037" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="122.153,699.557,127.385,709.037" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="127.385,699.557,132.001,709.037" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="132.001,699.557,135.217,709.037" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="135.217,699.557,137.017,709.037" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="137.017,699.557,143.793,709.037" size="9.480">D</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="143.793,699.557,150.665,709.037" size="9.480">H</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="150.665,699.557,155.913,709.037" size="9.480">S</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="3" bbox="62.346,682.829,164.306,692.309">
+<textline bbox="62.346,682.829,164.306,692.309">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.346,682.829,66.698,692.309" size="9.480">J</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="66.618,682.829,71.850,692.309" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="71.850,682.829,76.674,692.309" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="76.674,682.829,79.890,692.309" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="79.690,682.829,84.306,692.309" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="84.426,682.829,88.098,692.309" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="88.178,682.829,91.850,692.309" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="91.970,682.829,95.386,692.309" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="95.386,682.829,97.386,692.309" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="97.386,682.829,102.634,692.309" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="102.634,682.829,107.250,692.309" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="107.250,682.829,112.074,692.309" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="112.074,682.829,117.306,692.309" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="117.306,682.829,119.306,692.309" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="119.306,682.829,123.922,692.309" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="123.922,682.829,128.746,692.309" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="128.746,682.829,130.546,692.309" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="130.546,682.829,135.778,692.309" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="135.778,682.829,140.394,692.309" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="140.394,682.829,143.610,692.309" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="143.610,682.829,145.410,692.309" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="145.410,682.829,152.186,692.309" size="9.480">D</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="152.186,682.829,159.058,692.309" size="9.480">H</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="159.058,682.829,164.306,692.309" size="9.480">S</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="4" bbox="62.338,666.101,196.386,675.581">
+<textline bbox="62.338,666.101,196.386,675.581">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.338,666.101,68.306,675.581" size="9.480">K</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="68.186,666.101,73.418,675.581" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="73.418,666.101,75.418,675.581" size="9.480">l</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="75.418,666.101,78.834,675.581" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="78.834,666.101,83.450,675.581" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="83.450,666.101,88.274,675.581" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="88.274,666.101,93.506,675.581" size="9.480">b</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="93.506,666.101,98.738,675.581" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="98.738,666.101,102.978,675.581" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="102.978,666.101,107.802,675.581" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="107.802,666.101,111.330,675.581" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="111.330,666.101,116.426,675.581" size="9.480">P</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="116.346,666.101,119.562,675.581" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="119.362,666.101,124.354,675.581" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="124.354,666.101,131.842,675.581" size="9.480">m</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="131.842,666.101,136.834,675.581" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="136.834,666.101,140.250,675.581" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="140.250,666.101,142.250,675.581" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="142.250,666.101,147.242,675.581" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="147.242,666.101,152.066,675.581" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="152.066,666.101,155.738,675.581" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="155.818,666.101,159.490,675.581" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="159.610,666.101,163.026,675.581" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="163.026,666.101,165.026,675.581" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="165.026,666.101,170.274,675.581" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="170.274,666.101,174.890,675.581" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="174.890,666.101,179.714,675.581" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="179.714,666.101,184.946,675.581" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="184.946,666.101,186.946,675.581" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="186.946,666.101,191.562,675.581" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="191.562,666.101,196.386,675.581" size="9.480">n</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="5" bbox="264.330,717.909,349.650,727.629">
+<textline bbox="264.330,717.909,349.650,727.629">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="264.330,717.909,270.898,727.629" size="9.720">G</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="270.978,717.909,275.754,727.629" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="275.874,717.909,279.698,727.629" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="279.698,717.909,284.978,727.629" size="9.720">a</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="284.978,717.909,292.514,727.629" size="9.720">m</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="292.434,717.909,296.042,727.629" size="9.720">t</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="296.042,717.909,299.370,727.629" size="9.720">f</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="299.218,717.909,304.306,727.629" size="9.720">ö</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="304.306,717.909,307.722,727.629" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="307.602,717.909,312.882,727.629" size="9.720">d</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="312.882,717.909,317.658,727.629" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="317.658,717.909,321.074,727.629" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="321.074,717.909,324.898,727.629" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="324.898,717.909,329.802,727.629" size="9.720">u</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="329.802,717.909,337.338,727.629" size="9.720">m</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="337.338,717.909,344.874,727.629" size="9.720">m</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="344.874,717.909,349.650,727.629" size="9.720">e</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="6" bbox="375.586,717.909,429.898,727.629">
+<textline bbox="375.586,717.909,429.898,727.629">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="375.586,717.909,381.266,727.629" size="9.720">B</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="381.266,717.909,386.042,727.629" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="386.162,717.909,389.986,727.629" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="389.986,717.909,394.306,727.629" size="9.720">c</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="394.306,717.909,399.226,727.629" size="9.720">h</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="399.226,717.909,402.642,727.629" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="402.522,717.909,407.298,727.629" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="407.298,717.909,409.514,727.629" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="409.514,717.909,414.794,727.629" size="9.720">b</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="414.794,717.909,419.698,727.629" size="9.720">u</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="419.698,717.909,424.618,727.629" size="9.720">n</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="424.618,717.909,429.898,727.629" size="9.720">g</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="7" bbox="285.522,699.557,331.642,709.037">
+<textline bbox="285.522,699.557,331.642,709.037">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="285.522,699.557,290.482,709.037" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="290.482,699.557,292.802,709.037" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="292.802,699.557,297.762,709.037" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="297.762,699.557,302.722,709.037" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="302.722,699.557,307.682,709.037" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="307.682,699.557,310.002,709.037" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="310.002,699.557,314.962,709.037" size="9.480">9</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="314.962,699.557,319.922,709.037" size="9.480">4</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="319.922,699.557,324.882,709.037" size="9.480">6</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="324.882,699.557,326.682,709.037" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="326.682,699.557,331.642,709.037" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="8" bbox="375.578,699.557,487.817,709.037">
+<textline bbox="375.578,699.557,487.817,709.037">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="375.578,699.557,378.026,709.037" size="9.480">I</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="378.026,699.557,382.850,709.037" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="382.850,699.557,386.522,709.037" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="386.522,699.557,391.754,709.037" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="391.754,699.557,396.370,709.037" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="396.490,699.557,400.162,709.037" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="400.162,699.557,405.394,709.037" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="405.394,699.557,412.882,709.037" size="9.480">m</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="412.882,699.557,416.298,709.037" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="416.298,699.557,418.098,709.037" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="418.098,699.557,423.058,709.037" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="423.058,699.557,428.018,709.037" size="9.480">2</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="428.018,699.557,429.818,709.037" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="429.818,699.557,434.650,709.037" size="9.480">F</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="434.369,699.557,439.361,709.037" size="9.480">ö</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="439.361,699.557,442.577,709.037" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="442.377,699.557,447.609,709.037" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="447.609,699.557,452.225,709.037" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="452.225,699.557,455.441,709.037" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="455.441,699.557,460.689,709.037" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="460.689,699.557,463.905,709.037" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="463.705,699.557,468.697,709.037" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="468.697,699.557,470.697,709.037" size="9.480">j</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="470.697,699.557,475.313,709.037" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="475.313,699.557,479.705,709.037" size="9.480">k</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="479.785,699.557,483.201,709.037" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="483.201,699.557,487.817,709.037" size="9.480">e</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="9" bbox="292.794,682.829,331.634,692.309">
+<textline bbox="292.794,682.829,331.634,692.309">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="292.794,682.829,297.754,692.309" size="9.480">3</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="297.754,682.829,302.714,692.309" size="9.480">9</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="302.714,682.829,307.674,692.309" size="9.480">5</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="307.674,682.829,309.994,692.309" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="309.994,682.829,314.954,692.309" size="9.480">5</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="314.954,682.829,319.914,692.309" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="319.914,682.829,324.874,692.309" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="324.874,682.829,326.674,692.309" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="326.674,682.829,331.634,692.309" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="10" bbox="292.787,666.101,331.627,675.581">
+<textline bbox="292.787,666.101,331.627,675.581">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="292.787,666.101,297.747,675.581" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="297.747,666.101,302.707,675.581" size="9.480">6</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="302.707,666.101,307.667,675.581" size="9.480">2</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="307.667,666.101,309.987,675.581" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="309.987,666.101,314.947,675.581" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="314.947,666.101,319.907,675.581" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="319.907,666.101,324.867,675.581" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="324.867,666.101,326.667,675.581" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="326.667,666.101,331.627,675.581" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="11" bbox="375.570,682.829,450.530,692.309">
+<textline bbox="375.570,682.829,450.530,692.309">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="375.570,682.829,380.530,692.309" size="9.480">8</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="380.530,682.829,382.330,692.309" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="382.330,682.829,386.682,692.309" size="9.480">J</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="386.602,682.829,391.834,692.309" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="391.834,682.829,396.658,692.309" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="396.658,682.829,399.874,692.309" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="399.674,682.829,404.290,692.309" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="404.410,682.829,408.082,692.309" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="408.162,682.829,411.834,692.309" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="411.954,682.829,415.370,692.309" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="415.370,682.829,417.370,692.309" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="417.370,682.829,422.618,692.309" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="422.618,682.829,427.234,692.309" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="427.234,682.829,432.058,692.309" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="432.058,682.829,437.290,692.309" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="437.290,682.829,439.290,692.309" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="439.290,682.829,443.906,692.309" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="443.906,682.829,448.730,692.309" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="448.730,682.829,450.530,692.309" size="9.480"> </text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="12" bbox="375.562,666.101,523.130,675.581">
+<textline bbox="375.562,666.101,523.130,675.581">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="375.562,666.101,380.522,675.581" size="9.480">2</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="380.522,666.101,385.482,675.581" size="9.480">7</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="385.482,666.101,387.282,675.581" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="387.282,666.101,393.250,675.581" size="9.480">K</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="393.130,666.101,398.362,675.581" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="398.362,666.101,400.362,675.581" size="9.480">l</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="400.362,666.101,403.778,675.581" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="403.778,666.101,408.394,675.581" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="408.394,666.101,413.218,675.581" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="413.218,666.101,418.450,675.581" size="9.480">b</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="418.450,666.101,423.682,675.581" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="423.682,666.101,427.922,675.581" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="427.922,666.101,432.746,675.581" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="432.746,666.101,436.274,675.581" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="436.274,666.101,441.370,675.581" size="9.480">P</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="441.290,666.101,444.506,675.581" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="444.306,666.101,449.298,675.581" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="449.298,666.101,456.786,675.581" size="9.480">m</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="456.786,666.101,461.778,675.581" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="461.778,666.101,465.194,675.581" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="465.194,666.101,467.194,675.581" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="467.194,666.101,472.186,675.581" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="472.186,666.101,477.010,675.581" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="477.010,666.101,480.682,675.581" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="480.761,666.101,484.433,675.581" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="484.554,666.101,487.970,675.581" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="487.970,666.101,489.970,675.581" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="489.970,666.101,495.218,675.581" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="495.218,666.101,499.834,675.581" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="499.834,666.101,504.658,675.581" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="504.658,666.101,509.890,675.581" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="509.890,666.101,511.890,675.581" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="511.890,666.101,516.506,675.581" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="516.506,666.101,521.330,675.581" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="521.330,666.101,523.130,675.581" size="9.480"> </text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="13" bbox="56.693,645.172,409.899,655.156">
+<textline bbox="56.693,645.172,409.899,655.156">
+<text font="HNZWWD+MinionPro-Regular" bbox="56.693,645.172,62.554,655.156" size="9.985">T</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="62.000,645.172,66.170,655.156" size="9.985">a</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="66.239,645.172,71.065,655.156" size="9.985">b</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="70.955,645.172,73.121,655.156" size="9.985">.</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="73.121,645.172,75.278,655.156" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="75.278,645.172,79.838,655.156" size="9.985">9</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="79.673,645.172,82.818,655.156" size="9.985">/</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="82.559,645.172,87.119,655.156" size="9.985">1</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="86.952,645.172,91.512,655.156" size="9.985">3</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="91.454,645.172,93.620,655.156" size="9.985">:</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="93.620,645.172,95.777,655.156" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="95.777,645.172,100.802,655.156" size="9.985">F</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="100.745,645.172,105.590,655.156" size="9.985">ö</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="105.536,645.172,109.060,655.156" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="108.987,645.172,114.003,655.156" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="114.039,645.172,118.076,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="118.094,645.172,121.619,655.156" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="121.891,645.172,126.869,655.156" size="9.985">p</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="126.789,645.172,130.313,655.156" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="130.303,645.172,135.148,655.156" size="9.985">o</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="135.054,645.172,137.486,655.156" size="9.985">j</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="137.486,645.172,141.523,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="141.564,645.172,146.276,655.156" size="9.985">k</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="146.521,645.172,149.418,655.156" size="9.985">t</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="149.455,645.172,153.493,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="153.493,645.172,155.649,655.156" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="155.649,645.172,160.694,655.156" size="9.985">u</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="160.930,645.172,166.127,655.156" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="166.082,645.172,171.098,655.156" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="171.098,645.172,173.255,655.156" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="173.255,645.172,177.758,655.156" size="9.985">S</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="177.758,645.172,180.655,655.156" size="9.985">t</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="180.901,645.172,183.447,655.156" size="9.985">i</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="183.382,645.172,188.360,655.156" size="9.985">p</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="188.447,645.172,192.484,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="192.502,645.172,197.699,655.156" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="197.654,645.172,202.670,655.156" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="202.902,645.172,205.448,655.156" size="9.985">i</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="205.436,645.172,209.473,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="209.491,645.172,214.688,655.156" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="214.688,645.172,216.844,655.156" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="216.844,645.172,221.860,655.156" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="221.896,645.172,225.934,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="225.952,645.172,229.476,655.156" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="229.476,645.172,231.633,655.156" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="231.633,645.172,238.615,655.156" size="9.985">D</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="238.475,645.172,245.752,655.156" size="9.985">H</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="245.790,645.172,250.293,655.156" size="9.985">S</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="250.468,645.172,252.634,655.156" size="9.985">,</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="252.634,645.172,254.791,655.156" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="254.791,645.172,258.277,655.156" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="258.375,645.172,263.220,655.156" size="9.985">o</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="263.166,645.172,266.691,655.156" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="266.996,645.172,269.893,655.156" size="9.985">t</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="270.139,645.172,272.685,655.156" size="9.985">i</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="272.672,645.172,276.709,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="276.727,645.172,280.252,655.156" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="280.557,645.172,283.454,655.156" size="9.985">t</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="283.454,645.172,285.611,655.156" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="285.611,645.172,290.807,655.156" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="290.849,645.172,295.019,655.156" size="9.985">a</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="295.061,645.172,299.079,655.156" size="9.985">c</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="299.153,645.172,304.226,655.156" size="9.985">h</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="304.226,645.172,306.382,655.156" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="306.382,645.172,311.408,655.156" size="9.985">F</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="311.350,645.172,316.195,655.156" size="9.985">ö</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="316.141,645.172,319.665,655.156" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="319.591,645.172,324.607,655.156" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="324.643,645.172,328.680,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="328.698,645.172,332.223,655.156" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="332.296,645.172,335.783,655.156" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="335.810,645.172,340.855,655.156" size="9.985">u</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="341.101,645.172,348.881,655.156" size="9.985">m</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="349.090,645.172,356.871,655.156" size="9.985">m</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="356.845,645.172,360.882,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="360.882,645.172,363.039,655.156" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="363.039,645.172,366.326,655.156" size="9.985">(</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="365.849,645.172,370.019,655.156" size="9.985">a</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="370.088,645.172,374.914,655.156" size="9.985">b</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="374.966,645.172,378.452,655.156" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="378.534,645.172,381.432,655.156" size="9.985">t</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="381.469,645.172,385.506,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="385.538,645.172,388.084,655.156" size="9.985">i</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="388.130,645.172,392.576,655.156" size="9.985">g</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="392.530,645.172,396.567,655.156" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="396.584,645.172,401.781,655.156" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="401.737,645.172,406.753,655.156" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="406.612,645.172,409.899,655.156" size="9.985">)</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="14" bbox="56.693,600.161,191.252,612.773">
+<textline bbox="56.693,600.161,191.252,612.773">
+<text font="HNZWWD+MinionPro-Regular" bbox="56.693,600.161,62.381,612.773" size="12.612">S</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="62.427,600.161,68.547,612.773" size="12.612">o</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="68.344,600.161,74.908,612.773" size="12.612">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="74.729,600.161,81.065,612.773" size="12.612">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="80.993,600.161,86.093,612.773" size="12.612">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="85.997,600.161,90.449,612.773" size="12.612">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="90.670,600.161,94.222,612.773" size="12.612">f</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="94.011,600.161,100.131,612.773" size="12.612">o</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="99.940,600.161,104.392,612.773" size="12.612">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="104.368,600.161,108.772,612.773" size="12.612">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="108.778,600.161,113.854,612.773" size="12.612">c</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="113.830,600.161,120.238,612.773" size="12.612">h</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="119.937,600.161,126.309,612.773" size="12.612">u</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="126.500,600.161,133.064,612.773" size="12.612">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="132.968,600.161,138.584,612.773" size="12.612">g</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="138.488,600.161,142.892,612.773" size="12.612">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="142.820,600.161,146.372,612.773" size="12.612">f</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="146.508,600.161,152.628,612.773" size="12.612">ö</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="152.438,600.161,156.890,612.773" size="12.612">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="156.673,600.161,163.009,612.773" size="12.612">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="162.938,600.161,168.038,612.773" size="12.612">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="167.942,600.161,172.394,612.773" size="12.612">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="172.604,600.161,178.976,612.773" size="12.612">u</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="179.168,600.161,185.732,612.773" size="12.612">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="185.636,600.161,191.252,612.773" size="12.612">g</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="15" bbox="62.362,577.562,131.818,587.282">
+<textline bbox="62.362,577.562,131.818,587.282">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="62.362,577.562,67.506,587.282" size="9.720">P</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="67.426,577.562,70.842,587.282" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="70.722,577.562,75.498,587.282" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="75.498,577.562,77.714,587.282" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="77.714,577.562,81.538,587.282" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="81.634,577.562,85.898,587.282" size="9.720">/</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="85.770,577.562,91.098,587.282" size="9.720">S</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="91.018,577.562,94.626,587.282" size="9.720">t</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="94.626,577.562,96.842,587.282" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="96.842,577.562,102.122,587.282" size="9.720">p</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="102.186,577.562,106.962,587.282" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="106.962,577.562,111.882,587.282" size="9.720">n</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="111.882,577.562,117.162,587.282" size="9.720">d</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="117.162,577.562,119.378,587.282" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="119.378,577.562,124.282,587.282" size="9.720">u</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="124.282,577.562,131.818,587.282" size="9.720">m</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="16" bbox="264.330,577.562,349.650,587.282">
+<textline bbox="264.330,577.562,349.650,587.282">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="264.330,577.562,270.898,587.282" size="9.720">G</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="270.978,577.562,275.754,587.282" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="275.874,577.562,279.698,587.282" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="279.698,577.562,284.978,587.282" size="9.720">a</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="284.978,577.562,292.514,587.282" size="9.720">m</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="292.434,577.562,296.042,587.282" size="9.720">t</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="296.042,577.562,299.370,587.282" size="9.720">f</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="299.218,577.562,304.306,587.282" size="9.720">ö</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="304.306,577.562,307.722,587.282" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="307.602,577.562,312.882,587.282" size="9.720">d</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="312.882,577.562,317.658,587.282" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="317.658,577.562,321.074,587.282" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="321.074,577.562,324.898,587.282" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="324.898,577.562,329.802,587.282" size="9.720">u</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="329.802,577.562,337.338,587.282" size="9.720">m</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="337.338,577.562,344.874,587.282" size="9.720">m</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="344.874,577.562,349.650,587.282" size="9.720">e</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="17" bbox="375.586,577.562,429.898,587.282">
+<textline bbox="375.586,577.562,429.898,587.282">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="375.586,577.562,381.266,587.282" size="9.720">B</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="381.266,577.562,386.042,587.282" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="386.162,577.562,389.986,587.282" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="389.986,577.562,394.306,587.282" size="9.720">c</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="394.306,577.562,399.226,587.282" size="9.720">h</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="399.226,577.562,402.642,587.282" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="402.522,577.562,407.298,587.282" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="407.298,577.562,409.514,587.282" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="409.514,577.562,414.794,587.282" size="9.720">b</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="414.794,577.562,419.698,587.282" size="9.720">u</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="419.698,577.562,424.618,587.282" size="9.720">n</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="424.618,577.562,429.898,587.282" size="9.720">g</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="18" bbox="62.354,549.082,173.985,569.562">
+<textline bbox="62.354,560.082,173.985,569.562">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.354,560.082,67.602,569.562" size="9.480">S</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="67.602,560.082,72.594,569.562" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="72.594,560.082,77.418,569.562" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="77.418,560.082,82.650,569.562" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="82.650,560.082,87.266,569.562" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="87.266,560.082,90.482,569.562" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="90.722,560.082,93.826,569.562" size="9.480">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="93.705,560.082,98.697,569.562" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="98.697,560.082,101.913,569.562" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="101.993,560.082,105.665,569.562" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="105.665,560.082,109.905,569.562" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="109.905,560.082,114.729,569.562" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="114.729,560.082,119.537,569.562" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="119.537,560.082,124.361,569.562" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="124.361,560.082,129.593,569.562" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="129.593,560.082,133.265,569.562" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="133.265,560.082,136.369,569.562" size="9.480">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="136.249,560.082,141.241,569.562" size="9.480">ö</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="141.241,560.082,144.457,569.562" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="144.257,560.082,149.489,569.562" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="149.489,560.082,154.105,569.562" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="154.105,560.082,157.321,569.562" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="157.321,560.082,162.129,569.562" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="162.129,560.082,166.953,569.562" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="166.953,560.082,172.185,569.562" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="172.185,560.082,173.985,569.562" size="9.480"> </text>
+<text>
+</text>
+</textline>
+<textline bbox="62.354,549.082,129.602,558.562">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.354,549.082,64.986,558.562" size="9.480">„</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="64.986,549.082,71.858,558.562" size="9.480">H</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="71.858,549.082,76.474,558.562" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="76.474,549.082,79.690,558.562" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="79.690,549.082,83.746,558.562" size="9.480">z</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="83.746,549.082,85.746,558.562" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="85.746,549.082,90.570,558.562" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="90.570,549.082,94.242,558.562" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="94.242,549.082,99.050,558.562" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="99.050,549.082,102.154,558.562" size="9.480">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="102.154,549.082,105.258,558.562" size="9.480">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="105.338,549.082,107.338,558.562" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="107.338,549.082,111.394,558.562" size="9.480">z</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="111.394,549.082,113.394,558.562" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="113.394,549.082,118.010,558.562" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="118.010,549.082,122.834,558.562" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="122.834,549.082,126.890,558.562" size="9.480">z</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="126.970,549.082,129.602,558.562" size="9.480">“</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="19" bbox="62.346,522.154,175.777,542.634">
+<textline bbox="62.346,533.154,175.777,542.634">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.346,533.154,67.594,542.634" size="9.480">S</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="67.594,533.154,72.586,542.634" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="72.586,533.154,77.410,542.634" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="77.410,533.154,82.642,542.634" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="82.642,533.154,87.258,542.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="87.258,533.154,90.474,542.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="90.714,533.154,93.818,542.634" size="9.480">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="93.697,533.154,98.689,542.634" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="98.689,533.154,101.905,542.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="101.985,533.154,105.657,542.634" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="105.657,533.154,109.897,542.634" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="109.897,533.154,114.721,542.634" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="114.721,533.154,119.529,542.634" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="119.529,533.154,124.353,542.634" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="124.353,533.154,129.585,542.634" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="129.585,533.154,133.257,542.634" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="133.257,533.154,136.361,542.634" size="9.480">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="136.241,533.154,141.233,542.634" size="9.480">ö</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="141.233,533.154,144.449,542.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="144.249,533.154,149.481,542.634" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="149.481,533.154,154.097,542.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="154.097,533.154,157.313,542.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="157.313,533.154,162.121,542.634" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="162.121,533.154,166.945,542.634" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="166.945,533.154,172.177,542.634" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="172.177,533.154,173.977,542.634" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="173.977,533.154,175.777,542.634" size="9.480"> </text>
+<text>
+</text>
+</textline>
+<textline bbox="62.346,522.154,158.961,531.634">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.346,522.154,64.978,531.634" size="9.480">„</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="65.378,522.154,71.386,531.634" size="9.480">A</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="71.386,522.154,76.210,531.634" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="76.210,522.154,81.442,531.634" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="81.442,522.154,86.058,531.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="86.058,522.154,91.290,531.634" size="9.480">b</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="91.290,522.154,96.282,531.634" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="96.282,522.154,99.498,531.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="99.297,522.154,103.913,531.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="103.913,522.154,108.737,531.634" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="108.737,522.154,113.353,531.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="113.353,522.154,115.153,531.634" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="115.153,522.154,122.025,531.634" size="9.480">H</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="122.025,522.154,126.641,531.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="126.641,522.154,129.857,531.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="129.857,522.154,133.913,531.634" size="9.480">z</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="133.913,522.154,137.017,531.634" size="9.480">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="136.897,522.154,141.513,531.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="141.513,522.154,146.337,531.634" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="146.337,522.154,148.337,531.634" size="9.480">l</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="148.337,522.154,152.953,531.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="152.953,522.154,156.169,531.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="156.329,522.154,158.961,531.634" size="9.480">“</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="20" bbox="56.693,501.140,239.952,511.125">
+<textline bbox="56.693,501.140,239.952,511.125">
+<text font="HNZWWD+MinionPro-Regular" bbox="56.693,501.140,62.554,511.125" size="9.985">T</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="62.000,501.140,66.170,511.125" size="9.985">a</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="66.239,501.140,71.065,511.125" size="9.985">b</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="70.955,501.140,73.121,511.125" size="9.985">.</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="73.122,501.140,75.278,511.125" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="75.278,501.140,79.838,511.125" size="9.985">9</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="79.674,501.140,82.818,511.125" size="9.985">/</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="82.560,501.140,87.120,511.125" size="9.985">1</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="86.638,501.140,91.198,511.125" size="9.985">4</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="91.263,501.140,93.429,511.125" size="9.985">:</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="93.428,501.140,95.585,511.125" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="95.585,501.140,100.088,511.125" size="9.985">S</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="100.216,501.140,105.061,511.125" size="9.985">o</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="104.998,501.140,110.195,511.125" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="110.150,501.140,115.166,511.125" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="115.202,501.140,119.240,511.125" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="119.259,501.140,122.783,511.125" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="123.043,501.140,125.855,511.125" size="9.985">f</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="125.786,501.140,130.631,511.125" size="9.985">o</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="130.577,501.140,134.102,511.125" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="134.175,501.140,137.662,511.125" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="137.757,501.140,141.776,511.125" size="9.985">c</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="141.849,501.140,146.922,511.125" size="9.985">h</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="146.784,501.140,151.829,511.125" size="9.985">u</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="152.065,501.140,157.262,511.125" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="157.281,501.140,161.727,511.125" size="9.985">g</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="161.746,501.140,165.232,511.125" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="165.269,501.140,168.081,511.125" size="9.985">f</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="168.277,501.140,173.122,511.125" size="9.985">ö</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="173.068,501.140,176.592,511.125" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="176.519,501.140,181.535,511.125" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="181.571,501.140,185.609,511.125" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="185.628,501.140,189.152,511.125" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="189.403,501.140,194.447,511.125" size="9.985">u</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="194.684,501.140,199.880,511.125" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="199.899,501.140,204.345,511.125" size="9.985">g</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="204.345,501.140,206.501,511.125" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="206.501,501.140,211.517,511.125" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="211.554,501.140,215.591,511.125" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="215.610,501.140,219.135,511.125" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="219.134,501.140,221.291,511.125" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="221.291,501.140,228.273,511.125" size="9.985">D</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="228.135,501.140,235.412,511.125" size="9.985">H</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="235.449,501.140,239.952,511.125" size="9.985">S</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="21" bbox="285.522,560.082,331.642,569.562">
+<textline bbox="285.522,560.082,331.642,569.562">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="285.522,560.082,290.482,569.562" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="290.482,560.082,292.802,569.562" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="292.802,560.082,297.762,569.562" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="297.762,560.082,302.722,569.562" size="9.480">6</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="302.722,560.082,307.682,569.562" size="9.480">3</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="307.682,560.082,310.002,569.562" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="310.002,560.082,314.962,569.562" size="9.480">3</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="314.962,560.082,319.922,569.562" size="9.480">6</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="319.922,560.082,324.882,569.562" size="9.480">9</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="324.882,560.082,326.682,569.562" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="326.682,560.082,331.642,569.562" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="22" bbox="375.578,560.082,520.721,569.562">
+<textline bbox="375.578,560.082,520.721,569.562">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="375.578,560.082,380.538,569.562" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="380.538,560.082,385.498,569.562" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="385.498,560.082,387.298,569.562" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="387.298,560.082,392.130,569.562" size="9.480">F</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="391.850,560.082,396.842,569.562" size="9.480">ö</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="396.842,560.082,400.058,569.562" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="399.858,560.082,405.090,569.562" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="405.090,560.082,409.706,569.562" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="409.706,560.082,412.922,569.562" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="412.922,560.082,418.170,569.562" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="418.170,560.082,421.386,569.562" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="421.185,560.082,426.177,569.562" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="426.177,560.082,428.177,569.562" size="9.480">j</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="428.177,560.082,432.793,569.562" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="432.793,560.082,437.185,569.562" size="9.480">k</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="437.265,560.082,440.681,569.562" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="440.681,560.082,445.297,569.562" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="445.297,560.082,447.097,569.562" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="447.097,560.082,450.161,569.562" size="9.480">(</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="450.161,560.082,455.121,569.562" size="9.480">8</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="455.121,560.082,460.081,569.562" size="9.480">4</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="460.081,560.082,461.881,569.562" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="461.881,560.082,467.577,569.562" size="9.480">B</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="467.577,560.082,472.193,569.562" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="472.193,560.082,478.569,569.562" size="9.480">w</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="478.489,560.082,483.105,569.562" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="483.105,560.082,486.321,569.562" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="486.321,560.082,491.553,569.562" size="9.480">b</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="491.553,560.082,496.361,569.562" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="496.361,560.082,501.185,569.562" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="501.185,560.082,506.417,569.562" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="506.417,560.082,511.033,569.562" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="511.033,560.082,515.857,569.562" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="515.857,560.082,518.921,569.562" size="9.480">)</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="518.921,560.082,520.721,569.562" size="9.480"> </text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="23" bbox="292.794,533.154,331.634,542.634">
+<textline bbox="292.794,533.154,331.634,542.634">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="292.794,533.154,297.754,542.634" size="9.480">5</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="297.754,533.154,302.714,542.634" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="302.714,533.154,307.674,542.634" size="9.480">5</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="307.674,533.154,309.994,542.634" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="309.994,533.154,314.954,542.634" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="314.954,533.154,319.914,542.634" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="319.914,533.154,324.874,542.634" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="324.874,533.154,326.674,542.634" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="326.674,533.154,331.634,542.634" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="24" bbox="375.570,533.154,513.953,542.634">
+<textline bbox="375.570,533.154,513.953,542.634">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="375.570,533.154,380.530,542.634" size="9.480">8</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="380.530,533.154,382.330,542.634" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="382.330,533.154,387.162,542.634" size="9.480">F</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="386.882,533.154,391.874,542.634" size="9.480">ö</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="391.874,533.154,395.090,542.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="394.890,533.154,400.122,542.634" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="400.122,533.154,404.738,542.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="404.738,533.154,407.954,542.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="407.954,533.154,413.202,542.634" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="413.202,533.154,416.418,542.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="416.218,533.154,421.210,542.634" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="421.210,533.154,423.210,542.634" size="9.480">j</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="423.210,533.154,427.826,542.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="427.826,533.154,432.218,542.634" size="9.480">k</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="432.298,533.154,435.714,542.634" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="435.714,533.154,440.330,542.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="440.330,533.154,442.130,542.634" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="442.130,533.154,445.194,542.634" size="9.480">(</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="445.194,533.154,450.154,542.634" size="9.480">4</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="450.154,533.154,455.114,542.634" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="455.114,533.154,456.914,542.634" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="456.914,533.154,462.610,542.634" size="9.480">B</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="462.610,533.154,467.226,542.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="467.226,533.154,473.602,542.634" size="9.480">w</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="473.521,533.154,478.137,542.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="478.137,533.154,481.353,542.634" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="481.353,533.154,486.585,542.634" size="9.480">b</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="486.585,533.154,491.393,542.634" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="491.393,533.154,496.217,542.634" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="496.217,533.154,501.449,542.634" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="501.449,533.154,506.065,542.634" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="506.065,533.154,510.889,542.634" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="510.889,533.154,513.953,542.634" size="9.480">)</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="25" bbox="56.693,459.322,405.817,473.542">
+<textline bbox="56.693,459.322,405.817,473.542">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="56.693,459.322,64.133,473.542" size="14.220">9</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="63.064,459.322,66.544,473.542" size="14.220">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="66.208,459.322,73.648,473.542" size="14.220">4</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="73.360,459.322,76.840,473.542" size="14.220">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="76.789,459.322,84.229,473.542" size="14.220">2</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="84.229,459.322,86.929,473.542" size="14.220"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="86.929,459.322,100.129,473.542" size="14.220">W</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="100.097,459.322,103.097,473.542" size="14.220">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="102.989,459.322,108.497,473.542" size="14.220">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="108.533,459.322,114.041,473.542" size="14.220">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="114.017,459.322,120.941,473.542" size="14.220">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="120.881,459.322,128.117,473.542" size="14.220">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="128.001,459.322,133.509,473.542" size="14.220">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="133.479,459.322,139.839,473.542" size="14.220">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="139.671,459.322,146.907,473.542" size="14.220">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="146.847,459.322,154.695,473.542" size="14.220">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="154.647,459.322,159.303,473.542" size="14.220">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="159.734,459.322,164.858,473.542" size="14.220">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="165.092,459.322,170.600,473.542" size="14.220">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="170.480,459.322,178.352,473.542" size="14.220">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="178.292,459.322,183.116,473.542" size="14.220">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="182.882,459.322,189.806,473.542" size="14.220">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="189.702,459.322,192.702,473.542" size="14.220">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="192.595,459.322,198.103,473.542" size="14.220">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="198.079,459.322,205.003,473.542" size="14.220">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="205.002,459.322,207.702,473.542" size="14.220"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="207.702,459.322,214.914,473.542" size="14.220">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="214.788,459.322,222.024,473.542" size="14.220">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="221.964,459.322,229.812,473.542" size="14.220">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="229.812,459.322,232.512,473.542" size="14.220"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="232.512,459.322,239.760,473.542" size="14.220">F</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="239.452,459.322,246.940,473.542" size="14.220">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="246.880,459.322,251.704,473.542" size="14.220">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="251.752,459.322,257.260,473.542" size="14.220">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="257.230,459.322,263.590,473.542" size="14.220">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="263.422,459.322,270.658,473.542" size="14.220">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="270.514,459.322,277.726,473.542" size="14.220">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="277.600,459.322,284.836,473.542" size="14.220">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="284.776,459.322,292.624,473.542" size="14.220">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="292.534,459.322,298.042,473.542" size="14.220">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="297.922,459.322,305.794,473.542" size="14.220">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="305.734,459.322,310.558,473.542" size="14.220">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="310.288,459.322,317.776,473.542" size="14.220">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="317.681,459.322,320.681,473.542" size="14.220">j</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="320.601,459.322,327.525,473.542" size="14.220">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="327.465,459.322,334.053,473.542" size="14.220">k</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="334.269,459.322,339.393,473.542" size="14.220">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="339.231,459.322,346.155,473.542" size="14.220">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="346.155,459.322,348.855,473.542" size="14.220"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="348.855,459.322,356.703,473.542" size="14.220">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="356.662,459.322,363.586,473.542" size="14.220">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="363.526,459.322,368.350,473.542" size="14.220">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="368.350,459.322,371.050,473.542" size="14.220"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="371.050,459.322,381.214,473.542" size="14.220">D</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="380.957,459.322,388.829,473.542" size="14.220">S</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="388.425,459.322,398.733,473.542" size="14.220">H</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="398.569,459.322,405.817,473.542" size="14.220">F</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="26" bbox="300.826,428.987,386.304,438.707">
+<textline bbox="300.826,428.987,386.304,438.707">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="300.826,428.987,306.906,438.707" size="9.720">K</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="306.730,428.987,311.818,438.707" size="9.720">o</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="311.882,428.987,316.970,438.707" size="9.720">o</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="316.970,428.987,322.250,438.707" size="9.720">p</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="322.314,428.987,327.090,438.707" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="327.090,428.987,330.506,438.707" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="330.385,428.987,335.665,438.707" size="9.720">a</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="335.665,428.987,339.273,438.707" size="9.720">t</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="339.273,428.987,341.489,438.707" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="341.489,428.987,346.577,438.707" size="9.720">o</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="346.577,428.987,351.497,438.707" size="9.720">n</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="351.497,428.987,355.321,438.707" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="355.321,428.987,360.601,438.707" size="9.720">p</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="360.665,428.987,365.945,438.707" size="9.720">a</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="365.945,428.987,369.361,438.707" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="369.584,428.987,373.192,438.707" size="9.720">t</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="373.192,428.987,378.112,438.707" size="9.720">n</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="378.112,428.987,382.888,438.707" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="382.888,428.987,386.304,438.707" size="9.720">r</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="27" bbox="465.730,428.987,520.866,438.707">
+<textline bbox="465.730,428.987,520.866,438.707">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="465.730,428.987,470.690,438.707" size="9.720">F</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="470.434,428.987,475.522,438.707" size="9.720">ö</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="475.522,428.987,478.938,438.707" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="478.818,428.987,484.098,438.707" size="9.720">d</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="484.098,428.987,488.874,438.707" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="488.874,428.987,492.290,438.707" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="492.290,428.987,496.114,438.707" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="496.114,428.987,501.018,438.707" size="9.720">u</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="501.018,428.987,508.554,438.707" size="9.720">m</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="508.554,428.987,516.090,438.707" size="9.720">m</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="516.090,428.987,520.866,438.707" size="9.720">e</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="28" bbox="478.690,393.907,512.570,403.387">
+<textline bbox="478.690,393.907,512.570,403.387">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="478.690,393.907,483.650,403.387" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="483.650,393.907,488.610,403.387" size="9.480">5</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="488.610,393.907,490.930,403.387" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="490.930,393.907,495.890,403.387" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="495.890,393.907,500.850,403.387" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="500.850,393.907,505.810,403.387" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="505.810,393.907,507.610,403.387" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="507.610,393.907,512.570,403.387" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="29" bbox="483.650,377.179,512.570,386.659">
+<textline bbox="483.650,377.179,512.570,386.659">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="483.650,377.179,488.610,386.659" size="9.480">5</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="488.610,377.179,490.930,386.659" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="490.930,377.179,495.890,386.659" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="495.890,377.179,500.850,386.659" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="500.850,377.179,505.810,386.659" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="505.810,377.179,507.610,386.659" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="507.610,377.179,512.570,386.659" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="30" bbox="483.650,360.451,512.570,369.931">
+<textline bbox="483.650,360.451,512.570,369.931">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="483.650,360.451,488.610,369.931" size="9.480">3</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="488.610,360.451,490.930,369.931" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="490.930,360.451,495.890,369.931" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="495.890,360.451,500.850,369.931" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="500.850,360.451,505.810,369.931" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="505.810,360.451,507.610,369.931" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="507.610,360.451,512.570,369.931" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="31" bbox="466.450,326.995,512.570,336.475">
+<textline bbox="466.450,326.995,512.570,336.475">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="466.450,326.995,471.410,336.475" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="471.410,326.995,473.730,336.475" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="473.730,326.995,478.690,336.475" size="9.480">8</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="478.690,326.995,483.650,336.475" size="9.480">4</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="483.650,326.995,488.610,336.475" size="9.480">2</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="488.610,326.995,490.930,336.475" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="490.930,326.995,495.890,336.475" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="495.890,326.995,500.850,336.475" size="9.480">9</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="500.850,326.995,505.810,336.475" size="9.480">8</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="505.810,326.995,507.610,336.475" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="507.610,326.995,512.570,336.475" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="32" bbox="478.690,311.139,512.570,320.619">
+<textline bbox="478.690,311.139,512.570,320.619">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="478.690,311.139,483.650,320.619" size="9.480">6</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="483.650,311.139,488.610,320.619" size="9.480">9</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="488.610,311.139,490.930,320.619" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="490.930,311.139,495.890,320.619" size="9.480">8</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="495.890,311.139,500.850,320.619" size="9.480">7</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="500.850,311.139,505.810,320.619" size="9.480">5</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="505.810,311.139,507.610,320.619" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="507.610,311.139,512.570,320.619" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="33" bbox="478.690,282.179,512.570,291.659">
+<textline bbox="478.690,282.179,512.570,291.659">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="478.690,282.179,483.650,291.659" size="9.480">6</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="483.650,282.179,488.610,291.659" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="488.610,282.179,490.930,291.659" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="490.930,282.179,495.890,291.659" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="495.890,282.179,500.850,291.659" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="500.850,282.179,505.810,291.659" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="505.810,282.179,507.610,291.659" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="507.610,282.179,512.570,291.659" size="9.480">€</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="34" bbox="62.362,428.987,131.818,438.707">
+<textline bbox="62.362,428.987,131.818,438.707">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="62.362,428.987,67.506,438.707" size="9.720">P</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="67.426,428.987,70.842,438.707" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="70.722,428.987,75.498,438.707" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="75.498,428.987,77.714,438.707" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="77.714,428.987,81.538,438.707" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="81.634,428.987,85.898,438.707" size="9.720">/</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="85.770,428.987,91.098,438.707" size="9.720">S</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="91.018,428.987,94.626,438.707" size="9.720">t</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="94.626,428.987,96.842,438.707" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="96.842,428.987,102.122,438.707" size="9.720">p</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="102.186,428.987,106.962,438.707" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="106.962,428.987,111.882,438.707" size="9.720">n</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="111.882,428.987,117.162,438.707" size="9.720">d</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="117.162,428.987,119.378,438.707" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="119.378,428.987,124.282,438.707" size="9.720">u</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="124.282,428.987,131.818,438.707" size="9.720">m</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="35" bbox="62.362,410.643,147.165,420.363">
+<textline bbox="62.362,410.643,147.165,420.363">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="62.362,410.643,71.282,420.363" size="9.720">W</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="71.426,410.643,73.642,420.363" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="73.817,410.643,77.641,420.363" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="77.822,410.643,81.646,420.363" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="81.790,410.643,86.566,420.363" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="86.715,410.643,91.635,420.363" size="9.720">n</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="91.807,410.643,95.631,420.363" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="95.775,410.643,100.095,420.363" size="9.720">c</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="100.213,410.643,105.133,420.363" size="9.720">h</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="105.277,410.643,110.557,420.363" size="9.720">a</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="110.685,410.643,114.013,420.363" size="9.720">f</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="114.353,410.643,117.961,420.363" size="9.720">t</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="118.220,410.643,122.044,420.363" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="122.205,410.643,127.485,420.363" size="9.720">p</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="127.629,410.643,131.045,420.363" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="131.121,410.643,135.897,420.363" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="136.031,410.643,138.247,420.363" size="9.720">i</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="138.421,410.643,142.245,420.363" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="142.389,410.643,147.165,420.363" size="9.720">e</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="36" bbox="62.362,393.907,227.185,403.387">
+<textline bbox="62.362,393.907,227.185,403.387">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.362,393.907,68.370,403.387" size="9.480">A</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="68.370,393.907,73.178,403.387" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="73.178,393.907,78.410,403.387" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="78.410,393.907,83.218,403.387" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="83.218,393.907,86.890,403.387" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="87.010,393.907,90.426,403.387" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="90.426,393.907,92.226,403.387" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="92.226,393.907,101.026,403.387" size="9.480">W</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="101.026,393.907,103.026,403.387" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="103.026,393.907,105.026,403.387" size="9.480">l</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="105.026,393.907,109.850,403.387" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="109.850,393.907,114.466,403.387" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="114.466,393.907,116.466,403.387" size="9.480">l</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="116.466,393.907,123.954,403.387" size="9.480">m</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="123.954,393.907,125.754,403.387" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="125.754,393.907,130.562,403.387" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="130.562,393.907,135.386,403.387" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="135.386,393.907,140.618,403.387" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="140.618,393.907,142.418,403.387" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="142.418,393.907,147.242,403.387" size="9.480">L</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="147.242,393.907,149.242,403.387" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="149.242,393.907,153.858,403.387" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="153.977,393.907,157.649,403.387" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="157.649,393.907,162.265,403.387" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="162.265,393.907,164.265,403.387" size="9.480">l</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="164.265,393.907,169.257,403.387" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="169.257,393.907,172.673,403.387" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="172.673,393.907,176.089,403.387" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="176.089,393.907,180.705,403.387" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="180.705,393.907,182.505,403.387" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="182.505,393.907,188.201,403.387" size="9.480">B</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="188.201,393.907,192.817,403.387" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="192.937,393.907,197.177,403.387" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="197.177,393.907,202.001,403.387" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="202.001,393.907,205.417,403.387" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="205.337,393.907,208.865,403.387" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="208.865,393.907,213.961,403.387" size="9.480">P</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="213.881,393.907,217.097,403.387" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="216.897,393.907,221.513,403.387" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="221.513,393.907,223.513,403.387" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="223.513,393.907,227.185,403.387" size="9.480">s</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="37" bbox="62.362,377.179,243.911,386.659">
+<textline bbox="62.362,377.179,243.911,386.659">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.362,377.179,71.162,386.659" size="9.480">W</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="71.162,377.179,73.162,386.659" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="73.162,377.179,76.834,386.659" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="76.914,377.179,80.586,386.659" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="80.586,377.179,85.202,386.659" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="85.202,377.179,90.026,386.659" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="90.026,377.179,93.698,386.659" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="93.698,377.179,97.938,386.659" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="97.938,377.179,102.762,386.659" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="102.762,377.179,107.994,386.659" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="107.994,377.179,111.098,386.659" size="9.480">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="111.177,377.179,114.593,386.659" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="114.793,377.179,118.465,386.659" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="118.465,377.179,123.713,386.659" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="123.713,377.179,126.929,386.659" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="126.729,377.179,131.345,386.659" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="131.345,377.179,133.345,386.659" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="133.345,377.179,137.017,386.659" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="137.017,377.179,138.817,386.659" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="138.817,377.179,144.049,386.659" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="144.049,377.179,148.665,386.659" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="148.665,377.179,151.881,386.659" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="151.881,377.179,153.681,386.659" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="153.681,377.179,160.297,386.659" size="9.480">G</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="160.297,377.179,164.913,386.659" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="164.913,377.179,168.129,386.659" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="168.368,377.179,171.784,386.659" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="171.784,377.179,175.000,386.659" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="175.000,377.179,179.808,386.659" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="179.808,377.179,185.040,386.659" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="185.040,377.179,188.568,386.659" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="188.408,377.179,193.656,386.659" size="9.480">S</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="193.656,377.179,198.904,386.659" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="198.904,377.179,200.904,386.659" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="200.904,377.179,204.320,386.659" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="204.440,377.179,208.496,386.659" size="9.480">z</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="208.496,377.179,212.024,386.659" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="211.864,377.179,217.112,386.659" size="9.480">S</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="217.032,377.179,220.448,386.659" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="220.448,377.179,222.448,386.659" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="222.448,377.179,225.552,386.659" size="9.480">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="225.631,377.179,229.047,386.659" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="229.047,377.179,233.855,386.659" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="233.855,377.179,238.679,386.659" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="238.679,377.179,243.911,386.659" size="9.480">g</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="38" bbox="62.362,360.451,248.481,369.931">
+<textline bbox="62.362,360.451,248.481,369.931">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.362,360.451,68.370,369.931" size="9.480">A</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="68.370,360.451,73.602,369.931" size="9.480">b</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="73.602,360.451,77.274,369.931" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="77.394,360.451,80.810,369.931" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="80.810,360.451,84.026,369.931" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="83.826,360.451,89.058,369.931" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="89.058,360.451,93.298,369.931" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="93.298,360.451,96.714,369.931" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="96.634,360.451,100.162,369.931" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="100.162,360.451,105.258,369.931" size="9.480">P</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="105.177,360.451,108.393,369.931" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="108.193,360.451,112.809,369.931" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="112.809,360.451,114.809,369.931" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="114.809,360.451,118.481,369.931" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="118.481,360.451,120.281,369.931" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="120.281,360.451,125.513,369.931" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="125.513,360.451,130.129,369.931" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="130.129,360.451,133.345,369.931" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="133.345,360.451,135.145,369.931" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="135.145,360.451,140.393,369.931" size="9.480">S</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="140.393,360.451,145.009,369.931" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="145.129,360.451,150.361,369.931" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="150.361,360.451,155.185,369.931" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="155.185,360.451,157.185,369.931" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="157.185,360.451,160.601,369.931" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="160.721,360.451,164.777,369.931" size="9.480">z</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="164.777,360.451,168.305,369.931" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="168.305,360.451,174.313,369.931" size="9.480">A</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="174.313,360.451,178.553,369.931" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="178.553,360.451,182.945,369.931" size="9.480">k</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="182.865,360.451,187.481,369.931" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="187.481,360.451,190.697,369.931" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="190.697,360.451,198.185,369.931" size="9.480">m</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="198.185,360.451,203.417,369.931" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="203.417,360.451,208.241,369.931" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="208.241,360.451,213.065,369.931" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="213.065,360.451,216.593,369.931" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="216.433,360.451,221.681,369.931" size="9.480">S</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="221.601,360.451,225.017,369.931" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="225.017,360.451,227.017,369.931" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="227.017,360.451,230.121,369.931" size="9.480">f</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="230.201,360.451,233.617,369.931" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="233.617,360.451,238.425,369.931" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="238.425,360.451,243.249,369.931" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="243.249,360.451,248.481,369.931" size="9.480">g</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="39" bbox="62.362,343.731,143.953,353.451">
+<textline bbox="62.362,343.731,143.953,353.451">
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="62.362,343.731,67.322,353.451" size="9.720">F</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="67.288,343.731,72.376,353.451" size="9.720">o</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="72.510,343.731,75.926,353.451" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="76.096,343.731,79.920,353.451" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="80.063,343.731,84.383,353.451" size="9.720">c</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="84.503,343.731,89.423,353.451" size="9.720">h</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="89.537,343.731,94.441,353.451" size="9.720">u</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="94.561,343.731,99.481,353.451" size="9.720">n</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="99.627,343.731,104.907,353.451" size="9.720">g</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="105.095,343.731,108.919,353.451" size="9.720">s</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="109.080,343.731,114.360,353.451" size="9.720">p</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="114.507,343.731,117.923,353.451" size="9.720">r</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="117.987,343.731,123.075,353.451" size="9.720">o</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="123.195,343.731,125.411,353.451" size="9.720">j</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="125.545,343.731,130.321,353.451" size="9.720">e</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="130.471,343.731,135.183,353.451" size="9.720">k</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="135.486,343.731,139.094,353.451" size="9.720">t</text>
+<text font="BBZEEX+ObjektivMk2-Medium" bbox="139.177,343.731,143.953,353.451" size="9.720">e</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="40" bbox="62.362,326.995,150.569,336.475">
+<textline bbox="62.362,326.995,150.569,336.475">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.362,326.995,67.322,336.475" size="9.480">3</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="67.322,326.995,72.282,336.475" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="72.282,326.995,74.082,336.475" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="74.082,326.995,78.914,336.475" size="9.480">F</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="78.634,326.995,83.626,336.475" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="83.626,326.995,86.842,336.475" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="86.922,326.995,90.594,336.475" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="90.594,326.995,94.834,336.475" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="94.834,326.995,99.658,336.475" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="99.658,326.995,104.466,336.475" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="104.466,326.995,109.290,336.475" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="109.290,326.995,114.522,336.475" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="114.522,326.995,118.194,336.475" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="118.194,326.995,123.442,336.475" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="123.442,326.995,126.658,336.475" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="126.457,326.995,131.449,336.475" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="131.449,326.995,133.449,336.475" size="9.480">j</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="133.449,326.995,138.065,336.475" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="138.065,326.995,142.457,336.475" size="9.480">k</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="142.537,326.995,145.953,336.475" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="145.953,326.995,150.569,336.475" size="9.480">e</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="41" bbox="62.362,300.139,203.625,320.619">
+<textline bbox="62.362,311.139,203.625,320.619">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.362,311.139,67.594,320.619" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="67.594,311.139,72.826,320.619" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="72.826,311.139,77.050,320.619" size="9.480">v</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="76.930,311.139,81.922,320.619" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="81.922,311.139,86.746,320.619" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="86.746,311.139,88.546,320.619" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="88.546,311.139,93.506,320.619" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="93.506,311.139,95.306,320.619" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="95.306,311.139,100.138,320.619" size="9.480">F</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="99.857,311.139,104.849,320.619" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="104.849,311.139,108.065,320.619" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="108.145,311.139,111.817,320.619" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="111.817,311.139,116.057,320.619" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="116.057,311.139,120.881,320.619" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="120.881,311.139,125.689,320.619" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="125.689,311.139,130.513,320.619" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="130.513,311.139,135.745,320.619" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="135.745,311.139,139.417,320.619" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="139.417,311.139,144.665,320.619" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="144.665,311.139,147.881,320.619" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="147.681,311.139,152.673,320.619" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="152.673,311.139,154.673,320.619" size="9.480">j</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="154.673,311.139,159.289,320.619" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="159.289,311.139,163.681,320.619" size="9.480">k</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="163.761,311.139,167.177,320.619" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="167.177,311.139,168.977,320.619" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="168.977,311.139,174.209,320.619" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="174.209,311.139,179.017,320.619" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="179.017,311.139,182.689,320.619" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="182.689,311.139,184.489,320.619" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="184.489,311.139,189.721,320.619" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="189.721,311.139,194.337,320.619" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="194.337,311.139,201.825,320.619" size="9.480">m</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="201.825,311.139,203.625,320.619" size="9.480"> </text>
+<text>
+</text>
+</textline>
+<textline bbox="62.362,300.139,151.713,309.619">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.362,300.139,70.666,309.619" size="9.480">M</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="70.666,300.139,75.898,309.619" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="75.898,300.139,79.570,309.619" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="79.570,300.139,83.810,309.619" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="83.810,300.139,88.634,309.619" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="88.634,300.139,92.162,309.619" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="92.082,300.139,100.386,309.619" size="9.480">M</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="100.386,300.139,105.378,309.619" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="105.378,300.139,110.610,309.619" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="110.610,300.139,113.826,309.619" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="113.626,300.139,118.618,309.619" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="118.538,300.139,124.914,309.619" size="9.480">w</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="124.914,300.139,128.442,309.619" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="128.442,300.139,133.274,309.619" size="9.480">F</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="132.993,300.139,137.985,309.619" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="137.985,300.139,142.809,309.619" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="142.809,300.139,148.041,309.619" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="148.041,300.139,151.713,309.619" size="9.480">s</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="42" bbox="300.826,393.907,304.826,403.387">
+<textline bbox="300.826,393.907,304.826,403.387">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="300.826,393.907,304.826,403.387" size="9.480">–</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="43" bbox="300.826,377.179,320.266,386.659">
+<textline bbox="300.826,377.179,320.266,386.659">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="300.826,377.179,307.602,386.659" size="9.480">D</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="307.682,377.179,314.298,386.659" size="9.480">G</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="314.298,377.179,320.266,386.659" size="9.480">K</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="44" bbox="300.826,360.451,320.266,369.931">
+<textline bbox="300.826,360.451,320.266,369.931">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="300.826,360.451,307.602,369.931" size="9.480">D</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="307.682,360.451,314.298,369.931" size="9.480">G</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="314.298,360.451,320.266,369.931" size="9.480">K</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="45" bbox="300.826,326.995,304.826,336.475">
+<textline bbox="300.826,326.995,304.826,336.475">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="300.826,326.995,304.826,336.475" size="9.480">–</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="46" bbox="300.826,311.139,304.826,320.619">
+<textline bbox="300.826,311.139,304.826,320.619">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="300.826,311.139,304.826,320.619" size="9.480">–</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="47" bbox="62.362,282.179,178.489,291.659">
+<textline bbox="62.362,282.179,178.489,291.659">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="62.362,282.179,69.138,291.659" size="9.480">D</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="69.138,282.179,72.354,291.659" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="71.394,282.179,73.714,291.659" size="9.480">.</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="73.714,282.179,75.514,291.659" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="75.514,282.179,81.090,291.659" size="9.480">R</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="80.930,282.179,85.738,291.659" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="85.738,282.179,89.410,291.659" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="89.410,282.179,93.650,291.659" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="93.650,282.179,98.474,291.659" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="98.474,282.179,103.090,291.659" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="103.090,282.179,106.618,291.659" size="9.480">-</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="106.618,282.179,111.450,291.659" size="9.480">F</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="111.169,282.179,116.161,291.659" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="116.161,282.179,119.377,291.659" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="119.457,282.179,123.129,291.659" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="123.129,282.179,127.369,291.659" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="127.369,282.179,132.193,291.659" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="132.193,282.179,137.001,291.659" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="137.001,282.179,141.825,291.659" size="9.480">n</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="141.825,282.179,147.057,291.659" size="9.480">g</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="147.057,282.179,150.729,291.659" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="150.729,282.179,155.977,291.659" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="155.977,282.179,159.193,291.659" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="158.993,282.179,163.985,291.659" size="9.480">o</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="163.985,282.179,165.985,291.659" size="9.480">j</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="165.985,282.179,170.601,291.659" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="170.601,282.179,174.993,291.659" size="9.480">k</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="175.073,282.179,178.489,291.659" size="9.480">t</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="48" bbox="300.826,282.179,333.162,291.659">
+<textline bbox="300.826,282.179,333.162,291.659">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="300.826,282.179,307.602,291.659" size="9.480">D</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="307.682,282.179,314.298,291.659" size="9.480">G</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="314.298,282.179,319.674,291.659" size="9.480">T</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="319.674,282.179,326.546,291.659" size="9.480">H</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="326.546,282.179,333.162,291.659" size="9.480">G</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="49" bbox="56.693,261.267,373.403,271.251">
+<textline bbox="56.693,261.267,373.403,271.251">
+<text font="HNZWWD+MinionPro-Regular" bbox="56.693,261.267,62.554,271.251" size="9.985">T</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="62.000,261.267,66.170,271.251" size="9.985">a</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="66.239,261.267,71.065,271.251" size="9.985">b</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="70.955,261.267,73.121,271.251" size="9.985">.</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="73.121,261.267,75.278,271.251" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="75.278,261.267,79.838,271.251" size="9.985">9</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="79.673,261.267,82.818,271.251" size="9.985">/</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="82.559,261.267,87.119,271.251" size="9.985">1</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="86.933,261.267,91.493,271.251" size="9.985">5</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="91.468,261.267,93.634,271.251" size="9.985">:</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="93.634,261.267,95.790,271.251" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="95.790,261.267,105.015,271.251" size="9.985">W</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="105.020,261.267,107.566,271.251" size="9.985">i</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="107.675,261.267,111.162,271.251" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="111.282,261.267,114.768,271.251" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="114.869,261.267,118.906,271.251" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="118.924,261.267,124.121,271.251" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="124.202,261.267,127.689,271.251" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="127.785,261.267,131.803,271.251" size="9.985">c</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="131.875,261.267,136.948,271.251" size="9.985">h</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="137.004,261.267,141.174,271.251" size="9.985">a</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="141.466,261.267,146.995,271.251" size="9.985">ft</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="147.209,261.267,150.696,271.251" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="150.755,261.267,155.733,271.251" size="9.985">p</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="155.652,261.267,159.176,271.251" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="159.139,261.267,163.177,271.251" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="163.209,261.267,165.755,271.251" size="9.985">i</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="165.864,261.267,169.351,271.251" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="169.452,261.267,173.489,271.251" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="173.489,261.267,175.646,271.251" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="175.646,261.267,180.662,271.251" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="180.697,261.267,184.734,271.251" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="184.752,261.267,188.277,271.251" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="188.277,261.267,190.433,271.251" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="190.433,261.267,197.416,271.251" size="9.985">D</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="197.439,261.267,201.942,271.251" size="9.985">S</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="201.907,261.267,209.184,271.251" size="9.985">H</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="209.330,261.267,214.356,271.251" size="9.985">F</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="213.974,261.267,216.140,271.251" size="9.985">,</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="216.140,261.267,218.296,271.251" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="218.296,261.267,221.783,271.251" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="221.880,261.267,226.725,271.251" size="9.985">o</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="226.671,261.267,230.195,271.251" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="230.500,261.267,233.398,271.251" size="9.985">t</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="233.643,261.267,236.189,271.251" size="9.985">i</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="236.177,261.267,240.214,271.251" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="240.232,261.267,243.757,271.251" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="244.062,261.267,246.959,271.251" size="9.985">t</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="246.959,261.267,249.116,271.251" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="249.116,261.267,254.312,271.251" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="254.354,261.267,258.524,271.251" size="9.985">a</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="258.565,261.267,262.584,271.251" size="9.985">c</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="262.657,261.267,267.730,271.251" size="9.985">h</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="267.730,261.267,269.887,271.251" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="269.887,261.267,274.912,271.251" size="9.985">F</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="274.854,261.267,279.699,271.251" size="9.985">ö</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="279.645,261.267,283.169,271.251" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="283.096,261.267,288.112,271.251" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="288.148,261.267,292.186,271.251" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="292.204,261.267,295.728,271.251" size="9.985">r</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="295.801,261.267,299.288,271.251" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="299.314,261.267,304.359,271.251" size="9.985">u</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="304.605,261.267,312.386,271.251" size="9.985">m</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="312.595,261.267,320.375,271.251" size="9.985">m</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="320.349,261.267,324.387,271.251" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="324.387,261.267,326.543,271.251" size="9.985"> </text>
+<text font="HNZWWD+MinionPro-Regular" bbox="326.543,261.267,329.830,271.251" size="9.985">(</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="329.353,261.267,333.524,271.251" size="9.985">a</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="333.592,261.267,338.418,271.251" size="9.985">b</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="338.470,261.267,341.957,271.251" size="9.985">s</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="342.039,261.267,344.936,271.251" size="9.985">t</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="344.972,261.267,349.010,271.251" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="349.042,261.267,351.588,271.251" size="9.985">i</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="351.633,261.267,356.079,271.251" size="9.985">g</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="356.033,261.267,360.071,271.251" size="9.985">e</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="360.089,261.267,365.285,271.251" size="9.985">n</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="365.240,261.267,370.256,271.251" size="9.985">d</text>
+<text font="HNZWWD+MinionPro-Regular" bbox="370.116,261.267,373.403,271.251" size="9.985">)</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="50" bbox="53.433,18.669,232.348,28.149">
+<textline bbox="53.433,18.669,232.348,28.149">
+<text font="NMRQJG+ObjektivMk2-Light" bbox="53.433,18.669,55.233,28.149" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="55.233,18.669,57.033,28.149" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="57.033,18.669,61.993,28.149" size="9.480">1</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="61.554,18.669,66.514,28.149" size="9.480">5</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="66.539,18.669,71.499,28.149" size="9.480">6</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="71.499,18.669,73.299,28.149" size="9.480"> </text>
+<text> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="75.497,18.669,77.665,28.149" size="9.480">|</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="77.665,18.669,79.465,28.149" size="9.480"> </text>
+<text> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="81.665,18.669,88.441,28.149" size="9.480">D</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="88.598,18.669,93.214,28.149" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="93.308,18.669,98.116,28.149" size="9.480">u</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="98.296,18.669,101.712,28.149" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="102.016,18.669,105.688,28.149" size="9.480">s</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="105.828,18.669,110.068,28.149" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="110.123,18.669,114.947,28.149" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="115.072,18.669,119.688,28.149" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="119.807,18.669,123.023,28.149" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="123.023,18.669,124.823,28.149" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="124.823,18.669,131.695,28.149" size="9.480">H</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="131.822,18.669,136.438,28.149" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="136.557,18.669,139.773,28.149" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="139.996,18.669,144.052,28.149" size="9.480">z</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="144.064,18.669,149.296,28.149" size="9.480">b</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="149.471,18.669,154.087,28.149" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="154.207,18.669,157.423,28.149" size="9.480">r</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="157.533,18.669,159.533,28.149" size="9.480">i</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="159.642,18.669,163.882,28.149" size="9.480">c</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="163.937,18.669,168.761,28.149" size="9.480">h</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="168.852,18.669,172.268,28.149" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="172.268,18.669,174.068,28.149" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="174.068,18.669,178.068,28.149" size="9.480">–</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="178.068,18.669,179.868,28.149" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="179.868,18.669,186.668,28.149" size="9.480">U</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="186.719,18.669,191.967,28.149" size="9.480">p</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="192.124,18.669,197.356,28.149" size="9.480">d</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="197.479,18.669,202.711,28.149" size="9.480">a</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="202.892,18.669,206.308,28.149" size="9.480">t</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="206.365,18.669,210.981,28.149" size="9.480">e</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="210.981,18.669,212.781,28.149" size="9.480"> </text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="212.781,18.669,217.741,28.149" size="9.480">2</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="217.715,18.669,222.675,28.149" size="9.480">0</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="222.581,18.669,227.541,28.149" size="9.480">2</text>
+<text font="NMRQJG+ObjektivMk2-Light" bbox="227.388,18.669,232.348,28.149" size="9.480">6</text>
+<text>
+</text>
+</textline>
+</textbox>
+<rect linewidth="0" bbox="0.000,20.700,53.433,26.369" />
+<curve linewidth="0" bbox="56.693,424.275,557.926,444.118" pts="56.693,444.118,296.575,444.118,296.575,424.275,56.693,424.275,296.575,444.118,426.969,444.118,426.969,424.275,296.575,424.275,426.969,444.118,557.926,444.118,557.926,424.275,426.969,424.275"/>
+<curve linewidth="0" bbox="56.693,340.654,557.925,424.276" pts="56.693,424.276,557.925,424.276,557.925,407.552,56.693,407.552,56.693,357.378,557.925,357.378,557.925,340.654,56.693,340.654"/>
+<curve linewidth="0" bbox="56.693,279.119,296.575,407.551" pts="56.693,407.551,296.575,407.551,296.575,390.827,56.693,390.827,56.693,390.827,296.575,390.827,296.575,374.103,56.693,374.103,56.693,374.102,296.575,374.102,296.575,357.378,56.693,357.378,56.693,340.654,296.575,340.654,296.575,323.930,56.693,323.930,56.693,323.929,296.575,323.929,296.575,295.842,56.693,295.842,56.693,295.843,296.575,295.843,296.575,279.119,56.693,279.119"/>
+<rect linewidth="0" bbox="56.693,262.110,557.925,279.118" />
+<line linewidth="2" bbox="56.693,424.276,296.575,424.276" />
+<line linewidth="2" bbox="296.575,424.276,426.969,424.276" />
+<line linewidth="2" bbox="426.968,424.276,557.925,424.276" />
+<line linewidth="2" bbox="56.693,407.551,296.575,407.551" />
+<line linewidth="2" bbox="296.575,407.551,426.969,407.551" />
+<line linewidth="2" bbox="296.575,390.952,296.575,407.426" />
+<line linewidth="2" bbox="426.968,407.551,557.925,407.551" />
+<line linewidth="2" bbox="426.968,390.952,426.968,407.426" />
+<line linewidth="2" bbox="56.693,390.827,296.575,390.827" />
+<line linewidth="2" bbox="296.575,390.827,426.969,390.827" />
+<line linewidth="2" bbox="296.575,374.227,296.575,390.702" />
+<line linewidth="2" bbox="426.968,390.827,557.925,390.827" />
+<line linewidth="2" bbox="426.968,374.227,426.968,390.702" />
+<line linewidth="2" bbox="56.693,374.102,296.575,374.102" />
+<line linewidth="2" bbox="296.575,374.102,426.969,374.102" />
+<line linewidth="2" bbox="296.575,357.503,296.575,373.977" />
+<line linewidth="2" bbox="426.968,374.102,557.925,374.102" />
+<line linewidth="2" bbox="426.968,357.503,426.968,373.977" />
+<line linewidth="2" bbox="56.693,357.378,296.575,357.378" />
+<line linewidth="2" bbox="296.575,357.378,426.969,357.378" />
+<line linewidth="2" bbox="426.968,357.378,557.925,357.378" />
+<line linewidth="2" bbox="56.693,340.654,296.575,340.654" />
+<line linewidth="2" bbox="296.575,340.654,426.969,340.654" />
+<line linewidth="2" bbox="296.575,324.054,296.575,340.528" />
+<line linewidth="2" bbox="426.968,340.654,557.925,340.654" />
+<line linewidth="2" bbox="426.968,324.054,426.968,340.528" />
+<line linewidth="2" bbox="56.693,323.929,296.575,323.929" />
+<line linewidth="2" bbox="296.575,323.929,426.969,323.929" />
+<line linewidth="2" bbox="296.575,295.968,296.575,323.805" />
+<line linewidth="2" bbox="426.968,323.929,557.925,323.929" />
+<line linewidth="2" bbox="426.968,295.968,426.968,323.805" />
+<line linewidth="2" bbox="56.693,295.843,296.575,295.843" />
+<line linewidth="2" bbox="296.575,295.843,426.969,295.843" />
+<line linewidth="2" bbox="296.575,279.243,296.575,295.717" />
+<line linewidth="2" bbox="426.968,295.843,557.925,295.843" />
+<line linewidth="2" bbox="426.968,279.243,426.968,295.717" />
+<line linewidth="2" bbox="56.693,279.118,296.575,279.118" />
+<line linewidth="2" bbox="296.575,279.118,426.969,279.118" />
+<line linewidth="2" bbox="426.968,279.118,557.925,279.118" />
+<line linewidth="2" bbox="296.575,424.401,296.575,444.119" />
+<line linewidth="2" bbox="426.968,424.401,426.968,444.119" />
+<curve linewidth="2" bbox="56.693,572.850,557.926,592.693" pts="56.693,592.693,240.945,592.693,240.945,572.850,56.693,572.850,240.945,592.693,371.339,592.693,371.339,572.850,240.945,572.850,371.339,592.693,557.926,592.693,557.926,572.850,371.339,572.850"/>
+<curve linewidth="2" bbox="56.693,518.992,240.945,572.850" pts="56.693,572.850,240.945,572.850,240.945,545.921,56.693,545.921,56.693,545.921,240.945,545.921,240.945,518.992,56.693,518.992"/>
+<rect linewidth="2" bbox="56.693,501.984,557.925,518.992" />
+<line linewidth="2" bbox="56.693,572.850,240.945,572.850" />
+<line linewidth="2" bbox="240.945,572.850,371.339,572.850" />
+<line linewidth="2" bbox="240.945,546.046,240.945,572.725" />
+<line linewidth="2" bbox="371.339,572.850,557.926,572.850" />
+<line linewidth="2" bbox="371.339,546.046,371.339,572.725" />
+<line linewidth="2" bbox="56.693,545.921,240.945,545.921" />
+<line linewidth="2" bbox="240.945,545.921,371.339,545.921" />
+<line linewidth="2" bbox="240.945,519.117,240.945,545.796" />
+<line linewidth="2" bbox="371.339,545.921,557.926,545.921" />
+<line linewidth="2" bbox="371.339,519.117,371.339,545.796" />
+<line linewidth="2" bbox="56.693,518.992,240.945,518.992" />
+<line linewidth="2" bbox="240.945,518.992,371.339,518.992" />
+<line linewidth="2" bbox="371.339,518.992,557.926,518.992" />
+<line linewidth="2" bbox="240.945,572.975,240.945,592.693" />
+<line linewidth="2" bbox="371.339,572.975,371.339,592.693" />
+<line linewidth="5" bbox="56.693,620.502,558.425,620.502" />
+<curve linewidth="5" bbox="56.693,713.196,557.926,733.039" pts="56.693,733.039,240.945,733.039,240.945,713.196,56.693,713.196,240.945,733.039,371.339,733.039,371.339,713.196,240.945,713.196,371.339,733.039,557.926,733.039,557.926,713.196,371.339,713.196"/>
+<curve linewidth="5" bbox="56.693,663.024,240.945,713.197" pts="56.693,713.197,240.945,713.197,240.945,696.473,56.693,696.473,56.693,696.472,240.945,696.472,240.945,679.748,56.693,679.748,56.693,679.748,240.945,679.748,240.945,663.024,56.693,663.024"/>
+<rect linewidth="5" bbox="56.693,646.016,557.925,663.024" />
+<line linewidth="2" bbox="56.693,713.197,240.945,713.197" />
+<line linewidth="2" bbox="240.945,713.197,371.339,713.197" />
+<line linewidth="2" bbox="240.945,696.598,240.945,713.071" />
+<line linewidth="2" bbox="371.339,713.197,557.926,713.197" />
+<line linewidth="2" bbox="371.339,696.598,371.339,713.071" />
+<line linewidth="2" bbox="56.693,696.473,240.945,696.473" />
+<line linewidth="2" bbox="240.945,696.473,371.339,696.473" />
+<line linewidth="2" bbox="240.945,679.873,240.945,696.347" />
+<line linewidth="2" bbox="371.339,696.473,557.926,696.473" />
+<line linewidth="2" bbox="371.339,679.873,371.339,696.347" />
+<line linewidth="2" bbox="56.693,679.748,240.945,679.748" />
+<line linewidth="2" bbox="240.945,679.748,371.339,679.748" />
+<line linewidth="2" bbox="240.945,663.149,240.945,679.623" />
+<line linewidth="2" bbox="371.339,679.748,557.926,679.748" />
+<line linewidth="2" bbox="371.339,663.149,371.339,679.623" />
+<line linewidth="2" bbox="56.693,663.024,240.945,663.024" />
+<line linewidth="2" bbox="240.945,663.024,371.339,663.024" />
+<line linewidth="2" bbox="371.339,663.024,557.926,663.024" />
+<line linewidth="2" bbox="240.945,713.322,240.945,733.040" />
+<line linewidth="2" bbox="371.339,713.322,371.339,733.040" />
+<line linewidth="5" bbox="56.693,760.849,558.425,760.849" />
+<layout>
+<textgroup bbox="53.433,18.669,523.130,753.119">
+<textgroup bbox="56.693,282.179,523.130,753.119">
+<textgroup bbox="56.693,428.987,523.130,753.119">
+<textgroup bbox="56.693,459.322,523.130,753.119">
+<textgroup bbox="56.693,645.172,523.130,753.119">
+<textgroup bbox="56.693,666.101,523.130,753.119">
+<textgroup bbox="56.693,666.101,204.060,753.119">
+<textbox id="0" bbox="56.693,740.507,204.060,753.119" />
+<textgroup bbox="62.338,666.101,196.386,727.629">
+<textgroup bbox="62.346,682.829,164.306,727.629">
+<textbox id="1" bbox="62.362,717.909,131.818,727.629" />
+<textgroup bbox="62.346,682.829,164.306,709.037">
+<textbox id="2" bbox="62.354,699.557,155.913,709.037" />
+<textbox id="3" bbox="62.346,682.829,164.306,692.309" />
+</textgroup>
+</textgroup>
+<textbox id="4" bbox="62.338,666.101,196.386,675.581" />
+</textgroup>
+</textgroup>
+<textgroup bbox="264.330,666.101,523.130,727.629">
+<textgroup bbox="264.330,717.909,429.898,727.629">
+<textbox id="5" bbox="264.330,717.909,349.650,727.629" />
+<textbox id="6" bbox="375.586,717.909,429.898,727.629" />
+</textgroup>
+<textgroup bbox="285.522,666.101,523.130,709.037">
+<textgroup bbox="285.522,699.557,487.817,709.037">
+<textbox id="7" bbox="285.522,699.557,331.642,709.037" />
+<textbox id="8" bbox="375.578,699.557,487.817,709.037" />
+</textgroup>
+<textgroup bbox="292.787,666.101,523.130,692.309">
+<textgroup bbox="292.787,666.101,331.634,692.309">
+<textbox id="9" bbox="292.794,682.829,331.634,692.309" />
+<textbox id="10" bbox="292.787,666.101,331.627,675.581" />
+</textgroup>
+<textgroup bbox="375.562,666.101,523.130,692.309">
+<textbox id="11" bbox="375.570,682.829,450.530,692.309" />
+<textbox id="12" bbox="375.562,666.101,523.130,675.581" />
+</textgroup>
+</textgroup>
+</textgroup>
+</textgroup>
+</textgroup>
+<textbox id="13" bbox="56.693,645.172,409.899,655.156" />
+</textgroup>
+<textgroup bbox="56.693,459.322,520.721,612.773">
+<textgroup bbox="56.693,501.140,520.721,612.773">
+<textgroup bbox="56.693,577.562,429.898,612.773">
+<textbox id="14" bbox="56.693,600.161,191.252,612.773" />
+<textgroup bbox="62.362,577.562,429.898,587.282">
+<textbox id="15" bbox="62.362,577.562,131.818,587.282" />
+<textgroup bbox="264.330,577.562,429.898,587.282">
+<textbox id="16" bbox="264.330,577.562,349.650,587.282" />
+<textbox id="17" bbox="375.586,577.562,429.898,587.282" />
+</textgroup>
+</textgroup>
+</textgroup>
+<textgroup bbox="56.693,501.140,520.721,569.562">
+<textgroup bbox="56.693,501.140,239.952,569.562">
+<textgroup bbox="62.346,522.154,175.777,569.562">
+<textbox id="18" bbox="62.354,549.082,173.985,569.562" />
+<textbox id="19" bbox="62.346,522.154,175.777,542.634" />
+</textgroup>
+<textbox id="20" bbox="56.693,501.140,239.952,511.125" />
+</textgroup>
+<textgroup bbox="285.522,533.154,520.721,569.562">
+<textgroup bbox="285.522,560.082,520.721,569.562">
+<textbox id="21" bbox="285.522,560.082,331.642,569.562" />
+<textbox id="22" bbox="375.578,560.082,520.721,569.562" />
+</textgroup>
+<textgroup bbox="292.794,533.154,513.953,542.634">
+<textbox id="23" bbox="292.794,533.154,331.634,542.634" />
+<textbox id="24" bbox="375.570,533.154,513.953,542.634" />
+</textgroup>
+</textgroup>
+</textgroup>
+</textgroup>
+<textbox id="25" bbox="56.693,459.322,405.817,473.542" />
+</textgroup>
+</textgroup>
+<textgroup bbox="300.826,428.987,520.866,438.707">
+<textbox id="26" bbox="300.826,428.987,386.304,438.707" />
+<textbox id="27" bbox="465.730,428.987,520.866,438.707" />
+</textgroup>
+</textgroup>
+<textgroup bbox="466.450,282.179,512.570,403.387">
+<textgroup bbox="478.690,360.451,512.570,403.387">
+<textbox id="28" bbox="478.690,393.907,512.570,403.387" />
+<textgroup bbox="483.650,360.451,512.570,386.659">
+<textbox id="29" bbox="483.650,377.179,512.570,386.659" />
+<textbox id="30" bbox="483.650,360.451,512.570,369.931" />
+</textgroup>
+</textgroup>
+<textgroup bbox="466.450,282.179,512.570,336.475">
+<textgroup bbox="466.450,311.139,512.570,336.475">
+<textbox id="31" bbox="466.450,326.995,512.570,336.475" />
+<textbox id="32" bbox="478.690,311.139,512.570,320.619" />
+</textgroup>
+<textbox id="33" bbox="478.690,282.179,512.570,291.659" />
+</textgroup>
+</textgroup>
+</textgroup>
+<textgroup bbox="53.433,18.669,373.403,438.707">
+<textgroup bbox="62.362,300.139,320.266,438.707">
+<textgroup bbox="62.362,300.139,248.481,438.707">
+<textgroup bbox="62.362,410.643,147.165,438.707">
+<textbox id="34" bbox="62.362,428.987,131.818,438.707" />
+<textbox id="35" bbox="62.362,410.643,147.165,420.363" />
+</textgroup>
+<textgroup bbox="62.362,300.139,248.481,403.387">
+<textgroup bbox="62.362,360.451,248.481,403.387">
+<textbox id="36" bbox="62.362,393.907,227.185,403.387" />
+<textgroup bbox="62.362,360.451,248.481,386.659">
+<textbox id="37" bbox="62.362,377.179,243.911,386.659" />
+<textbox id="38" bbox="62.362,360.451,248.481,369.931" />
+</textgroup>
+</textgroup>
+<textgroup bbox="62.362,300.139,203.625,353.451">
+<textgroup bbox="62.362,326.995,150.569,353.451">
+<textbox id="39" bbox="62.362,343.731,143.953,353.451" />
+<textbox id="40" bbox="62.362,326.995,150.569,336.475" />
+</textgroup>
+<textbox id="41" bbox="62.362,300.139,203.625,320.619" />
+</textgroup>
+</textgroup>
+</textgroup>
+<textgroup bbox="300.826,311.139,320.266,403.387">
+<textgroup bbox="300.826,360.451,320.266,403.387">
+<textbox id="42" bbox="300.826,393.907,304.826,403.387" />
+<textgroup bbox="300.826,360.451,320.266,386.659">
+<textbox id="43" bbox="300.826,377.179,320.266,386.659" />
+<textbox id="44" bbox="300.826,360.451,320.266,369.931" />
+</textgroup>
+</textgroup>
+<textgroup bbox="300.826,311.139,304.826,336.475">
+<textbox id="45" bbox="300.826,326.995,304.826,336.475" />
+<textbox id="46" bbox="300.826,311.139,304.826,320.619" />
+</textgroup>
+</textgroup>
+</textgroup>
+<textgroup bbox="53.433,18.669,373.403,291.659">
+<textgroup bbox="56.693,261.267,373.403,291.659">
+<textgroup bbox="62.362,282.179,333.162,291.659">
+<textbox id="47" bbox="62.362,282.179,178.489,291.659" />
+<textbox id="48" bbox="300.826,282.179,333.162,291.659" />
+</textgroup>
+<textbox id="49" bbox="56.693,261.267,373.403,271.251" />
+</textgroup>
+<textbox id="50" bbox="53.433,18.669,232.348,28.149" />
+</textgroup>
+</textgroup>
+</textgroup>
+</layout>
+</page>
+</pages>

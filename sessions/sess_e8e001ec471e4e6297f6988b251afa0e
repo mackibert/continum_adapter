@@ -1,0 +1,1 @@
+lang|s:2:"de";admin_logged_in|b:1;admin_user|s:10:"Mitglieder";admin_role|s:4:"user";admin_modules|a:2:{i:0;s:10:"mitglieder";i:1;s:6:"mailer";}admin_id|i:6;admin_email|s:24:"webseite@herzstiftung.de";admin_no_delete|b:0;show_all_attributes|i:0;show_development|i:0;login_time|i:1795607057;csrf_token|s:64:"b145a5830ed58dfb69aae053a593ed6ca841175669601464309f56904e11609f";

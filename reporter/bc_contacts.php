@@ -312,14 +312,6 @@ function bcExtractEnvironment(string $base): string
     return 'unbekannt';
 }
 
-function bcEntityBaseUrl(string $base, string $entity): string
-{
-    $base = rtrim($base, '/');
-    if (!in_array($entity, ['companies', 'subscriptions'], true)) return $base;
-    $root = preg_replace('#/companies\([^/]+\)$#i', '', $base);
-    return is_string($root) && $root !== '' ? $root : $base;
-}
-
 /** Spalten eines Datensatzes ohne @odata-Metafelder (optional begrenzt). */
 function bcColumns(array $records, int $limit = 0): array
 {

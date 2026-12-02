@@ -3,8 +3,21 @@
  * Admin-Backend für Benutzerverwaltung
  * Professionelles PHP-Backend ohne Composer
  */
+/*
+$config = require '/data/app/admin_backend_key.php';
 
+$expectedKey = $config['access_key'];
+$providedKey = $_SERVER['HTTP_X_ACCESS_KEY'] ?? '';
+
+if (!hash_equals($expectedKey, $providedKey)) {
+    echo "Y" . $providedKey;
+    http_response_code(403);
+    exit('403 Forbidden');
+}
+*/
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/lib/member_input.php';
+
 function memberTokenUuidV4(): string {
     $bytes = random_bytes(16);
     $bytes[6] = chr((ord($bytes[6]) & 0x0f) | 0x40);
@@ -889,7 +902,12 @@ function handleCreate(): void {
         if (!verifyCsrf()) {
             $errors[] = 'Ungültiges CSRF-Token. Bitte versuchen Sie es erneut.';
         } else {
-            $data = getPostData();
+            $data = getPostData($errors);
+            $errors = array_merge($errors, memberDataErrors($data));
+            if ($errors) {
+                renderCreate($data, $errors);
+                return;
+            }
 
             if ($createAndAllow && !filter_var($data['email'] ?? '', FILTER_VALIDATE_EMAIL)) $errors[] = 'Für die Freischaltung ist eine gültige E-Mail-Adresse erforderlich.';
             if ($createAndAllow) {
@@ -1113,7 +1131,12 @@ function handleEdit(): void {
         if (!verifyCsrf()) {
             $errors[] = 'Ungültiges CSRF-Token.';
         } else {
-            $data = getPostData();
+            $data = getPostData($errors);
+            $errors = array_merge($errors, memberDataErrors($data));
+            if ($errors) {
+                renderEdit(array_merge($user, $data), $errors);
+                return;
+            }
             $changes = [];
 
             // E-Mail-Duplikat prüfen (wenn geändert)
@@ -2490,7 +2513,7 @@ function handleCheckId(): void {
 // HILFSFUNKTIONEN
 // ============================================================
 
-function getPostData(): array {
+function getPostData(array &$errors): array {
     $fields = [
         'id', 'firstname', 'lastname', 'email', 'salutation', 'title',
         'street', 'streetno', 'zipcode', 'city', 'country',
@@ -2501,6 +2524,10 @@ function getPostData(): array {
     $data = [];
     foreach ($fields as $field) {
         if (isset($_POST[$field])) {
+            if (!is_string($_POST[$field])) {
+                $errors[] = $field . ': Text erforderlich.';
+                continue;
+            }
             $data[$field] = trim($_POST[$field]);
         }
     }
@@ -5002,7 +5029,7 @@ function renderView(array $user, array $orders = [], array $nlEntries = [], arra
 
         <script>
         (function () {
-            const ADDR_CSRF = <?= json_encode(csrfToken()) ?>;
+            const ADDR_CSRF = <?= json_encode(csrfToken(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?>;
             const esc = s => { const d = document.createElement('div'); d.textContent = (s == null ? '' : String(s)); return d.innerHTML; };
             const toRegion = c => {
                 c = (c || '').trim();
@@ -5091,8 +5118,12 @@ function renderView(array $user, array $orders = [], array $nlEntries = [], arra
                             <small class="text-muted ms-1">(Hash)</small>
                         <?php else:
                             $pwVal = trim($user['password'] ?? '');
-                            if ($pwVal === '' || $pwVal === defaultMemberCredential()): ?>
+                            $defaultCredential = $pwVal !== '' ? env('DEFAULT_MEMBER_CREDENTIAL') : '';
+                            if ($pwVal === '' || ($defaultCredential !== '' && $pwVal === $defaultCredential)): ?>
                             <span class="badge bg-warning text-dark">Initial</span>
+                            <?php elseif ($defaultCredential === ''):
+                                error_log('Passwortstatus nicht bestimmbar: DEFAULT_MEMBER_CREDENTIAL fehlt.'); ?>
+                            <span class="badge bg-warning text-dark">Status unbekannt (Konfiguration fehlt)</span>
                             <?php else: ?>
                             <span class="badge bg-success">Gesetzt</span>
                             <?php endif; ?>
@@ -5801,7 +5832,7 @@ function renderView(array $user, array $orders = [], array $nlEntries = [], arra
         return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    var _mDbName = <?= json_encode(getDb()->query("SELECT DATABASE()")->fetchColumn()) ?>;
+    var _mDbName = <?= json_encode(getDb()->query("SELECT DATABASE()")->fetchColumn(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?>;
 
     function buildMailPopAttr(ml, idx, total, email) {
         var sql = 'SELECT id, timestamp, address, subject,\n'
@@ -6280,7 +6311,7 @@ function renderUserForm(array $data, array $errors, string $mode, ?array $duplic
     <?php endif; ?>
 
     <form method="POST" action="<?= e($actionUrl) ?>" id="userForm">
-        <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
+        <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
         <?php if ($duplicateWarning): ?>
         <input type="hidden" name="confirm_duplicate" value="1">
         <?php endif; ?>
@@ -6523,7 +6554,7 @@ function renderUserForm(array $data, array $errors, string $mode, ?array $duplic
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <form method="POST" action="index.php?action=change_password" id="changePasswordForm">
-                    <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
+                    <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
                     <input type="hidden" name="uid" value="<?= (int)($data['uid'] ?? 0) ?>">
                     <div class="modal-header">
                         <h5 class="modal-title" id="changePasswordModalLabel">
@@ -6577,6 +6608,15 @@ function renderUserForm(array $data, array $errors, string $mode, ?array $duplic
     (function() {
         let emailTimeout, idTimeout, dupTimeout;
 
+        function showFieldFeedback(element, message, invalid) {
+            const span = document.createElement('span');
+            span.className = invalid ? 'text-danger' : 'text-success';
+            const icon = document.createElement('i');
+            icon.className = invalid ? 'bi bi-exclamation-circle' : 'bi bi-check-circle';
+            span.append(icon, document.createTextNode(' ' + message));
+            element.replaceChildren(span);
+        }
+
         const emailField = document.getElementById('field_email');
         if (emailField) {
             emailField.addEventListener('input', function() {
@@ -6611,13 +6651,16 @@ function renderUserForm(array $data, array $errors, string $mode, ?array $duplic
                 .then(r => r.json())
                 .then(data => {
                     if (data.exists) {
-                        fb.innerHTML = '<span class="text-danger"><i class="bi bi-exclamation-circle"></i> E-Mail bereits vergeben (UID: ' + data.user.uid + ', ' + (data.user.firstname||'') + ' ' + (data.user.lastname||'') + ')</span>';
+                        showFieldFeedback(fb, 'E-Mail bereits vergeben (UID: ' + data.user.uid + ', ' + (data.user.firstname||'') + ' ' + (data.user.lastname||'') + ')', true);
                         emailField.classList.add('is-invalid');
                     } else {
-                        fb.innerHTML = '<span class="text-success"><i class="bi bi-check-circle"></i> E-Mail verfügbar</span>';
+                        showFieldFeedback(fb, 'E-Mail verfügbar', false);
                         emailField.classList.remove('is-invalid');
                     }
-                }).catch(() => { fb.innerHTML = ''; });
+                }).catch(error => {
+                    console.error('E-Mail-Prüfung fehlgeschlagen', error);
+                    showFieldFeedback(fb, 'E-Mail-Prüfung fehlgeschlagen.', true);
+                });
         }
 
         function checkId(val) {
@@ -6627,13 +6670,16 @@ function renderUserForm(array $data, array $errors, string $mode, ?array $duplic
                 .then(r => r.json())
                 .then(data => {
                     if (data.exists) {
-                        fb.innerHTML = '<span class="text-danger"><i class="bi bi-exclamation-circle"></i> ID bereits vergeben (UID: ' + data.user.uid + ')</span>';
+                        showFieldFeedback(fb, 'ID bereits vergeben (UID: ' + data.user.uid + ')', true);
                         idField.classList.add('is-invalid');
                     } else {
-                        fb.innerHTML = '<span class="text-success"><i class="bi bi-check-circle"></i> ID verfügbar</span>';
+                        showFieldFeedback(fb, 'ID verfügbar', false);
                         idField.classList.remove('is-invalid');
                     }
-                }).catch(() => { fb.innerHTML = ''; });
+                }).catch(error => {
+                    console.error('ID-Prüfung fehlgeschlagen', error);
+                    showFieldFeedback(fb, 'ID-Prüfung fehlgeschlagen.', true);
+                });
         }
 
         // Normal/Experte-Modus Toggle
@@ -6685,17 +6731,28 @@ function renderUserForm(array $data, array $errors, string $mode, ?array $duplic
                 .then(r => r.json())
                 .then(data => {
                     if (data.found && data.duplicates.length > 0) {
-                        let html = '<div class="alert alert-warning py-2 mb-0"><small><i class="bi bi-exclamation-triangle me-1"></i><strong>Mögliche Duplikate:</strong></small><ul class="mb-0 mt-1" style="font-size:0.82rem;">';
+                        box.innerHTML = '<div class="alert alert-warning py-2 mb-0"><small><i class="bi bi-exclamation-triangle me-1"></i><strong>Mögliche Duplikate:</strong></small><ul class="mb-0 mt-1" style="font-size:0.82rem;"></ul></div>';
+                        const list = box.querySelector('ul');
                         data.duplicates.forEach(function(d) {
-                            html += '<li>' + (d.firstname||'') + ' ' + (d.lastname||'') + ' — ' + (d.email||'') + ' <a href="index.php?action=view&id=' + encodeURIComponent(d.id||'') + '&email=' + encodeURIComponent(d.email||'') + '" target="_blank">ansehen</a></li>';
+                            const item = document.createElement('li');
+                            item.textContent = (d.firstname||'') + ' ' + (d.lastname||'') + ' — ' + (d.email||'') + ' ';
+                            const link = document.createElement('a');
+                            link.href = 'index.php?' + new URLSearchParams({action: 'view', id: d.id || '', email: d.email || ''});
+                            link.target = '_blank';
+                            link.rel = 'noopener';
+                            link.textContent = 'ansehen';
+                            item.append(link);
+                            list.append(item);
                         });
-                        html += '</ul></div>';
-                        box.innerHTML = html;
                         box.style.display = 'block';
                     } else {
                         box.style.display = 'none';
                     }
-                }).catch(() => { box.style.display = 'none'; });
+                }).catch(error => {
+                    console.error('Duplikat-Prüfung fehlgeschlagen', error);
+                    box.textContent = 'Duplikat-Prüfung fehlgeschlagen.';
+                    box.style.display = 'block';
+                });
         }
     })();
     </script>
@@ -6784,9 +6841,9 @@ function renderUserForm(array $data, array $errors, string $mode, ?array $duplic
             if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Adresse wird geprüft …'; }
 
             const body = new URLSearchParams({
-                csrf_token: '<?= e(csrfToken()) ?>',
+                csrf_token: <?= json_encode(csrfToken(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?>,
                 address: street, address2: '', postCode: zip, city: city, regionCode: toRegion(country),
-                member_uid: '<?= e($excludeUid) ?>'
+                member_uid: '<?= (int)$excludeUid ?>'
             });
             fetch('index.php?action=validate_address', {
                 method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body

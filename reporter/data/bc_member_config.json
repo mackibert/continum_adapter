@@ -1,0 +1,29 @@
+{
+    "field": "gobMember",
+    "truthy": [
+        "true"
+    ],
+    "watermark": "2026-06-23 17:05:01",
+    "token": "95764396d00ab23b7e24bc4fed4f448f",
+    "last_run": {
+        "at": "2026-08-20 00:17:14",
+        "ok": true,
+        "field": "gobMember",
+        "executed": true,
+        "candidates": 500,
+        "watermark_from": "2026-06-05 22:38:47",
+        "watermark_to": "2026-06-23 17:05:01",
+        "batch": 500,
+        "more": true,
+        "inserted": 6,
+        "updated": 493,
+        "skipped": 0,
+        "errors": 1,
+        "error_samples": [
+            {
+                "key": "CT000216",
+                "error": "SQLSTATE[HY000]: General error: 1366 Incorrect integer value: 'CT000216' for column 'id' at row 68954"
+            }
+        ]
+    }
+}

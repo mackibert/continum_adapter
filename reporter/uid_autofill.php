@@ -25,6 +25,7 @@
  * Genutzt von:
  *   - monitor.php        (regelmäßige Auto-Kontrolle im Cron ?action=check + Kachel)
  *   - uid_resequence.php (manuelle Bereinigung)
+ *   - uid_duplicates.php (gezielte Bereinigung einer UID-Gruppe)
  *
  * Reine Logik-Datei: kein Output, keine Session, keine Auth.
  */
@@ -52,6 +53,62 @@ function uidGapAllocator(PDO $db): callable
         $used[$cursor] = true;
         return $cursor++;
     };
+}
+
+/**
+ * Repairs one UID group, retaining one arbitrary row only for positive UIDs.
+ * For 0 and NULL, every row receives a new positive UID.
+ * Locks the UID allocation range until commit; only user.uid is changed.
+ * @return int[] Newly assigned UIDs.
+ */
+function uidDedupeGroup(PDO $db, ?int $uid, int $expectedCount): array
+{
+    if (($uid !== null && $uid < 0) || $expectedCount < 2) {
+        throw new RuntimeException('Ungültige UID-Gruppe.');
+    }
+    if ($db->inTransaction()) {
+        throw new RuntimeException('UID-Gruppen können nicht innerhalb einer laufenden Transaktion bereinigt werden.');
+    }
+    $mysql = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
+    if ($mysql) {
+        $engine = $db->query(
+            "SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'user'"
+        )->fetchColumn();
+        if (strcasecmp((string)$engine, 'InnoDB') !== 0) {
+            throw new RuntimeException('Die UID-Bereinigung benötigt eine transaktionale InnoDB-Tabelle.');
+        }
+        $db->exec('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE');
+    }
+    $db->beginTransaction();
+    try {
+        // Lock all existing UIDs and gaps so concurrent allocation cannot use our new values.
+        if ($mysql) {
+            $lock = $db->query('SELECT uid FROM user FOR UPDATE');
+            while ($lock->fetch(PDO::FETCH_NUM) !== false) {}
+            $lock->closeCursor();
+        }
+        $count = $db->prepare('SELECT COUNT(*) FROM user WHERE ' . ($uid === null ? 'uid IS NULL' : 'uid = :uid'));
+        $count->execute($uid === null ? [] : [':uid' => $uid]);
+        if ((int)$count->fetchColumn() !== $expectedCount) {
+            throw new RuntimeException('Die UID-Gruppe hat sich geändert. Bitte die Seite neu laden und erneut prüfen.');
+        }
+        $allocate = uidGapAllocator($db);
+        $update = $db->prepare('UPDATE user SET uid = :new WHERE ' . ($uid === null ? 'uid IS NULL' : 'uid = :old') . ' LIMIT 1');
+        $assigned = [];
+        for ($i = ($uid !== null && $uid > 0) ? 1 : 0; $i < $expectedCount; $i++) {
+            $newUid = $allocate();
+            $update->execute($uid === null ? [':new' => $newUid] : [':new' => $newUid, ':old' => $uid]);
+            if ($update->rowCount() !== 1) {
+                throw new RuntimeException('UID-Gruppe konnte nicht vollständig bereinigt werden.');
+            }
+            $assigned[] = $newUid;
+        }
+        $db->commit();
+        return $assigned;
+    } catch (Throwable $e) {
+        if ($db->inTransaction()) $db->rollBack();
+        throw $e;
+    }
 }
 
 /**

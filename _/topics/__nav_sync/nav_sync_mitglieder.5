@@ -1,0 +1,612 @@
+<?php
+/**
+ * nav_sync_mitglieder.php
+ *
+ * Ablauf:
+ *  1. Version aus version.php lesen, +1, zurückschreiben
+ *  2. Verbindungen zu beiden DB-Servern (hosteurope, continum) aufbauen
+ *  3. Auf continum: Tabelle mitgliederliste_{VERSION} als Kopie von hosteurope.mitgliederliste anlegen
+ *  4. Diff zwischen mitgliederliste_{VERSION-1} und mitgliederliste_{VERSION} bilden
+ *  5. Änderungen in changes-{VERSION}.csv schreiben
+ *  6. Änderungen auf user_playground nachziehen (Update / Insert / Delete)
+ *  7. Änderungen in user_history dokumentieren
+ *  8. Jeden Schritt in sync-{VERSION}.md dokumentieren
+ */
+
+date_default_timezone_set('Europe/Berlin');
+
+// ---------------------------------------------------------
+// KONFIGURATION
+// ---------------------------------------------------------
+
+$versionFile    = __DIR__ . '/version.php'; // enthält nur eine Zahl, z.B. "5"
+$markdownDir    = __DIR__;
+$csvDir         = __DIR__;
+
+$hosteuropeDsn  = 'mysql:host=vwp3955.webpack.hosteurope.de;dbname=db1015006-2;charset=utf8mb4';
+$hosteuropeUser = 'db1015006-z2wei';
+$hosteuropePass = '33!%Xzk2lRtZUA43';
+
+$continumDsn    = 'mysql:host=app01-live;dbname=DHSADAPTER_TEST;charset=utf8mb4';
+$continumUser   = 'DHSADAPTER_TEST_dbu_1';
+$continumPass   = 'ieh7AipeiyieRu]e';
+
+// Mapping mitgliederliste -> user_playground
+$fieldMap = [
+    'No_'                 => 'id',
+    'City'                => 'city',
+    'E-Mail'              => 'email',
+    'FirstName'           => 'firstname',
+    'Surname'             => 'lastname',
+    'Salutation Code'     => 'salutation',
+    'Status'              => 'status',
+    'Address'             => 'street',
+    'Job Title'           => 'title',
+    'Country Region Code' => 'country',
+];
+
+// ---------------------------------------------------------
+// Hilfsfunktionen
+// ---------------------------------------------------------
+
+/**
+ * Markdown-Log Buffer
+ */
+$mdLog = [];
+
+function md_log(&$buffer, string $title, string $body = '')
+{
+    $buffer[] = "## " . $title . "\n\n" . $body;
+}
+
+/**
+ * Version aus Datei lesen und hochzählen
+ */
+function readAndIncrementVersion(string $filePath): array
+{
+    $old = 0;
+    if (file_exists($filePath)) {
+        $content = trim(file_get_contents($filePath));
+        // alle Nicht-Ziffern rausschmeißen
+        $old = (int)preg_replace('/\D+/', '', $content);
+    }
+    $new = $old + 1;
+    file_put_contents($filePath, (string)$new);
+    return [$old, $new];
+}
+
+/**
+ * PDO-Factory
+ */
+function createPdo(string $dsn, string $user, string $pass): PDO
+{
+    $options = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4",
+    ];
+    return new PDO($dsn, $user, $pass, $options);
+}
+
+/**
+ * Erzeuge Snapshot-Tabelle auf continum anhand von hosteurope.mitgliederliste
+ */
+function createSnapshotTable(PDO $src, PDO $dst, string $snapshotTable, array &$mdLog)
+{
+    // Struktur kopieren
+    $row = $src->query("SHOW CREATE TABLE `mitgliederliste`")->fetch(PDO::FETCH_ASSOC);
+    if (!$row || empty($row['Create Table'])) {
+        throw new RuntimeException("SHOW CREATE TABLE mitgliederliste lieferte kein Ergebnis.");
+    }
+
+    $createSql = $row['Create Table'];
+    // Tabellennamen ersetzen
+    $createSql = preg_replace(
+        '/CREATE TABLE `mitgliederliste`/i',
+        "CREATE TABLE `$snapshotTable`",
+        $createSql,
+        1
+    );
+
+    $dst->exec("DROP TABLE IF EXISTS `$snapshotTable`");
+    $dst->exec($createSql);
+
+    md_log($mdLog, "Snapshot-Tabelle erstellt", "Tabelle `$snapshotTable` auf continum angelegt.");
+
+    // Daten in Blöcken kopieren
+    $limit  = 1000;
+    $offset = 0;
+    $total  = 0;
+
+    while (true) {
+        $stmt = $src->prepare("SELECT * FROM `mitgliederliste` LIMIT :limit OFFSET :offset");
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        if (!$rows) {
+            break;
+        }
+
+        // Insert-Statement einmal aus der ersten Zeile ableiten
+        static $insertStmt = null;
+        static $colNames   = null;
+
+        if ($insertStmt === null) {
+            $colNames = array_keys($rows[0]);
+            $colsSql  = '`' . implode('`,`', $colNames) . '`';
+            $place    = ':' . implode(',:', $colNames);
+            $sqlIns   = "INSERT INTO `$snapshotTable` ($colsSql) VALUES ($place)";
+            $insertStmt = $dst->prepare($sqlIns);
+        }
+
+        foreach ($rows as $rowData) {
+            foreach ($colNames as $c) {
+                $insertStmt->bindValue(':' . $c, $rowData[$c]);
+            }
+            $insertStmt->execute();
+            $total++;
+        }
+
+        $offset += $limit;
+    }
+
+    md_log(
+        $mdLog,
+        "Snapshot-Daten kopiert",
+        "Es wurden insgesamt **$total** Datensätze von `hosteurope.mitgliederliste` nach `$snapshotTable` kopiert."
+    );
+}
+
+/**
+ * Hilfsfunktion: Identifier für CSV/Logging bestimmen
+ */
+function buildNavIdentifier(array $navRow): string
+{
+    if (!empty($navRow['No_'])) {
+        return 'No_=' . $navRow['No_'];
+    }
+    if (!empty($navRow['E-Mail'])) {
+        return 'email=' . $navRow['E-Mail'];
+    }
+
+    $parts = [];
+    foreach (['FirstName', 'Surname', 'Address', 'City'] as $f) {
+        if (!empty($navRow[$f])) {
+            $parts[] = $f . '=' . $navRow[$f];
+        }
+    }
+    return implode(', ', $parts);
+}
+
+/**
+ * Finde Datensatz in Tabelle (Snapshot) anhand No_, E-Mail oder Name+Adresse
+ */
+function findMatchingNavRow(PDO $pdo, string $table, array $navRow): ?array
+{
+    // 1. nach No_
+    if (!empty($navRow['No_'])) {
+        $stmt = $pdo->prepare("SELECT * FROM `$table` WHERE `No_` = :no LIMIT 1");
+        $stmt->execute([':no' => $navRow['No_']]);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($res) return $res;
+    }
+
+    // 2. nach E-Mail
+    if (!empty($navRow['E-Mail'])) {
+        $stmt = $pdo->prepare("SELECT * FROM `$table` WHERE `E-Mail` = :mail LIMIT 1");
+        $stmt->execute([':mail' => $navRow['E-Mail']]);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($res) return $res;
+    }
+
+    // 3. nach Name + Adresse
+    $conds = [];
+    $params = [];
+    foreach (['FirstName', 'Surname', 'Address', 'City'] as $f) {
+        if (!empty($navRow[$f])) {
+            $conds[] = "`$f` = :$f";
+            $params[":$f"] = $navRow[$f];
+        }
+    }
+    if (!empty($conds)) {
+        $sql = "SELECT * FROM `$table` WHERE " . implode(' AND ', $conds) . " LIMIT 1";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        $res = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($res) return $res;
+    }
+
+    return null;
+}
+
+/**
+ * Finde passenden user_playground-Datensatz auf continum
+ */
+function findUserForNavRow(PDO $pdo, array $navRow, array $fieldMap): ?array
+{
+    // Zuerst anhand No_ -> id
+    if (!empty($navRow['No_'])) {
+        $stmt = $pdo->prepare("SELECT * FROM `user_playground` WHERE `id` = :id LIMIT 1");
+        $stmt->execute([':id' => $navRow['No_']]);
+        $u = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($u) return $u;
+    }
+
+    // dann anhand E-Mail
+    if (!empty($navRow['E-Mail'])) {
+        $stmt = $pdo->prepare("SELECT * FROM `user_playground` WHERE `email` = :mail LIMIT 1");
+        $stmt->execute([':mail' => $navRow['E-Mail']]);
+        $u = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($u) return $u;
+    }
+
+    // dann Name + Adresse
+    $conds  = [];
+    $params = [];
+    $mapForSearch = [
+        'FirstName' => 'firstname',
+        'Surname'   => 'lastname',
+        'Address'   => 'street',
+        'City'      => 'city',
+    ];
+    foreach ($mapForSearch as $navField => $userField) {
+        if (!empty($navRow[$navField])) {
+            $conds[] = "`$userField` = :$userField";
+            $params[":$userField"] = $navRow[$navField];
+        }
+    }
+
+    if (!empty($conds)) {
+        $sql = "SELECT * FROM `user_playground` WHERE " . implode(' AND ', $conds) . " LIMIT 1";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        $u = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($u) return $u;
+    }
+
+    return null;
+}
+
+/**
+ * user_history-Eintrag erzeugen
+ */
+function insertUserHistory(PDO $pdo, string $email, string $activity, string $action = 'changed by nav_sync')
+{
+    $sql = "INSERT INTO `user_history` (`email`, `timestamp`, `action`, `activity`)
+            VALUES (:email, :ts, :action, :activity)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        ':email'    => $email,
+        ':ts'       => date('Y-m-d H:i:s'),
+        ':action'   => $action,
+        ':activity' => $activity,
+    ]);
+}
+
+/**
+ * Vergleicht die relevanten Felder und liefert ein Array mit Änderungen
+ *  [ navField => ['old' => x, 'new' => y], ... ]
+ */
+function diffNavFields(array $oldRow, array $newRow, array $navFields): array
+{
+    $diff = [];
+    foreach ($navFields as $f) {
+        $oldVal = $oldRow[$f] ?? null;
+        $newVal = $newRow[$f] ?? null;
+        if ($oldVal !== $newVal) {
+            $diff[$f] = ['old' => $oldVal, 'new' => $newVal];
+        }
+    }
+    return $diff;
+}
+
+// ---------------------------------------------------------
+// HAUPTPROGRAMM
+// ---------------------------------------------------------
+
+try {
+    // 1. Version lesen und hochzählen
+    list($oldVersion, $newVersion) = readAndIncrementVersion($versionFile);
+
+    $mdTitle = "# Sync-Version {$newVersion}\n\n";
+    $mdTitle .= "Durchlauf am " . date('Y-m-d H:i:s') . " (alte Version: {$oldVersion}, neue Version: {$newVersion})\n";
+    $mdLog[] = $mdTitle;
+
+    // 2. DB-Verbindungen
+    $pdoHost = createPdo($hosteuropeDsn, $hosteuropeUser, $hosteuropePass);
+    $pdoCon  = createPdo($continumDsn, $continumUser, $continumPass);
+
+    md_log($mdLog, "DB-Verbindungen", "Verbindungen zu **hosteurope** und **continum** erfolgreich aufgebaut.");
+
+    // 3./4. Snapshot-Tabelle auf continum anlegen
+    $snapshotTableNew  = 'mitgliederliste_' . $newVersion;
+    $snapshotTableOld  = $oldVersion > 0 ? 'mitgliederliste_' . $oldVersion : null;
+
+    createSnapshotTable($pdoHost, $pdoCon, $snapshotTableNew, $mdLog);
+
+    // 5. Differenzen ermitteln (nur wenn es einen Vorgänger gibt)
+    if (!$snapshotTableOld) {
+        md_log(
+            $mdLog,
+            "Kein Vorgänger-Snapshot vorhanden",
+            "Es existiert kein Snapshot für Version {$oldVersion}. Daher werden keine Differenzen berechnet."
+        );
+    } else {
+        // Prüfen, ob alte Tabelle existiert
+        $checkStmt = $pdoCon->prepare("SHOW TABLES LIKE :t");
+        $checkStmt->execute([':t' => $snapshotTableOld]);
+        if (!$checkStmt->fetchColumn()) {
+            md_log(
+                $mdLog,
+                "Vorgänger-Snapshot fehlt",
+                "Tabelle `$snapshotTableOld` existiert nicht. Differenzberechnung wird übersprungen."
+            );
+        } else {
+            // CSV-Datei öffnen
+            $csvPath = $csvDir . '/changes-' . $newVersion . '.csv';
+            $csvFp   = fopen($csvPath, 'w');
+            fputcsv($csvFp, ['change_type', 'identifier', 'email', 'details']);
+
+            md_log(
+                $mdLog,
+                "Diff-Berechnung gestartet",
+                "Verglichen werden `$snapshotTableOld` (alt) und `$snapshotTableNew` (neu)."
+            );
+
+            $navFields = array_keys($fieldMap);
+
+            // Transaktion für Änderungen an user_playground & user_history
+            $pdoCon->beginTransaction();
+
+            // -------------------------------------------------
+            // 5a/6/8: neue & geänderte Datensätze (iteriere über neue Tabelle)
+            // -------------------------------------------------
+            $limit  = 500;
+            $offset = 0;
+            $countNew     = 0;
+            $countChanged = 0;
+
+            while (true) {
+                $stmtNew = $pdoCon->prepare("SELECT * FROM `$snapshotTableNew` LIMIT :limit OFFSET :offset");
+                $stmtNew->bindValue(':limit', $limit, PDO::PARAM_INT);
+                $stmtNew->bindValue(':offset', $offset, PDO::PARAM_INT);
+                $stmtNew->execute();
+                $rowsNew = $stmtNew->fetchAll(PDO::FETCH_ASSOC);
+
+                if (!$rowsNew) break;
+
+                foreach ($rowsNew as $newRow) {
+                    $oldRow = findMatchingNavRow($pdoCon, $snapshotTableOld, $newRow);
+                    $identifier = buildNavIdentifier($newRow);
+                    $email      = $newRow['E-Mail'] ?? '';
+
+                    if (!$oldRow) {
+                        // ---- NEUER Datensatz ----
+                        $countNew++;
+
+                        // In user_playground einfügen
+                        $colsUser = [];
+                        $valsUser = [];
+                        $params   = [];
+
+                        foreach ($fieldMap as $navField => $userField) {
+                            $colsUser[]             = "`$userField`";
+                            $valsUser[]             = ":$userField";
+                            $params[":$userField"]  = $newRow[$navField] ?? null;
+                        }
+
+                        // zusätzliche Felder
+                        $emailForNew = $newRow['E-Mail'] ?? null;
+                        $extras = [
+                            'username'     => $emailForNew,
+                            'userid'       => $emailForNew,
+                            'access_token' => $emailForNew ? md5($emailForNew) : null,
+                            'onetimetoken' => $emailForNew ? md5($emailForNew) : null,
+                            'source'       => 'dhs: created by nav_sync',
+                        ];
+                        foreach ($extras as $col => $val) {
+                            $colsUser[] = "`$col`";
+                            $valsUser[] = ":$col";
+                            $params[":$col"] = $val;
+                        }
+
+                        $sqlInsUser = "INSERT INTO `user_playground` (" . implode(',', $colsUser) . ")
+                                       VALUES (" . implode(',', $valsUser) . ")";
+                        $stmtInsUser = $pdoCon->prepare($sqlInsUser);
+                        $stmtInsUser->execute($params);
+
+                        // user_history dokumentieren
+                        $activity = "Neuer Benutzer durch nav_sync Version {$newVersion} angelegt. Daten: " .
+                            json_encode($newRow, JSON_UNESCAPED_UNICODE);
+                        if ($emailForNew) {
+                            insertUserHistory($pdoCon, $emailForNew, $activity, 'created by nav_sync');
+                        }
+
+                        // CSV-Eintrag
+                        fputcsv($csvFp, [
+                            'new',
+                            $identifier,
+                            $emailForNew,
+                            json_encode($newRow, JSON_UNESCAPED_UNICODE),
+                        ]);
+                    } else {
+                        // ---- MÖGLICHERWEISE GEÄNDERTER Datensatz ----
+                        $diff = diffNavFields($oldRow, $newRow, $navFields);
+                        if (!empty($diff)) {
+                            $countChanged++;
+
+                            // user_playground-Record holen
+                            $userRow = findUserForNavRow($pdoCon, $newRow, $fieldMap);
+                            if ($userRow) {
+                                $updates = [];
+                                $params  = [];
+
+                                foreach ($diff as $navField => $change) {
+                                    $userField = $fieldMap[$navField] ?? null;
+                                    if (!$userField) continue;
+                                    $updates[] = "`$userField` = :$userField";
+                                    $params[":$userField"] = $change['new'];
+                                }
+
+                                if (!empty($updates)) {
+                                    // Wir updaten über uid (primärer Schlüssel in user-Tabelle)
+                                    if (empty($userRow['uid'])) {
+                                        // Fallback: über id (Geschäfts-ID)
+                                        if (!empty($userRow['id'])) {
+                                            $where = "WHERE `id` = :pk";
+                                            $params[':pk'] = $userRow['id'];
+                                        } else {
+                                            // Keine eindeutige PK-Basis -> überspringen
+                                            $where = '';
+                                        }
+                                    } else {
+                                        $where = "WHERE `uid` = :pk";
+                                        $params[':pk'] = $userRow['uid'];
+                                    }
+
+                                    if ($where) {
+                                        $sqlUpd = "UPDATE `user_playground` SET " . implode(', ', $updates) . " " . $where;
+                                        $stmtUpd = $pdoCon->prepare($sqlUpd);
+                                        $stmtUpd->execute($params);
+                                    }
+
+                                    // user_history
+                                    $parts = [];
+                                    foreach ($diff as $navField => $change) {
+                                        $parts[] = sprintf(
+                                            "%s: '%s' -> '%s'",
+                                            $navField,
+                                            (string)$change['old'],
+                                            (string)$change['new']
+                                        );
+                                    }
+                                    $activity = "Benutzer durch nav_sync Version {$newVersion} geändert. Änderungen: "
+                                        . implode('; ', $parts);
+
+                                    $emailForHist = $userRow['email'] ?? ($newRow['E-Mail'] ?? '');
+                                    if ($emailForHist) {
+                                        insertUserHistory($pdoCon, $emailForHist, $activity, 'changed by nav_sync');
+                                    }
+
+                                    // CSV-Eintrag
+                                    fputcsv($csvFp, [
+                                        'changed',
+                                        $identifier,
+                                        $emailForHist,
+                                        json_encode($diff, JSON_UNESCAPED_UNICODE),
+                                    ]);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (count($rowsNew) < $limit) {
+                    break;
+                }
+                $offset += $limit;
+            }
+
+            // -------------------------------------------------
+            // 5b/7: entfernte Datensätze (iteriere über alte Tabelle)
+            // -------------------------------------------------
+            $limit  = 500;
+            $offset = 0;
+            $countRemoved = 0;
+
+            while (true) {
+                $stmtOld = $pdoCon->prepare("SELECT * FROM `$snapshotTableOld` LIMIT :limit OFFSET :offset");
+                $stmtOld->bindValue(':limit', $limit, PDO::PARAM_INT);
+                $stmtOld->bindValue(':offset', $offset, PDO::PARAM_INT);
+                $stmtOld->execute();
+                $rowsOld = $stmtOld->fetchAll(PDO::FETCH_ASSOC);
+
+                if (!$rowsOld) break;
+
+                foreach ($rowsOld as $oldRow) {
+                    $newRow = findMatchingNavRow($pdoCon, $snapshotTableNew, $oldRow);
+                    if ($newRow) {
+                        continue; // existiert weiterhin
+                    }
+
+                    $countRemoved++;
+                    $identifier = buildNavIdentifier($oldRow);
+                    $emailOld   = $oldRow['E-Mail'] ?? '';
+
+                    // user_playground-Datensatz finden
+                    $userRow = findUserForNavRow($pdoCon, $oldRow, $fieldMap);
+                    if ($userRow) {
+                        // user_history vor dem Delete
+                        $activity = "Benutzer durch nav_sync Version {$newVersion} gelöscht, "
+                            . "da Eintrag in Mitgliedertabelle entfernt wurde. Ursprüngliche Daten: "
+                            . json_encode($userRow, JSON_UNESCAPED_UNICODE);
+
+                        $emailForHist = $userRow['email'] ?? $emailOld;
+                        if ($emailForHist) {
+                            insertUserHistory($pdoCon, $emailForHist, $activity, 'deleted by nav_sync');
+                        }
+
+                        // tatsächliches Löschen
+                        if (!empty($userRow['uid'])) {
+                            $stmtDel = $pdoCon->prepare("DELETE FROM `user_playground` WHERE `uid` = :uid");
+                            $stmtDel->execute([':uid' => $userRow['uid']]);
+                        } elseif (!empty($userRow['id'])) {
+                            $stmtDel = $pdoCon->prepare("DELETE FROM `user_playground` WHERE `id` = :id");
+                            $stmtDel->execute([':id' => $userRow['id']]);
+                        }
+                    }
+
+                    // CSV-Eintrag
+                    fputcsv($csvFp, [
+                        'removed',
+                        $identifier,
+                        $emailOld,
+                        json_encode($oldRow, JSON_UNESCAPED_UNICODE),
+                    ]);
+                }
+
+                if (count($rowsOld) < $limit) {
+                    break;
+                }
+                $offset += $limit;
+            }
+
+            $pdoCon->commit();
+            fclose($csvFp);
+
+            md_log(
+                $mdLog,
+                "Diff-Berechnung abgeschlossen",
+                "Neue Datensätze: **{$countNew}**, geänderte Datensätze: **{$countChanged}**, entfernte Datensätze: **{$countRemoved}**.\n\n" .
+                "Die Details wurden in der Datei `changes-{$newVersion}.csv` gespeichert."
+            );
+        }
+    }
+
+    // -------------------------------------------------
+    // Markdown-Datei schreiben
+    // -------------------------------------------------
+    $mdPath = $markdownDir . '/sync-' . $newVersion . '.md';
+    file_put_contents($mdPath, implode("\n\n", $mdLog));
+
+    echo "Sync-Version {$newVersion} erfolgreich abgeschlossen.\n";
+    echo "Markdown-Doku: {$mdPath}\n";
+    if (!empty($csvPath)) {
+        echo "CSV-Diff: {$csvPath}\n";
+    }
+
+} catch (Throwable $e) {
+    // Im Fehlerfall versuchen wir wenigstens noch einen kurzen Eintrag in die aktuelle MD-Datei zu schreiben
+    $errMsg = "Fehler: " . $e->getMessage();
+    $mdLog[] = "## Fehler\n\n" . $errMsg . "\n\n" . $e->getTraceAsString();
+
+    if (!empty($newVersion)) {
+        $mdPath = $markdownDir . '/sync-' . $newVersion . '.md';
+        file_put_contents($mdPath, implode("\n\n", $mdLog));
+    }
+
+    echo $errMsg . "\n";
+    exit(1);
+}

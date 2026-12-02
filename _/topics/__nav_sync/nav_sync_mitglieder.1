@@ -1,0 +1,502 @@
+<?php
+declare(strict_types=1);
+
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
+
+/**
+ * Konfiguration
+ */
+$baseDir     = __DIR__;
+$versionFile = $baseDir . '/version.php';
+
+// DB Hosteurope (Quelle)
+$srcDsn  = 'mysql:host=vwp3955.webpack.hosteurope.de;dbname=db1015006-2;charset=utf8mb4';
+$srcUser = 'db1015006-z2wei';
+$srcPass = '33!%Xzk2lRtZUA43';
+
+// DB Continum (Ziel)
+$dstDsn  = 'mysql:host=app01-live;dbname=DHSADAPTER_TEST;charset=utf8mb4';
+$dstUser = 'DHSADAPTER_TEST_dbu_1';
+$dstPass = 'ieh7AipeiyieRu]e';
+
+// Name der Quelltabelle auf Hosteurope
+$sourceTableName = 'mitgliederliste';
+
+// Spaltenliste aus mitgliederliste (mit Leerzeichen!)
+$mitgliederColumns = [
+    'No_',
+    'Name',
+    'Name 2',
+    'Address',
+    'Address 2',
+    'City',
+    'Phone No_',
+    'Country_Region Code',
+    'Post Code',
+    'E-Mail',
+    'First Name',
+    'Middle Name',
+    'Surname',
+    'Job Title',
+    'Salutation Code',
+    // Optional: Status-Feld, falls vorhanden
+    // 'Status',
+    'Address Status Code',
+];
+
+/**
+ * Mapping mitgliederliste -> user_playground
+ */
+$fieldMap = [
+    'No_'               => 'id',
+    'City'              => 'city',
+    'E-Mail'            => 'email',
+    'First Name'        => 'firstname',
+    'Surname'           => 'lastname',
+    'Salutation Code'   => 'salutation',
+    'Status'            => 'status',              // wird nur benutzt, wenn Spalte existiert
+    'Address'           => 'street',
+    'Job Title'         => 'title',
+    'Country_Region Code' => 'country',
+];
+
+/**
+ * Helper für Markdown-Logging
+ */
+function sync_log($fh, string $text): void {
+    fwrite($fh, $text . "\n");
+}
+
+/**
+ * Helper: Prüfen, ob Spalte in einem Datensatz existiert
+ */
+function has_column(array $row, string $column): bool {
+    return array_key_exists($column, $row);
+}
+
+/**
+ * Helper: History in user_history eintragen
+ */
+function log_user_history(PDO $pdo, string $email, string $activity): void {
+    $sql = "
+        INSERT INTO `user_history` (`email`, `timestamp`, `action`, `activity`)
+        VALUES (:email, NOW(), :action, :activity)
+    ";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        ':email'    => $email,
+        ':action'   => 'changed by nav_sync',
+        ':activity' => $activity,
+    ]);
+}
+
+try {
+    /**
+     * 3. Version lesen, erhöhen und speichern
+     */
+    if (!file_exists($versionFile)) {
+        file_put_contents($versionFile, "0");
+    }
+
+    $versionStr     = trim((string)file_get_contents($versionFile));
+    $currentVersion = is_numeric($versionStr) ? (int)$versionStr : 0;
+    $newVersion     = $currentVersion + 1;
+    $prevVersion    = $currentVersion; // für Diff
+
+    file_put_contents($versionFile, (string)$newVersion);
+
+    // Markdown-Datei für diese Version
+    $syncMdPath = $baseDir . "/sync-{$newVersion}.md";
+    $syncFh = fopen($syncMdPath, 'a');
+    if (!$syncFh) {
+        throw new RuntimeException("Konnte sync-{$newVersion}.md nicht öffnen.");
+    }
+
+    sync_log($syncFh, "# Sync Version {$newVersion}");
+    sync_log($syncFh, "");
+    sync_log($syncFh, "## Schritt 1 – Version");
+    sync_log($syncFh, "- Alte Version: **{$currentVersion}**");
+    sync_log($syncFh, "- Neue Version: **{$newVersion}**");
+    sync_log($syncFh, "");
+
+    /**
+     * 1 & 2. Verbindungen zu den beiden Datenbanksystemen
+     */
+    $srcPdo = new PDO($srcDsn, $srcUser, $srcPass, [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]);
+
+    $dstPdo = new PDO($dstDsn, $dstUser, $dstPass, [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]);
+
+    sync_log($syncFh, "## Schritt 2 – Datenbank-Verbindungen");
+    sync_log($syncFh, "- Quelle (Hosteurope): `db1015006-2`.`{$sourceTableName}`");
+    sync_log($syncFh, "- Ziel (Continum): `DHSADAPTER_TEST`");
+    sync_log($syncFh, "- Verbindungen erfolgreich aufgebaut.");
+    sync_log($syncFh, "");
+
+    /**
+     * 4. Kopie der Tabelle mitgliederliste auf Continum anlegen
+     *    Name: mitgliederliste-{Version}
+     */
+    $newTableName = "mitgliederliste-{$newVersion}";
+
+    // Struktur auf Hosteurope holen
+    $showCreateStmt = $srcPdo->query("SHOW CREATE TABLE `{$sourceTableName}`");
+    $createRow = $showCreateStmt->fetch();
+    if (!$createRow || !isset($createRow['Create Table'])) {
+        throw new RuntimeException("SHOW CREATE TABLE {$sourceTableName} fehlgeschlagen.");
+    }
+    $createSql = $createRow['Create Table'];
+
+    // Tabellenname im CREATE-Statement anpassen
+    $createSql = preg_replace(
+        '/CREATE TABLE\s+`' . preg_quote($sourceTableName, '/') . '`/i',
+        'CREATE TABLE `' . $newTableName . '`',
+        $createSql,
+        1
+    );
+
+    // Tabelle auf Continum neu anlegen
+    $dstPdo->exec("DROP TABLE IF EXISTS `{$newTableName}`");
+    $dstPdo->exec($createSql);
+
+    // Daten aus Hosteurope lesen
+    $colListBacktick = implode(', ', array_map(fn($c) => "`{$c}`", $mitgliederColumns));
+    $selectSql = "SELECT {$colListBacktick} FROM `{$sourceTableName}`";
+    $selectStmt = $srcPdo->query($selectSql);
+
+    // Insert auf Continum vorbereiten
+    $placeholders = implode(', ', array_fill(0, count($mitgliederColumns), '?'));
+    $insertSql = "INSERT INTO `{$newTableName}` ({$colListBacktick}) VALUES ({$placeholders})";
+    $insertStmt = $dstPdo->prepare($insertSql);
+
+    $dstPdo->beginTransaction();
+    $rowCount = 0;
+    while ($row = $selectStmt->fetch()) {
+        $values = [];
+        foreach ($mitgliederColumns as $col) {
+            $values[] = $row[$col] ?? null;
+        }
+        $insertStmt->execute($values);
+        $rowCount++;
+    }
+    $dstPdo->commit();
+
+    sync_log($syncFh, "## Schritt 3 – Kopie der Mitgliederliste angelegt");
+    sync_log($syncFh, "- Neue Tabelle auf Continum: `{$newTableName}`");
+    sync_log($syncFh, "- Übertragene Datensätze: **{$rowCount}**");
+    sync_log($syncFh, "");
+
+    /**
+     * 5. Differenzen der beiden letzten Versionen ermitteln
+     */
+    $changedRecords = []; // [No_] => ['changes' => [...], 'old' => [...], 'new' => [...]]
+    $deletedRecords = []; // [No_] => ['old' => [...]]
+    $newRecords     = []; // [No_] => ['new' => [...]]
+
+    if ($prevVersion > 0) {
+        $prevTableName = "mitgliederliste-{$prevVersion}";
+
+        // Prüfen, ob vorherige Tabelle vorhanden
+        $checkStmt = $dstPdo->prepare("SHOW TABLES LIKE :t");
+        $checkStmt->execute([':t' => $prevTableName]);
+        $existsPrev = (bool)$checkStmt->fetchColumn();
+
+        if ($existsPrev) {
+            sync_log($syncFh, "## Schritt 4 – Differenzen zwischen Version {$prevVersion} und {$newVersion}");
+            sync_log($syncFh, "- Alte Tabelle: `{$prevTableName}`");
+            sync_log($syncFh, "- Neue Tabelle: `{$newTableName}`");
+
+            // Alte und neue Datensätze laden
+            $prevRowsStmt = $dstPdo->query("SELECT {$colListBacktick} FROM `{$prevTableName}`");
+            $newRowsStmt  = $dstPdo->query("SELECT {$colListBacktick} FROM `{$newTableName}`");
+
+            $prevByNo = [];
+            while ($row = $prevRowsStmt->fetch()) {
+                $prevByNo[$row['No_']] = $row;
+            }
+            $newByNo = [];
+            while ($row = $newRowsStmt->fetch()) {
+                $newByNo[$row['No_']] = $row;
+            }
+
+            // Deleted: in prev, nicht in new
+            foreach ($prevByNo as $no => $oldRow) {
+                if (!array_key_exists($no, $newByNo)) {
+                    $deletedRecords[$no] = ['old' => $oldRow];
+                }
+            }
+
+            // New + Changed
+            foreach ($newByNo as $no => $newRow) {
+                if (!array_key_exists($no, $prevByNo)) {
+                    $newRecords[$no] = ['new' => $newRow];
+                } else {
+                    $oldRow = $prevByNo[$no];
+                    $changes = [];
+
+                    // Nur für die Spalten, die uns interessieren (fieldMap + ggf. weitere)
+                    foreach ($mitgliederColumns as $col) {
+                        if (!has_column($oldRow, $col) || !has_column($newRow, $col)) {
+                            continue;
+                        }
+                        $oldVal = (string)($oldRow[$col] ?? '');
+                        $newVal = (string)($newRow[$col] ?? '');
+                        if ($oldVal !== $newVal) {
+                            $changes[$col] = [
+                                'old' => $oldVal,
+                                'new' => $newVal,
+                            ];
+                        }
+                    }
+
+                    if (!empty($changes)) {
+                        $changedRecords[$no] = [
+                            'changes' => $changes,
+                            'old'     => $oldRow,
+                            'new'     => $newRow,
+                        ];
+                    }
+                }
+            }
+
+            sync_log($syncFh, "- Neue Datensätze: **" . count($newRecords) . "**");
+            sync_log($syncFh, "- Gelöschte Datensätze: **" . count($deletedRecords) . "**");
+            sync_log($syncFh, "- Geänderte Datensätze: **" . count($changedRecords) . "**");
+            sync_log($syncFh, "");
+        } else {
+            sync_log($syncFh, "## Schritt 4 – Differenzen");
+            sync_log($syncFh, "- Vorherige Tabelle `{$prevTableName}` existiert nicht, es werden keine Diffs berechnet.");
+            sync_log($syncFh, "");
+        }
+    } else {
+        sync_log($syncFh, "## Schritt 4 – Differenzen");
+        sync_log($syncFh, "- Keine vorherige Version vorhanden (Version 0).");
+        sync_log($syncFh, "");
+    }
+
+    /**
+     * 6. CSV mit geänderten Datensätzen schreiben (nur echte Änderungen, keine Neu/Lösch)
+     */
+    if (!empty($changedRecords)) {
+        $csvPath = $baseDir . "/changes-{$newVersion}.csv";
+        $csvFh = fopen($csvPath, 'w');
+        if (!$csvFh) {
+            throw new RuntimeException("Konnte {$csvPath} nicht öffnen.");
+        }
+
+        // Header
+        fputcsv($csvFh, ['No_', 'field', 'old_value', 'new_value']);
+
+        foreach ($changedRecords as $no => $info) {
+            foreach ($info['changes'] as $field => $values) {
+                fputcsv($csvFh, [
+                    $no,
+                    $field,
+                    $values['old'],
+                    $values['new'],
+                ]);
+            }
+        }
+
+        fclose($csvFh);
+
+        sync_log($syncFh, "## Schritt 5 – CSV mit Änderungen");
+        sync_log($syncFh, "- Datei: `changes-{$newVersion}.csv`");
+        sync_log($syncFh, "- Anzahl geänderter Datensätze: **" . count($changedRecords) . "**");
+        sync_log($syncFh, "");
+    } else {
+        sync_log($syncFh, "## Schritt 5 – CSV mit Änderungen");
+        sync_log($syncFh, "- Keine geänderten Datensätze, CSV nicht erstellt.");
+        sync_log($syncFh, "");
+    }
+
+    /**
+     * 7 & 8 & 9 – user_playground / user_history synchronisieren
+     * - Änderungen nachziehen
+     * - Gelöschte entfernen
+     * - Neue anlegen
+     */
+    if (!empty($changedRecords) || !empty($deletedRecords) || !empty($newRecords)) {
+        sync_log($syncFh, "## Schritt 6 – Synchronisation mit user_playground");
+
+        // Prepared Statements für user_playground
+        // UPDATE
+        $updateSetParts = [];
+        foreach ($fieldMap as $srcCol => $dstCol) {
+            $updateSetParts[] = "`{$dstCol}` = :{$dstCol}";
+        }
+        $updateSql = "UPDATE `user_playground` SET " . implode(', ', $updateSetParts) . " WHERE `id` = :id";
+        $updateStmt = $dstPdo->prepare($updateSql);
+
+        // DELETE
+        $deleteSql = "DELETE FROM `user_playground` WHERE `id` = :id";
+        $deleteStmt = $dstPdo->prepare($deleteSql);
+
+        // INSERT
+        $insertCols = array_values($fieldMap);
+        $insertCols = array_unique(array_merge(
+            $insertCols,
+            ['username', 'userid', 'accesstoken', 'onetimetoken', 'source']
+        ));
+
+        $insertColList = implode(', ', array_map(fn($c) => "`{$c}`", $insertCols));
+        $insertPlaceholders = implode(', ', array_map(fn($c) => ":{$c}", $insertCols));
+
+        $insertSql = "INSERT INTO `user_playground` ({$insertColList}) VALUES ({$insertPlaceholders})";
+        $insertStmt = $dstPdo->prepare($insertSql);
+
+        /**
+         * Geänderte Datensätze -> UPDATE
+         */
+        foreach ($changedRecords as $no => $info) {
+            $newRow = $info['new'];
+            $oldRow = $info['old'];
+
+            // Daten für UPDATE aufbauen
+            $params = [];
+            foreach ($fieldMap as $srcCol => $dstCol) {
+                if (!has_column($newRow, $srcCol)) {
+                    continue; // z.B. Status existiert nicht
+                }
+                $params[":{$dstCol}"] = $newRow[$srcCol] ?? null;
+            }
+            $params[':id'] = $no;
+
+            // UPDATE ausführen
+            $updateStmt->execute($params);
+
+            // Activity-Text zusammenbauen
+            $changesTexts = [];
+            foreach ($info['changes'] as $field => $values) {
+                // Nur Felder, die auch in user_playground gemappt werden
+                if (!array_key_exists($field, $fieldMap)) {
+                    continue;
+                }
+                $changesTexts[] = "{$field}: '{$values['old']}' -> '{$values['new']}'";
+            }
+
+            $email = (string)($newRow['E-Mail'] ?? $oldRow['E-Mail'] ?? '');
+            $activity = "Updated user_playground for No_={$no}. "
+                . "Changes: " . implode('; ', $changesTexts);
+
+            log_user_history($dstPdo, $email, $activity);
+
+            sync_log($syncFh, "- UPDATE user_playground id={$no}, Änderungen: " . implode('; ', $changesTexts));
+        }
+
+        /**
+         * Gelöschte Datensätze -> DELETE
+         */
+        foreach ($deletedRecords as $no => $info) {
+            $oldRow = $info['old'];
+
+            // Alte Daten aus mitgliederliste
+            $oldDataParts = [];
+            foreach ($mitgliederColumns as $col) {
+                if (has_column($oldRow, $col)) {
+                    $oldDataParts[] = "{$col}='" . ($oldRow[$col] ?? '') . "'";
+                }
+            }
+            $activity = "Deleted user_playground for No_={$no}. "
+                . "Original data: " . implode(', ', $oldDataParts);
+
+            $email = (string)($oldRow['E-Mail'] ?? '');
+
+            // DELETE ausführen
+            $deleteStmt->execute([':id' => $no]);
+
+            log_user_history($dstPdo, $email, $activity);
+
+            sync_log($syncFh, "- DELETE user_playground id={$no}, Originaldaten protokolliert.");
+        }
+
+        /**
+         * Neue Datensätze -> INSERT
+         */
+        foreach ($newRecords as $no => $info) {
+            $newRow = $info['new'];
+
+            // Parameter für INSERT aufbauen
+            $params = [];
+
+            // Felder aus Mapping
+            foreach ($fieldMap as $srcCol => $dstCol) {
+                if (!has_column($newRow, $srcCol)) {
+                    continue;
+                }
+                $params[":{$dstCol}"] = $newRow[$srcCol] ?? null;
+            }
+
+            // Pflichtfelder, ggf. Defaults
+            $email = (string)($newRow['E-Mail'] ?? '');
+            $params[':id']          = $no; // No_ -> id
+            $params[':email']       = $email;
+            $params[':username']    = $email;
+            $params[':userid']      = $email;
+            $params[':accesstoken'] = md5($email);
+            $params[':onetimetoken']= md5($email);
+            $params[':source']      = 'dhs: created by nav_sync';
+
+            // Alle nicht gesetzten Spalten in params ergänzen (NULL)
+            foreach ($insertCols as $col) {
+                $key = ":{$col}";
+                if (!array_key_exists($key, $params)) {
+                    $params[$key] = null;
+                }
+            }
+
+            $insertStmt->execute($params);
+
+            // Activity-Text
+            $activityParts = [];
+            foreach ($fieldMap as $srcCol => $dstCol) {
+                if (!has_column($newRow, $srcCol)) {
+                    continue;
+                }
+                $activityParts[] = "{$dstCol}='" . ($newRow[$srcCol] ?? '') . "'";
+            }
+            $activityParts[] = "username='{$email}'";
+            $activityParts[] = "userid='{$email}'";
+            $activityParts[] = "source='dhs: created by nav_sync'";
+
+            $activity = "Inserted new user_playground for No_={$no}. "
+                . "Data: " . implode(', ', $activityParts);
+
+            log_user_history($dstPdo, $email, $activity);
+
+            sync_log($syncFh, "- INSERT user_playground id={$no}, neuer Benutzer angelegt.");
+        }
+
+        sync_log($syncFh, "");
+    } else {
+        sync_log($syncFh, "## Schritt 6 – Synchronisation mit user_playground");
+        sync_log($syncFh, "- Keine Änderungen, Löschungen oder Neuanlagen nötig.");
+        sync_log($syncFh, "");
+    }
+
+    fclose($syncFh);
+
+    echo "Sync Version {$newVersion} erfolgreich abgeschlossen.\n";
+    echo "Markdown: {$syncMdPath}\n";
+    if (!empty($changedRecords)) {
+        echo "Changes CSV: changes-{$newVersion}.csv\n";
+    }
+
+} catch (Throwable $e) {
+    if (isset($syncFh) && is_resource($syncFh)) {
+        sync_log($syncFh, "## Fehler");
+        sync_log($syncFh, "- " . $e->getMessage());
+        sync_log($syncFh, "");
+        fclose($syncFh);
+    }
+
+    echo "Fehler beim Sync: " . $e->getMessage() . "\n";
+    exit(1);
+}

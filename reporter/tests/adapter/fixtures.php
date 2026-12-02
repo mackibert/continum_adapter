@@ -1,2 +1,1 @@
-.*/5 7-19 * * * /usr/bin/curl -fsS "http://app01-live/bc2usersync.php?action=cron&delta=1&token=fa1944cbf96c02f1a1218f73f9ba4cec658d7af3519d1be163a47e439625dbc4"
-0 20 * * * /usr/bin/curl -fsS "https://DEINE-DOMAIN/bc2usersync.php?action=cron&delta=1&token=fa1944cbf96c02f1a1218f73f9ba4cec658d7af3519d1be163a47e439625dbc4"
+.

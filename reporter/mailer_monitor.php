@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/mailer.php';
+require_once __DIR__ . '/lib/mailer_delivery.php';
 require_once __DIR__ . '/layout.php';
 requireModule('mailer');
 
@@ -103,7 +104,44 @@ function mailerMonitorRow(array $row): array {
             break;
         }
     }
+    if (mailerIsServiceMail($row)) {
+        $delivery = mailerDelivery(getDb(), $row);
+        $row['delivery_status'] = $delivery['status'];
+        $row['delivery_label'] = $delivery['label'];
+    }
     return $row;
+}
+
+if (($_GET['action'] ?? '') === 'delivery_statuses') {
+    session_write_close();
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    $ids = $_GET['ids'] ?? '';
+    if (!is_string($ids) || !preg_match('/^[1-9]\d{0,18}(?:,[1-9]\d{0,18}){0,19}$/D', $ids)) {
+        http_response_code(400);
+        echo '{"ok":false}';
+        exit;
+    }
+    try {
+        $db = getDb();
+        $ids = explode(',', $ids);
+        $stmt = $db->prepare('SELECT id, address, smtp_response FROM mailer WHERE id IN ('
+            . implode(',', array_fill(0, count($ids), '?')) . ')');
+        $stmt->execute($ids);
+        $statuses = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            if (!mailerIsServiceMail($row)) continue;
+            $delivery = mailerDelivery($db, $row);
+            $statuses[] = ['id' => (string)$row['id'], 'delivery_status' => $delivery['status'],
+                'delivery_label' => $delivery['label']];
+        }
+        echo json_encode(['ok' => true, 'rows' => $statuses], JSON_INVALID_UTF8_SUBSTITUTE);
+    } catch (PDOException $error) {
+        error_log('Mailer-Statusaktualisierung fehlgeschlagen: DB-Code=' . $error->getCode());
+        http_response_code(503);
+        echo '{"ok":false}';
+    }
+    exit;
 }
 
 function smtpStatusBadge(?string $resp): string {
@@ -399,7 +437,7 @@ if (($_GET['action'] ?? '') === 'trace_download') {
     header('Content-Disposition: attachment; filename="mail-trace-' . $id . '.txt"');
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
-    echo mailerTraceReport($mail);
+    echo mailerTraceReport($mail, mailerDelivery(getDb(), $mail));
     exit;
 }
 
@@ -417,6 +455,7 @@ if (($_GET['action'] ?? '') === 'preview') {
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         if ($row) {
             $row['smtp_trace'] = mailerSmtpTrace($row['smtp_response'] ?? null);
+            $row['delivery'] = mailerDelivery(getDb(), $row);
             $row['subject'] = fixMojibake($row['subject'] ?? '');
             $rawContent = (string)($row['content'] ?? '');
             // Falls der Content nur eine URL auf die eigentliche Mail ist: serverseitig laden.
@@ -788,7 +827,7 @@ layoutStart('Mailer', 'mailer_monitor', 'mitglieder');
                     <th style="width:80px;">Typ</th>
                     <th>Empfänger</th>
                     <th>Betreff</th>
-                    <th style="width:54px;">SMTP</th>
+                    <th>Versandstatus</th>
                     <th style="width:36px;"></th>
                 </tr>
             </thead>
@@ -944,7 +983,7 @@ function buildFeedRow(m) {
             <td>${catBadge(m.subject)}</td>
             <td class="text-truncate" style="max-width:180px;" title="${e(m.address)}">${maskEmail(m.address)}</td>
             <td class="text-truncate" style="max-width:260px;" title="${e(m.subject)}">${e(m.subject)}</td>
-            <td>${smtpBadge(m.smtp_code, m.smtp_status)}</td>
+            <td class="delivery-status">${deliveryBadge(m)}</td>
             <td><button class="btn btn-outline-secondary btn-sm py-0 px-1" style="font-size:11px;"
                         title="Mail-Inhalt anzeigen" onclick="showPreview(${+m.id})">
                     <i class="bi bi-eye"></i></button></td>`;
@@ -1117,7 +1156,42 @@ function smtpBadge(code, status) {
     return `<span class="badge ${cls}" style="font-size:.72rem;" title="${title}">${code}</span>`;
 }
 
-function renderSmtpDetail(trace) {
+async function refreshDeliveryStatuses() {
+    if (document.hidden) return;
+    const entries = searchMode ? searchEntries : feedEntries;
+    const visible = new Set([...document.querySelectorAll('#feed-body tr[data-id]')]
+        .filter(row => row.style.display !== 'none').map(row => row.dataset.id));
+    const candidates = entries.filter(row => row.delivery_status && visible.has(String(row.id))).slice(0, 20);
+    if (!candidates.length) return;
+    try {
+        const ids = candidates.map(row => row.id).join(',');
+        const response = await fetch(`mailer_monitor.php?action=delivery_statuses&ids=${encodeURIComponent(ids)}`);
+        if (!response.ok || response.redirected) throw new Error('Versandstatus nicht verfügbar');
+        const data = await response.json();
+        for (const patch of data.rows) {
+            for (const entry of [...feedEntries, ...searchEntries]) {
+                if (String(entry.id) === patch.id) {
+                    entry.delivery_status = patch.delivery_status;
+                    entry.delivery_label = patch.delivery_label;
+                }
+            }
+            const cell = document.querySelector(`#feed-body tr[data-id="${patch.id}"] .delivery-status`);
+            if (cell) cell.innerHTML = deliveryBadge(patch);
+        }
+    } catch (error) {
+        console.warn('Versandstatus konnte nicht aktualisiert werden.', error);
+    }
+}
+setInterval(refreshDeliveryStatuses, 30000);
+
+function deliveryBadge(mail) {
+    if (!mail.delivery_label) return smtpBadge(mail.smtp_code, mail.smtp_status);
+    const color = ({ bounced: 'danger', failed: 'danger', deferred: 'warning',
+        delivered: 'success', relayed: 'primary', queued: 'info', accepted: 'secondary' })[mail.delivery_status] || 'secondary';
+    return `<span class="badge text-bg-${color} text-wrap">${e(mail.delivery_label)}</span>`;
+}
+
+function renderSmtpDetail(trace, delivery) {
     const bar   = document.getElementById('smtp-detail-bar');
     const inner = document.getElementById('smtp-detail-inner');
     if (!trace?.length) { bar.style.display = 'none'; return; }
@@ -1128,9 +1202,17 @@ function renderSmtpDetail(trace) {
            <span class="font-monospace" style="font-size:11.5px;word-break:break-all;">${val}</span>
          </div>`;
 
-    let html = '<div class="alert alert-info py-2 small">SMTP-Annahme ist keine bestätigte Postfach-Zustellung. '
-        + 'Mit reinem SMTP-Zugang können wir spätere Zustellung, Spam, Quarantäne oder Lesen nicht beobachten. '
-        + 'DSN-Rückmeldungen gehen, sofern unterstützt, an den Envelope-Absender; sie werden hier nicht automatisch abgerufen.</div>';
+    let html = '';
+    if (delivery) {
+        html += `<div class="mb-3"><strong>Versandverlauf: ${e(delivery.label)}</strong><ol class="small mb-1">`;
+        for (const event of delivery.events) {
+            const date = event.at ? new Date(event.at).toLocaleString('de-DE') : 'Zeit unbekannt';
+            html += `<li>${e(date)} · ${e(event.label)}${event.code ? ` (${e(event.code)})` : ''}</li>`;
+        }
+        html += `</ol><div class="small text-muted">${e(delivery.coverage)}</div></div>`;
+    }
+    html += '<div class="alert alert-info py-2 small">SMTP-Annahme und Weitergabe bestätigen nicht den Eingang im Zielpostfach. '
+        + 'Lesen, Spam oder Quarantäne sind nicht sichtbar. Das DSN-Postfach wird hier nicht automatisch abgerufen.</div>';
     trace.forEach((r, i) => {
         const color = r.status === 'accepted' ? 'success' : r.status === 'failed' ? 'danger' : 'warning';
         if (i > 0) html += '<hr class="my-2">';
@@ -1145,7 +1227,6 @@ function renderSmtpDetail(trace) {
             warning: 'Warnung', error: 'Fehler'
         };
         Object.entries(labels).forEach(([key, label]) => { if (r[key]) html += row(label, e(r[key])); });
-        html += row('Weitere Zustellung', 'Unbekannt. Mailserver-Betreiber mit Export und IDs um Nachverfolgung bitten.');
         html += '<details><summary>SMTP-Rohdialog</summary><pre class="small text-wrap">' + e(r.raw) + '</pre></details></div>';
     });
 
@@ -1405,7 +1486,7 @@ function showPreview(id) {
                 srcEl.style.display = '';
             }
 
-            renderSmtpDetail(m.smtp_trace);
+            renderSmtpDetail(m.smtp_trace, m.delivery);
             const traceLink = document.getElementById('btn-mail-trace');
             traceLink.href = `mailer_monitor.php?action=trace_download&id=${Number(m.id)}`;
             traceLink.classList.remove('d-none');

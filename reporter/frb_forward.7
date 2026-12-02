@@ -1,0 +1,352 @@
+<?php
+// ======================================================
+// DEBUG-VERSION – schreibt alles in eine Logdatei
+// ======================================================
+$debugLog = [];
+$debugStartTime = microtime(true);
+// Logdatei: liegt im selben Verzeichnis wie dieses Skript
+$debugLogFile = __DIR__ . '/proxy_debug.log';
+
+function dbg($label, $value = '---') {
+    global $debugLog, $debugStartTime, $debugLogFile;
+    $elapsed = round((microtime(true) - $debugStartTime) * 1000, 2);
+    $entry = "[+{$elapsed}ms] {$label}";
+    if ($value !== '---') {
+        $entry .= ": " . (is_string($value) ? $value : json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+    }
+    $debugLog[] = $entry;
+    file_put_contents($debugLogFile, date('Y-m-d H:i:s') . " " . $entry . "\n", FILE_APPEND | LOCK_EX);
+}
+
+// Log-Trenner für neuen Request
+file_put_contents($debugLogFile,
+    "\n" . str_repeat('=', 80) . "\n"
+    . "=== NEW REQUEST at " . date('Y-m-d H:i:s T') . " ===\n"
+    . str_repeat('=', 80) . "\n",
+    FILE_APPEND | LOCK_EX
+);
+
+function dumpDebugAndExit($httpCode = null) {
+    global $debugLog;
+    if ($httpCode) {
+        http_response_code($httpCode);
+    }
+    echo "<pre style='background:#111;color:#0f0;padding:20px;font-size:13px;white-space:pre-wrap;'>\n";
+    echo "========== PROXY DEBUG LOG ==========\n\n";
+    foreach ($debugLog as $line) {
+        echo htmlspecialchars($line) . "\n";
+    }
+    echo "\n========== END DEBUG LOG ==========\n";
+    echo "</pre>";
+    exit;
+}
+
+// ======================================================
+// START
+// ======================================================
+dbg("=== PROXY SCRIPT START ===");
+dbg("PHP Version", phpversion());
+dbg("Server Time", date('Y-m-d H:i:s T'));
+dbg("Request Method", $_SERVER['REQUEST_METHOD'] ?? 'unknown');
+dbg("Request URI", $_SERVER['REQUEST_URI'] ?? 'unknown');
+dbg("Query String (raw)", $_SERVER['QUERY_STRING'] ?? 'empty');
+dbg("HTTP Host", $_SERVER['HTTP_HOST'] ?? 'unknown');
+dbg("Remote Addr", $_SERVER['REMOTE_ADDR'] ?? 'unknown');
+dbg("User Agent", $_SERVER['HTTP_USER_AGENT'] ?? 'unknown');
+
+// Alle GET-Parameter loggen
+dbg("=== ALL \$_GET PARAMETERS ===");
+foreach ($_GET as $k => $v) {
+    dbg("  \$_GET['{$k}']", $v);
+}
+dbg("  (Total GET params)", count($_GET));
+
+// ======================================================
+// Pflichtparameter prüfen
+// ======================================================
+dbg("=== CHECKING REQUIRED PARAMS ===");
+$required = ['target', 'token', 'amount'];
+foreach ($required as $param) {
+    $present = isset($_GET[$param]);
+    $val = $present ? $_GET[$param] : '(NOT SET)';
+    dbg("  Required '{$param}'", "present=" . ($present ? 'YES' : 'NO') . ", value='{$val}'");
+    if (!$present) {
+        dbg("FATAL: Missing mandatory parameter", $param);
+        echo "Missing mandatory parameter: $param";
+        dumpDebugAndExit(400);
+    }
+}
+dbg("All required params present");
+
+// ======================================================
+// Roh-Parameter auslesen
+// ======================================================
+dbg("=== RAW PARAMETER VALUES ===");
+$target      = $_GET['target'];
+$tokenRaw    = $_GET['token'];
+$emailRaw    = $_GET['email']       ?? '';
+$amountRaw   = $_GET['amount'];
+$successRaw  = $_GET['successURL']  ?? '';
+$callbackRaw = $_GET['callback']    ?? '';
+$titleRaw    = $_GET['title']       ?? '';
+$jwtRaw      = $_GET['jwt']         ?? '';
+$usageRaw    = $_GET['usage']       ?? '';
+$houseRaw    = $_GET['housenumber'] ?? '';
+
+dbg("  target", $target);
+dbg("  tokenRaw", $tokenRaw);
+dbg("  tokenRaw (hex)", bin2hex($tokenRaw));
+dbg("  tokenRaw (strlen)", strlen($tokenRaw));
+dbg("  emailRaw", $emailRaw);
+dbg("  amountRaw", $amountRaw);
+dbg("  successRaw", $successRaw);
+dbg("  callbackRaw", $callbackRaw);
+dbg("  titleRaw", $titleRaw);
+dbg("  jwtRaw", $jwtRaw ? substr($jwtRaw, 0, 50) . '...[truncated]' : '(empty)');
+dbg("  usageRaw", $usageRaw);
+dbg("  houseRaw", $houseRaw);
+
+// ======================================================
+// Token bereinigen
+// ======================================================
+dbg("=== TOKEN CLEANUP ===");
+$tokenClean = $tokenRaw;
+$extraQuery = '';
+$hasQuestionMark = strpos($tokenRaw, '?') !== false;
+dbg("  Token contains '?'", $hasQuestionMark ? 'YES at pos ' . strpos($tokenRaw, '?') : 'NO');
+
+if ($hasQuestionMark) {
+    list($tokenClean, $rest) = explode('?', $tokenRaw, 2);
+    dbg("  tokenClean (before '?')", $tokenClean);
+    dbg("  rest (after '?')", $rest);
+    if ($rest !== '') {
+        $extraQuery = '&' . $rest;
+        dbg("  extraQuery built", $extraQuery);
+        parse_str($rest, $extraParsed);
+        dbg("  extraQuery parsed", $extraParsed);
+    }
+} else {
+    dbg("  Token clean (no '?' found)", $tokenClean);
+}
+
+dbg("  FINAL tokenClean", $tokenClean);
+dbg("  FINAL tokenClean rawurlencode'd", rawurlencode($tokenClean));
+dbg("  FINAL extraQuery", $extraQuery ?: '(empty)');
+
+// ======================================================
+// Ziel-URL bauen
+// ======================================================
+dbg("=== BUILDING TARGET URL ===");
+$targetUrl  = null;
+$successURL = $successRaw;
+
+if ($target === 'donation') {
+    dbg("  Target type", "DONATION");
+    $targetUrl = "http://localhost:8082/users/frb/donation/" . rawurlencode($tokenClean)
+        . "?amount="      . urlencode($amountRaw)
+        . "&successURL="  . urlencode($successRaw)
+        . "&jwt="         . urlencode($jwtRaw)
+        . "&usage="       . urlencode($usageRaw)
+        . "&housenumber=" . urlencode($houseRaw)
+        . $extraQuery;
+
+    dbg("  URL components:");
+    dbg("    base", "http://localhost:8082/users/frb/donation/");
+    dbg("    token (encoded)", rawurlencode($tokenClean));
+    dbg("    amount (encoded)", urlencode($amountRaw));
+    dbg("    successURL (encoded)", urlencode($successRaw));
+    dbg("    jwt (encoded)", urlencode($jwtRaw) ? substr(urlencode($jwtRaw), 0, 50) . '...' : '(empty)');
+    dbg("    usage (encoded)", urlencode($usageRaw));
+    dbg("    housenumber (encoded)", urlencode($houseRaw));
+    dbg("    extraQuery appended", $extraQuery ?: '(none)');
+
+} elseif ($target === 'member') {
+    dbg("  Target type", "MEMBER");
+    $targetUrl = "http://localhost:8082/users/frb/register/" . rawurlencode($tokenClean)
+        . "?email="       . urlencode($emailRaw)
+        . "&amount="      . urlencode($amountRaw)
+        . "&callback="    . urlencode($callbackRaw)
+        . "&housenumber=" . urlencode($houseRaw)
+        . "&title="       . urlencode($titleRaw)
+        . $extraQuery;
+
+    $successURL = $callbackRaw;
+    dbg("  successURL overridden with callbackRaw", $successURL);
+
+    dbg("  URL components:");
+    dbg("    base", "http://localhost:8082/users/frb/register/");
+    dbg("    token (encoded)", rawurlencode($tokenClean));
+    dbg("    email (encoded)", urlencode($emailRaw));
+    dbg("    amount (encoded)", urlencode($amountRaw));
+    dbg("    callback (encoded)", urlencode($callbackRaw));
+    dbg("    housenumber (encoded)", urlencode($houseRaw));
+    dbg("    title (encoded)", urlencode($titleRaw));
+    dbg("    extraQuery appended", $extraQuery ?: '(none)');
+
+} else {
+    dbg("FATAL: Invalid target value", $target);
+    echo "Invalid target";
+    dumpDebugAndExit(400);
+}
+
+dbg("  FINAL targetUrl", $targetUrl);
+dbg("  FINAL targetUrl (strlen)", strlen($targetUrl));
+dbg("  successURL for later redirect", $successURL);
+
+// ======================================================
+// cURL-Request ausführen
+// ======================================================
+dbg("=== CURL REQUEST ===");
+dbg("  Initializing cURL to", $targetUrl);
+
+$ch = curl_init($targetUrl);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);  // NICHT folgen – OTT darf nicht verbraucht werden!
+curl_setopt($ch, CURLOPT_MAXREDIRS, 0);
+curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+
+// Header des Backends mitloggen
+$responseHeaders = [];
+curl_setopt($ch, CURLOPT_HEADERFUNCTION, function($curl, $header) use (&$responseHeaders) {
+    $len = strlen($header);
+    $trimmed = trim($header);
+    if ($trimmed !== '') {
+        $responseHeaders[] = $trimmed;
+    }
+    return $len;
+});
+
+dbg("  cURL options set: FOLLOWLOCATION=false, TIMEOUT=30");
+dbg("  Executing cURL...");
+
+$curlStartTime = microtime(true);
+$response = curl_exec($ch);
+$curlDuration = round((microtime(true) - $curlStartTime) * 1000, 2);
+dbg("  cURL execution time", "{$curlDuration}ms");
+
+if ($response === false) {
+    $curlError  = curl_error($ch);
+    $curlErrno  = curl_errno($ch);
+    dbg("FATAL: cURL failed");
+    dbg("  curl_error()", $curlError);
+    dbg("  curl_errno()", $curlErrno);
+    curl_close($ch);
+    echo "Error forwarding request: " . $curlError;
+    dumpDebugAndExit(502);
+}
+
+$httpCode         = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$redirectUrl_curl = curl_getinfo($ch, CURLINFO_REDIRECT_URL);
+$totalTime        = curl_getinfo($ch, CURLINFO_TOTAL_TIME);
+$primaryIp        = curl_getinfo($ch, CURLINFO_PRIMARY_IP);
+$contentType      = curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
+
+dbg("  cURL SUCCESS");
+dbg("  HTTP Code", $httpCode);
+dbg("  Redirect URL (from curl_getinfo)", $redirectUrl_curl ?: '(none)');
+dbg("  Total time (curl)", $totalTime . "s");
+dbg("  Primary IP", $primaryIp);
+dbg("  Content-Type", $contentType);
+dbg("  Response body length", strlen($response));
+dbg("  Response body (first 2000 chars)", substr($response, 0, 2000));
+
+dbg("  === RESPONSE HEADERS FROM BACKEND ===");
+foreach ($responseHeaders as $i => $h) {
+    dbg("    [{$i}]", $h);
+}
+
+curl_close($ch);
+
+// ======================================================
+// Redirect-Ziel bestimmen
+// ======================================================
+dbg("=== DETERMINING REDIRECT URL ===");
+dbg("  Backend HTTP Code", $httpCode);
+
+$redirectUrl = null;
+
+// Fall 1: Backend hat einen Redirect zurückgegeben (301/302/307/308)
+if ($httpCode >= 300 && $httpCode < 400) {
+    dbg("  Backend returned a redirect ({$httpCode})");
+
+    // Location-Header aus den gesammelten Response-Headers extrahieren
+    foreach ($responseHeaders as $h) {
+        if (stripos($h, 'Location:') === 0) {
+            $redirectUrl = trim(substr($h, 9));
+            dbg("  DECISION: Using Location header from backend {$httpCode} response", $redirectUrl);
+            break;
+        }
+    }
+
+    // Fallback: curl_getinfo REDIRECT_URL
+    if (empty($redirectUrl) && !empty($redirectUrl_curl)) {
+        $redirectUrl = $redirectUrl_curl;
+        dbg("  DECISION: Using CURLINFO_REDIRECT_URL as fallback", $redirectUrl);
+    }
+
+    if (empty($redirectUrl)) {
+        dbg("  WARNING: Backend returned {$httpCode} but no Location header found!");
+    }
+}
+
+// Fall 2: Backend hat 200 (oder anderes) zurückgegeben → successURL verwenden
+if (empty($redirectUrl)) {
+    $redirectUrl = $successURL;
+    dbg("  DECISION: No redirect from backend (HTTP {$httpCode}), using successURL/callback", $redirectUrl);
+
+    // Dekodierungs-Check
+    $isEncoded = preg_match('~^https?%3A%2F%2F~i', $redirectUrl) || preg_match('~^http%3A%2F%2F~i', $redirectUrl);
+    dbg("  successURL appears URL-encoded?", $isEncoded ? 'YES' : 'NO');
+    if ($isEncoded) {
+        $beforeDecode = $redirectUrl;
+        $redirectUrl = urldecode($redirectUrl);
+        dbg("  Decoded from", $beforeDecode);
+        dbg("  Decoded to", $redirectUrl);
+    }
+}
+
+dbg("  FINAL redirectUrl", $redirectUrl);
+dbg("  redirectUrl strlen", strlen($redirectUrl));
+
+// Sicherheitscheck
+$isAbsoluteUrl = preg_match('~^https?://~i', $redirectUrl);
+dbg("  Is absolute http(s) URL?", $isAbsoluteUrl ? 'YES' : 'NO');
+
+if (!$isAbsoluteUrl) {
+    dbg("FATAL: redirectUrl is NOT a valid absolute URL");
+    dbg("  redirectUrl hex dump", bin2hex($redirectUrl));
+    echo "Invalid redirect URL";
+    dumpDebugAndExit(400);
+}
+
+// ======================================================
+// Parse redirect URL für Details
+// ======================================================
+dbg("=== REDIRECT URL ANALYSIS ===");
+$parsed = parse_url($redirectUrl);
+dbg("  parse_url() result", $parsed);
+if (isset($parsed['query'])) {
+    parse_str($parsed['query'], $queryParams);
+    dbg("  Query parameters in redirect URL", $queryParams);
+}
+
+// ======================================================
+// REDIRECT AUSFÜHREN
+// ======================================================
+dbg("=== ABOUT TO REDIRECT ===");
+dbg("  Sending: Location: " . $redirectUrl);
+dbg("  HTTP response code: 302");
+
+// ======================================================
+// DEBUG-MODUS: &debug=1 an die URL hängen
+// ======================================================
+if (isset($_GET['debug']) && $_GET['debug'] == '1') {
+    dbg("  *** DEBUG MODE ACTIVE – NOT REDIRECTING, SHOWING LOG ***");
+    dumpDebugAndExit(200);
+} else {
+    dbg("  Redirecting now...");
+    dbg("=== REQUEST COMPLETE – REDIRECTING ===");
+    header('Location: ' . $redirectUrl, true, 302);
+    exit;
+}

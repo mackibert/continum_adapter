@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<pages>
+<page id="1" bbox="0.000,0.000,595.280,841.890" rotate="0">
+<textbox id="0" bbox="56.693,749.322,116.201,763.542">
+<textline bbox="56.693,749.322,116.201,763.542">
+<text font="ECTMSP+ObjektivMk2-Light" bbox="56.693,749.322,67.217,763.542" size="14.220">N</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="67.217,749.322,78.113,763.542" size="14.220">O</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="77.693,749.322,85.757,763.542" size="14.220">T</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="85.757,749.322,89.429,763.542" size="14.220">I</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="89.429,749.322,97.829,763.542" size="14.220">Z</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="97.829,749.322,105.677,763.542" size="14.220">E</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="105.677,749.322,116.201,763.542" size="14.220">N</text>
+<text>
+</text>
+</textline>
+</textbox>
+<textbox id="1" bbox="53.433,18.669,232.364,28.149">
+<textline bbox="53.433,18.669,232.364,28.149">
+<text font="ECTMSP+ObjektivMk2-Light" bbox="53.433,18.669,55.233,28.149" size="9.480"> </text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="55.233,18.669,57.033,28.149" size="9.480"> </text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="57.033,18.669,61.993,28.149" size="9.480">1</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="61.474,18.669,66.434,28.149" size="9.480">7</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="66.392,18.669,71.352,28.149" size="9.480">2</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="71.352,18.669,73.152,28.149" size="9.480"> </text>
+<text> </text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="75.353,18.669,77.521,28.149" size="9.480">|</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="77.521,18.669,79.321,28.149" size="9.480"> </text>
+<text> </text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="81.521,18.669,88.297,28.149" size="9.480">D</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="88.454,18.669,93.070,28.149" size="9.480">e</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="93.164,18.669,97.972,28.149" size="9.480">u</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="98.152,18.669,101.568,28.149" size="9.480">t</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="101.872,18.669,105.544,28.149" size="9.480">s</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="105.684,18.669,109.924,28.149" size="9.480">c</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="109.979,18.669,114.803,28.149" size="9.480">h</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="114.928,18.669,119.544,28.149" size="9.480">e</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="119.663,18.669,122.879,28.149" size="9.480">r</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="122.879,18.669,124.679,28.149" size="9.480"> </text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="124.679,18.669,131.551,28.149" size="9.480">H</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="131.678,18.669,136.294,28.149" size="9.480">e</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="136.413,18.669,139.629,28.149" size="9.480">r</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="139.851,18.669,143.907,28.149" size="9.480">z</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="143.920,18.669,149.152,28.149" size="9.480">b</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="149.327,18.669,153.943,28.149" size="9.480">e</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="154.062,18.669,157.278,28.149" size="9.480">r</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="157.389,18.669,159.389,28.149" size="9.480">i</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="159.498,18.669,163.738,28.149" size="9.480">c</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="163.792,18.669,168.616,28.149" size="9.480">h</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="168.708,18.669,172.124,28.149" size="9.480">t</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="172.124,18.669,173.924,28.149" size="9.480"> </text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="173.924,18.669,177.924,28.149" size="9.480">–</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="177.924,18.669,179.724,28.149" size="9.480"> </text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="179.724,18.669,186.524,28.149" size="9.480">U</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="186.575,18.669,191.823,28.149" size="9.480">p</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="191.980,18.669,197.212,28.149" size="9.480">d</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="197.335,18.669,202.567,28.149" size="9.480">a</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="202.748,18.669,206.164,28.149" size="9.480">t</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="206.221,18.669,210.837,28.149" size="9.480">e</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="210.837,18.669,212.637,28.149" size="9.480"> </text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="212.637,18.669,217.597,28.149" size="9.480">2</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="217.571,18.669,222.531,28.149" size="9.480">0</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="222.437,18.669,227.397,28.149" size="9.480">2</text>
+<text font="ECTMSP+ObjektivMk2-Light" bbox="227.404,18.669,232.364,28.149" size="9.480">5</text>
+<text>
+</text>
+</textline>
+</textbox>
+<rect linewidth="0" bbox="0.000,20.700,53.433,26.369" />
+<layout>
+<textgroup bbox="53.433,18.669,232.364,763.542">
+<textbox id="0" bbox="56.693,749.322,116.201,763.542" />
+<textbox id="1" bbox="53.433,18.669,232.364,28.149" />
+</textgroup>
+</layout>
+</page>
+</pages>

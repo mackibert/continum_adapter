@@ -7,7 +7,7 @@ declare(strict_types=1);
 $allowedOrigins = [
     'https://herzstiftung.de',
     'https://www.herzstiftung.de',
-    'http://app01-live',
+    'https://adapter.herzstiftung.de',
 ];
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -31,7 +31,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
 // --------------------------------------------------
 $csvFile = __DIR__ . '/newsletter.csv';
 $txLog   = __DIR__ . '/transactions.log';
-$baseUrl = 'http://app01-live/epi/esc.php';
+$baseUrl = 'https://adapter.herzstiftung.de/epi/esc.php';
 
 // --------------------------------------------------
 // .env laden

@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# import_mailer.sh
+#
+# Lädt eine Export-Datei per HTTP und spielt sie direkt in MySQL ein.
+# DB-Credentials werden aus der .env neben diesem Skript gelesen.
+#
+# Aufruf:
+#   ./import_mailer.sh https://example.com/exports/mailer_export.txt
+#   ./import_mailer.sh                # nutzt IMPORT_URL aus der .env
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ENV_FILE="/data/app/.env"
+
+if [[ ! -r "$ENV_FILE" ]]; then
+  echo ".env nicht gefunden: $ENV_FILE" >&2
+  exit 1
+fi
+
+# .env laden (nur KEY=VALUE-Zeilen, Kommentare ignorieren)
+set -a
+# shellcheck disable=SC1090
+source <(grep -E '^[A-Za-z_][A-Za-z0-9_]*=' "$ENV_FILE")
+set +a
+
+URL="https://adapter.herzstiftung.de/d0b0c860973f13aff945aa2b4bfbc80cf2f33ca2efe3212729e046424d843e71/mailer_export.txt"
+if [[ -z "$URL" ]]; then
+  echo "Keine URL angegeben und IMPORT_URL nicht in .env gesetzt." >&2
+  echo "Aufruf: $0 <URL>" >&2
+  exit 1
+fi
+
+DB_HOST="${DB_HOST_STAGE:-127.0.0.1}"
+DB_PORT="${DB_PORT_STAGE:-3306}"
+DB_NAME="${DB_NAME_STAGE:-${DB_DATABASE:-}}"
+DB_USER="${DB_USER_STAGE:-${DB_USERNAME:-}}"
+DB_PASS="${DB_PASS_STAGE:-${DB_PASSWORD:-}}"
+
+if [[ -z "$DB_NAME" || -z "$DB_USER" ]]; then
+  echo "DB_NAME / DB_USER fehlen in der .env" >&2
+  exit 1
+fi
+
+echo "Lade:  $URL"
+echo "Ziel:  ${DB_USER}@${DB_HOST}:${DB_PORT}/${DB_NAME}"
+echo
+
+curl -fsSL "$URL" \
+  | mysql --host="$DB_HOST" \
+          --port="$DB_PORT" \
+          --user="$DB_USER" \
+          --password="$DB_PASS" \
+          --default-character-set=utf8mb4 \
+          "$DB_NAME"
+
+echo "Fertig."

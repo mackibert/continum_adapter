@@ -131,6 +131,19 @@ function rfEnsureTables(PDO $db): void
         KEY idx_rf_ap_state (state, started_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
+    $db->exec("CREATE TABLE IF NOT EXISTS rf_ba_runs (
+        run_id VARCHAR(64) NOT NULL PRIMARY KEY,
+        source VARCHAR(120) NOT NULL DEFAULT 'beauftragte_dump.php',
+        state VARCHAR(24) NOT NULL DEFAULT 'processing',
+        received_count INT UNSIGNED NOT NULL DEFAULT 0,
+        result_http SMALLINT UNSIGNED DEFAULT NULL,
+        description TEXT DEFAULT NULL,
+        started_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        finished_at DATETIME(3) DEFAULT NULL,
+        KEY idx_rf_ba_started (started_at),
+        KEY idx_rf_ba_state (state, started_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
     $db->exec("CREATE TABLE IF NOT EXISTS rf_event_runs (
         run_id         VARCHAR(64) NOT NULL PRIMARY KEY,
         source         VARCHAR(120) NOT NULL DEFAULT '',

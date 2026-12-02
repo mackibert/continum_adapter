@@ -31,7 +31,7 @@ function managementBaData(PDO $db): array
     } catch (Throwable $error) {
         error_log('Management BA count: ' . get_class($error));
     }
-    foreach (['rf_aktionspartner_runs' => 'Aktionspartner', 'rf_lksk_runs' => 'LKSK', 'rf_ba_bestellungen_runs' => 'Bestellungen / Material'] as $table => $label) {
+    foreach (['rf_aktionspartner_runs' => 'Aktionspartner', 'rf_ba_runs' => 'Beauftragte', 'rf_lksk_runs' => 'LKSK', 'rf_ba_bestellungen_runs' => 'Bestellungen / Material'] as $table => $label) {
         $item = ['label' => $label, 'latest' => null, 'last_success' => null, 'status' => managementBaInterfaceState(null, time())];
         try {
             $item['latest'] = $db->query('SELECT state, started_at, finished_at, result_http FROM `' . $table . '` ORDER BY started_at DESC LIMIT 1')->fetch(PDO::FETCH_ASSOC) ?: null;

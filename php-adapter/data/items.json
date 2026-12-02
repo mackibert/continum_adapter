@@ -1,0 +1,66 @@
+[
+  {
+    "category": "Allgemein",
+    "items": [
+      {
+        "id": "B10-045",
+        "name": "Herzratgeber – Herzinsuffizienz",
+        "price": 5.00,
+        "shipping": 2.8,
+        "description": "Alles über Herzinsuffizienz: Ursachen, Symptome und Behandlung. 64 Seiten.",
+        "imagebase": "https://adapter-neu.herzstiftung.de/serverimages/cdn/B10-045",
+        "downloadfile": ""
+      },
+      {
+        "id": "B10-046",
+        "name": "Herzratgeber – Vorhofflimmern",
+        "price": 5.00,
+        "shipping": 2.8,
+        "description": "Vorhofflimmern verstehen und behandeln. 64 Seiten.",
+        "imagebase": "https://adapter-neu.herzstiftung.de/serverimages/cdn/B10-046",
+        "downloadfile": ""
+      },
+      {
+        "id": "B10-100",
+        "name": "Herzwochen-Poster DIN A1",
+        "price": 0.00,
+        "shipping": 3.8,
+        "description": "Offizielles Plakat der Deutschen Herzwochen. DIN A1, gerollt.",
+        "imagebase": "https://adapter-neu.herzstiftung.de/serverimages/cdn/B10-100",
+        "downloadfile": ""
+      },
+      {
+        "id": "B10-200",
+        "name": "Herzstiftungs-Journal 2024",
+        "price": 0.00,
+        "shipping": 2.8,
+        "description": "Aktuelles Jahresheft der Deutschen Herzstiftung. 48 Seiten.",
+        "imagebase": "https://adapter-neu.herzstiftung.de/serverimages/cdn/B10-200",
+        "downloadfile": ""
+      }
+    ]
+  },
+  {
+    "category": "Kinderherzstiftung",
+    "items": [
+      {
+        "id": "KHS-001",
+        "name": "Ratgeber angeborene Herzfehler",
+        "price": 5.00,
+        "shipping": 2.8,
+        "description": "Kompakter Leitfaden für Eltern und Betroffene. 48 Seiten.",
+        "imagebase": "https://adapter-neu.herzstiftung.de/serverimages/cdn/KHS-001",
+        "downloadfile": ""
+      },
+      {
+        "id": "KHS-002",
+        "name": "Kinderherzstiftung – Broschüre",
+        "price": 0.00,
+        "shipping": 2.8,
+        "description": "Informationen über die Arbeit der Kinderherzstiftung.",
+        "imagebase": "https://adapter-neu.herzstiftung.de/serverimages/cdn/KHS-002",
+        "downloadfile": ""
+      }
+    ]
+  }
+]

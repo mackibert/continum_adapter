@@ -151,4 +151,13 @@ function bcGuardHttp(array $res, string $entitySet): void
     if ($res['httpCode'] >= 400) {
         throw new RuntimeException("HTTP {$res['httpCode']} beim Lesen von '{$entitySet}': " . substr($res['responseBody'], 0, 800));
     }
+
+}
+
+function bcEntityBaseUrl(string $base, string $entity): string
+{
+    $base = rtrim($base, '/');
+    if (!in_array($entity, ['companies', 'subscriptions'], true)) return $base;
+    $root = preg_replace('#/companies\([^/]+\)$#i', '', $base);
+    return is_string($root) && $root !== '' ? $root : $base;
 }

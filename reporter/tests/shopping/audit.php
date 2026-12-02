@@ -123,7 +123,7 @@ if ($dsn=getenv('SHOPPING_AUDIT_TEST_DSN')) {
     check($plan['key']==='PRIMARY','Batch walk uses primary key');
     $db->rollBack();
     $db->exec("UPDATE shoppingsession SET timestamp='2020-01-01 00:00:00'");
-    $window=$db->query('SELECT NOW() AS until_time, DATE_SUB(NOW(), INTERVAL 168 HOUR) AS since_time')->fetch(PDO::FETCH_ASSOC);
+    $window=$db->query('SELECT NOW() AS until_time, DATE_SUB(NOW(), INTERVAL 72 HOUR) AS since_time')->fetch(PDO::FETCH_ASSOC);
     $until=$window['until_time']; $since=$window['since_time'];
     foreach ([
         [1001,'recent',$until], [1010,'recent',date('Y-m-d H:i:s',strtotime($until)-60)],
@@ -136,8 +136,8 @@ if ($dsn=getenv('SHOPPING_AUDIT_TEST_DSN')) {
     $insert('shopping_item',itemRow(1001,'recent'));
     $insert('shopping_item',itemRow(1002,'undated-orphan'));
     $oldOrder=orderRow(1001,'B2020-1001'); $oldOrder['timestamp']='2020-01-01 00:00:00'; $insert('z2',$oldOrder);
-    $recentCounts=ShoppingAudit::recentCounts($db,'','',true);
-    check($recentCounts['items']===1+$recentCounts['orphan_items'],'Initial counts include selected session items; orphans counted during scan');
+    $recentCounts=ShoppingAudit::recentCounts($db);
+    check($recentCounts['items']===1,'Recent item scope excludes undated orphans and old sessions');
     // Use the captured fixed boundary for deterministic inclusion checks.
     $recent=[]; $cursor=PHP_INT_MAX; $time=$until; $seen=0;
     do {
@@ -151,9 +151,9 @@ if ($dsn=getenv('SHOPPING_AUDIT_TEST_DSN')) {
     check($recent[2]['state']==='ok','Related z2 outside time window still matches');
     $recentCounts['since']=$since; $recentCounts['until']=$until; $recentCounts['sessions']=5;
     $recentJob=ShoppingAuditJob::create('recent-test',$recentCounts);
-    do {$progress=$recentJob->advance($audit);} while (!$progress['done']);
-    check($progress['done'] && $progress['coverage'],'Recent job includes undated orphan scan');
-    check(array_slice(array_column($recentJob->report('','',1)['rows'],'id'),0,4)===[1006,1005,1001,1003],'Cache preserves newest-first order');
+    $progress=$recentJob->advance($audit);
+    check($progress['done'] && $progress['coverage'],'Recent job finishes without scanning all undated items');
+    check(array_column($recentJob->report('','',1)['rows'],'id')===[1006,1005,1001,1003],'Cache preserves newest-first order');
     check($recentJob->detail('session',1001)['head']['id']===1001,'Cache retains timestamp-selected head');
     echo "MySQL integration passed ($ns heads, $ni items), $checks total checks\n";
 }

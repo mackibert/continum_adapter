@@ -7,15 +7,15 @@ require_once __DIR__ . '/layout.php';
 function rfAdminDashboard(PDO $db): array
 {
     $tables = $db->query("SELECT TABLE_NAME FROM information_schema.TABLES
-        WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('rf_event_runs','rf_landkreise_runs','rf_aktionspartner_runs','rf_ba_bestellungen_runs','rf_lksk_runs','rf_status_log')")
+        WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('rf_event_runs','rf_landkreise_runs','rf_aktionspartner_runs','rf_ba_runs','rf_ba_bestellungen_runs','rf_lksk_runs','rf_status_log')")
         ->fetchAll(PDO::FETCH_COLUMN);
     $tableSet = array_fill_keys($tables, true);
-    if (!isset($tableSet['rf_status_log']) || (!isset($tableSet['rf_event_runs']) && !isset($tableSet['rf_landkreise_runs']) && !isset($tableSet['rf_aktionspartner_runs']) && !isset($tableSet['rf_ba_bestellungen_runs']) && !isset($tableSet['rf_lksk_runs']))) {
+    if (!isset($tableSet['rf_status_log']) || (!isset($tableSet['rf_event_runs']) && !isset($tableSet['rf_landkreise_runs']) && !isset($tableSet['rf_aktionspartner_runs']) && !isset($tableSet['rf_ba_runs']) && !isset($tableSet['rf_ba_bestellungen_runs']) && !isset($tableSet['rf_lksk_runs']))) {
         return ['ok' => true, 'runs' => [], 'statuses' => [], 'active' => 0,
             'summary' => ['total' => 0, 'succeeded' => 0, 'failed' => 0, 'processing' => 0]];
     }
     $runs = [];
-    foreach (['rf_event_runs' => 'Events', 'rf_landkreise_runs' => 'Landkreise', 'rf_aktionspartner_runs' => 'Aktionspartner', 'rf_ba_bestellungen_runs' => 'BA-Bestellungen', 'rf_lksk_runs' => 'LKSK'] as $table => $label) {
+    foreach (['rf_event_runs' => 'Events', 'rf_landkreise_runs' => 'Landkreise', 'rf_aktionspartner_runs' => 'Aktionspartner', 'rf_ba_runs' => 'Beauftragte', 'rf_ba_bestellungen_runs' => 'BA-Bestellungen', 'rf_lksk_runs' => 'LKSK'] as $table => $label) {
         if (!isset($tableSet[$table])) continue;
         foreach ($db->query("SELECT run_id, source, state, received_count, result_http, description, started_at, finished_at FROM {$table} ORDER BY started_at DESC LIMIT 30")->fetchAll(PDO::FETCH_ASSOC) as $run) {
             $run['kind'] = $label;
@@ -28,7 +28,7 @@ function rfAdminDashboard(PDO $db): array
         FROM rf_status_log ORDER BY id DESC LIMIT 100")->fetchAll(PDO::FETCH_ASSOC);
     $summary = ['total' => 0, 'succeeded' => 0, 'failed' => 0, 'processing' => 0, 'last_started' => null];
     $active = 0;
-    foreach (['rf_event_runs', 'rf_landkreise_runs', 'rf_aktionspartner_runs', 'rf_ba_bestellungen_runs', 'rf_lksk_runs'] as $table) {
+    foreach (['rf_event_runs', 'rf_landkreise_runs', 'rf_aktionspartner_runs', 'rf_ba_runs', 'rf_ba_bestellungen_runs', 'rf_lksk_runs'] as $table) {
         if (!isset($tableSet[$table])) continue;
         $counts = $db->query("SELECT COUNT(*) AS total, SUM(state='succeeded') AS succeeded,
             SUM(state='failed') AS failed, SUM(state='processing') AS processing,
@@ -80,7 +80,7 @@ layoutStart('RESTful Services', 'restful_services', 'restful_services');
     <div class="d-flex align-items-start justify-content-between flex-wrap gap-3 mb-3">
         <div>
             <h1 class="h4 mb-1">RESTful Services</h1>
-            <p class="text-muted small mb-0">Events, Landkreise, LKSK, Aktionspartner und BA-Bestellungen</p>
+            <p class="text-muted small mb-0">Events, Landkreise, LKSK, Aktionspartner, Beauftragte und BA-Bestellungen</p>
         </div>
         <div class="small text-muted"><span class="rf-live-dot" id="rfLiveDot"></span><span id="rfLiveLabel">Live-Verbindung wird aufgebaut</span></div>
     </div>

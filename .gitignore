@@ -1,115 +1,169 @@
-/data/app/vhosts/adapter/_/ba/logs
-/data/app/vhosts/adapter/_/_monitor_copy
-/data/app/vhosts/adapter/_/config_backup_20260718-014707
-*.log
-*.csv
-*.md
-*.json
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+.vscode-server/
 
-*.log
-*.last
-*.gz
-sessions/*
-unsubscribe/*
-tt/*
+# Python / build
+# NOTE: Home-directory specific patterns (~/*) belong in a global gitignore
+# See: git config --global core.excludesfile ~/.gitignore_global
+.gitignore
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+.vscode-server/
+
+# Project caches / archives (only if these dirs exist in the repo)
+.cache/
+zipArchive/
+gitArchive/
+_archives/
+.git_zone/
+
+# Python / build artifacts
+__pycache__/
+*.py[cod]
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+*.csv
+*.egg
+*.sql
+*.tar.gz
+*.whl
 *.zip
 
-# PHP
-vendor/
-composer.lock
 
-# Node
+# Logs / temp
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Binary / compiled
+*.pyo
+*.pyd
+*.so
+*.dll
+*.dylib
+*.class
+*.o
+*.obj
+*.exe
+
+# Optional: source exclusions (uncomment only if this repo contains no source files)
+# *.h
+# *.c
+# *.cpp
+# *.java
+
+# Keep project markdown, sql and csv files tracked by default.
+.dotnet/**/*
+*.md
+.lesshsQ
 node_modules/
-npm-debug.log
-yarn-error.log
-package-lock.json
 
-# e-paper - exclude from git
-/data/app/vhosts/adapter/e-paper/*.html
-/data/app/vhosts/adapter/e-paper/*.pdf
-/data/app/vhosts/adapter/e-paper/*.csv
-/data/app/vhosts/adapter/e-paper/*.zip
-/data/app/vhosts/adapter/e-paper/*.json
-/data/app/vhosts/adapter/e-paper/*.log
-/data/app/vhosts/adapter/e-paper/*.md
-/data/app/vhosts/adapter/e-paper/*.xml
-/data/app/vhosts/adapter/e-paper/*.txt
-/data/app/vhosts/adapter/e-paper/*.png
-/data/app/vhosts/adapter/e-paper/*.jpg
-/data/app/vhosts/adapter/e-paper/*.jpeg
-/data/app/vhosts/adapter/e-paper/*.gif
-/data/app/vhosts/adapter/e-paper/*.svg
-/data/app/vhosts/adapter/e-paper/*.ico
-/data/app/vhosts/adapter/e-paper/*.webp
-/data/app/vhosts/adapter/e-paper/*.mp4
-/data/app/vhosts/adapter/e-paper/*.mp3
-/data/app/vhosts/adapter/e-paper/*.wav
-/data/app/vhosts/adapter/e-paper/*.ogg
-
-/data/app/vhosts/adapter/mailservice/correspondence/*.html
-
-mailservice/correspondence/*.html
-*.1
-*.2
-*.3
-*.4
-*.5
-*.6
-*.7
-*.8
-*.9
-*.sql
-*.xml
-*.jpg
-*.svg
-*.eot
-*.ttf
-*.woff  
-
-
-mailservice/correspondence/28c3bef6-bf31-4b10-8a4c-314345c5c39c.html
-sessions/sess_33706abd668b372d4d7ee1415addee2f
-unsubscribe/_go_12_5ZVJ5RT6-5ZC7RPU0-1V2FVRM-KWCY6I-U.del
-tt/adapter-monitor-0.0.1-nogit-20260212110924/dist/src/services/health.service.js.map
-reporting/export/ordernumbers_for_companies_20260630_43501.csv.zip
-mailservice/mailarchive/*
-mailservice/templates/Archiv/*
-mailservice/templates/*
-export/nav/nusoap/*
-epaper_admin/*
-e-paper/*
-crons/epaper_admin/*
-/av/data/streets.sqlite
-
+backup_20260206/
+logs/
 .env
-.env.*
-!.env.example
+.nvm/
+git_zone/
+.DS_Store
+*.md
 
-*.sqlite
+vhosts/adapter/wiki/cronwatch/status.json
+vhosts/adapter/wiki/overall/status.json
 
-# Local configuration and databases
-*.env
-.env.*
-*.sqlite
-*.sqlite-*
+dhs_adapter/files
+vhosts/adapter/mailservice/mailarchive
+vhosts/adapter/mailservice/templates
+vhosts/adapter/reporting/export
 
-# Embedded repository backups
-*.git/
+vhosts/adapter/mailservice/correspondence
 
-# Local authentication and configuration backups
-.htpasswd
-.secscan
-/_/TestSuite/token.txt
-/_/config_backup_20260718-014707/
+vhosts/adapter/_/topics/nav_sync_neu/changes*.*
 
-# All local environment variants
-.env*
-!.env.example
+vhosts/adapter/wiki/status/server-json.php
+vhosts/adapter/wiki/ms.php
 
-# Local runtime files and scripts
-/_/logs/Sprechstunde.error
-/_/logs/unsubscribe/unsubscriber.list
-/_/topics/bc_throttle.lock
-/reporter_stage/data/bc2usersync.lock
-/reporting/z_epi_unsubscribe.txt
-/bc2user.sh
+vhosts/adapter/wiki
+vhosts/adapter/_/_monitor copy
+
+# Automatisch ausgeschlossen: Dateien über 50 MiB
+/dhs_adapter/dev/dhs_adapter.jar
+/dhs_adapter/dev/dhs_adapter.jar_100
+/dhs_adapter/live/dhs_adapter.jar
+/dhs_adapter/live/dhs_adapter.jar65
+/dhs_adapter/live/dhs_adapter.jar_1
+/dhs_adapter/live/dhs_adapter.jar_2
+/dhs_adapter/stage/dhs_adapter.jar
+/dhs_adapter/stage/dhs_adapter.jar50
+/dhs_adapter/stage/dhs_adapter.jar51
+/dhs_adapter/stage/dhs_adapter.jar53
+/dhs_adapter/stage/dhs_adapter.jar54
+/dhs_adapter/stage/dhs_adapter.jar55
+/dhs_adapter/stage/dhs_adapter.jar56
+/dhs_adapter/stage/dhs_adapter.jar57
+/dhs_adapter/stage/dhs_adapter.jar60
+/dhs_adapter/stage/dhs_adapter.jar61
+/dhs_adapter/stage/dhs_adapter.jar62
+/dhs_adapter/stage/dhs_adapter.jar63
+/dhs_adapter/stage/dhs_adapter.jar65
+/dhs_adapter/stage/dhs_adapter.jar70
+/dhs_adapter/stage/dhs_adapter.jar80
+/dhs_adapter/stage/dhs_adapter.jar_20
+/dhs_adapter/stage/dhs_adapter.jar_21
+/dhs_adapter/stage/dhs_adapter.jar_22
+/dhs_adapter/stage/dhs_adapter.jar_23
+/dhs_adapter/stage/dhs_adapter.jar_24
+/dhs_adapter/stage/dhs_adapter.jar_25
+/dhs_adapter/stage/dhs_adapter.jar_26
+/dhs_adapter/stage/dhs_adapter.jar_27
+/dhs_adapter/stage/dhs_adapter.jar_28
+/dhs_adapter/stage/dhs_adapter.jar_29
+/dhs_adapter/stage/dhs_adapter.jar_30
+/dhs_adapter/stage/dhs_adapter.jar_31
+/dhs_adapter/stage/dhs_adapter.jar_32
+/dhs_adapter/stage/dhs_adapter.jar_33
+/dhs_adapter/stage/dhs_adapter.jar_34
+/dhs_adapter/stage/dhs_adapter.jar_35
+/dhs_adapter/stage/dhs_adapter.jar_36_
+/dhs_adapter/stage/dhs_adapter.jar_37
+/dhs_adapter/stage/dhs_adapter.jar_38
+/dhs_adapter/stage/dhs_adapter.jar_40
+/dhs_adapter/stage/dhs_adapter.jar_41
+/dhs_adapter/stage/dhs_adapter.jar_51
+/dhs_adapter/stage/dhs_adapter.jar_52
+/dhs_adapter/stage/dhs_adapter.jar_64
+/dhs_adapter/stage/dhs_adapter.jar_X
+/vhosts/epaper_dumps/epaperarchiv/e-paper_092021/epaper/HzB2021.pdf
+/vhosts/epaper_dumps/epaperarchiv/e-paper_092021/epaperarchiv/epaper_09_2022/epaper/HzB2021.pdf
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000000000000
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000020000080
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000040000100
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000060000180
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000080000200
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/00000000A0000280
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/00000000C0000300
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/00000000E0000380
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000100000400
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000120000480
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000140000500
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000160000580
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000180000600
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/00000001A0000680
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/00000001C0000700
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/00000001E0000780
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000200000800
+/vmagent-remotewrite-data/persistent-queue/1_408D66E3960479C8/0000000220000880
+
+admin_backend_key.php
+config.php
+config_ionos.php
+credentials/

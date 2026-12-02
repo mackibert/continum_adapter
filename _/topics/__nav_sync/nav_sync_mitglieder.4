@@ -1,0 +1,67 @@
+Erstelle ein php-Skript, dass folgendes tut, über jeden Schritt soll in einer sync.md-Datei "sync-{Versionsnummer}.md (markdown) ein hilfreicher Eintrag zur Dokumentation erstellt werden :
+
+1. Es gibt einen Datenbankserver (hosteurope) mit diesen Daten:
+Host: "vwp3955.webpack.hosteurope.de"
+User: "db1015006-z2wei"
+Password: "33!%Xzk2lRtZUA43" 
+Datenbank: "db1015006-2"
+
+2. Es gibt einen zweiten Datenbankserver (continum) mit diesen Daten:
+Host: "app01-live"
+User: "DHSADAPTER_TEST_dbu_1"
+Password: "ieh7AipeiyieRu]e" 
+Datenbank: "DHSADAPTER_TEST"
+
+3. Lesen der lokalen Datei "version.php", darin ist eine Ziffer, die wir als Versionsnummer weiter benötigen. Die Zahl in der Datei um eins hochzählen und speichern
+
+4. Eine kopie der Tabelle "mitgliederliste" von DB-Server "hosteurope" auf dem Datenbankserver "continum" anlegen mit dem namen "mitgliederliste-{Versionsnummer}
+
+5. Ermitteln der Differenz der beiden letzten Mitgliederliste-Tabellen, also von Versionsnummer und Versionsnummer-1. Die ids und die geänderten Datensätze sollen in einer Datei "changes-{Versionsnummer}.csv" gespeichert werden.
+
+6. Sofern eine Änderung an einem Datensatz vorliegt, soll diese Änderung auch am passenden Datensatz in der Tabelle "user_playground" auf "continum" nachgezogen werden. Die Datensätze können über die E-Mail/email oder No_/id identifiziert werden. Wenn Ein Datensatz keine No_/id hat, muss die Zuordnung über Name und Adresse sichergestellt werden. Das Mapping über die Attribute ist dabei:
+
+mitgliederliste -> user_playground
+No_ -> id   
+City -> city                          
+E-Mail -> email                         
+FirstName -> firstname                     
+Surname -> lastname                      
+Salutation Code -> salutation                    
+Status -> status                        
+Address -> street                        
+Job Title -> title                         
+Country Region Code -> country                       
+
+Dokumentiere die Änderung in der Tabelle "user_history" auf "continum" in dieser Form:
+
+email: E-Mail
+timestamp: Änderungszeitpunkt
+action: "changed by nav_sync"
+activity: Beschreibe die gemachten Änderungen hier  
+
+7. Sofern ein Datensatz entfernt wurde, entferne den Datensatz auch in der "user_playground" Tabelle. Dokumentiere dies auch in "user_history". Gib dabei unter "activity" alle ursprünglichen Daten dieses Datensatzes an.
+
+8. Ist ein Datensatz neu, lege ihn auf "user_playground" an. Die Zuordnung wie hier:
+
+mitgliederliste -> user_playground
+No_ -> id   
+City -> city                          
+E-Mail -> email                         
+FirstName -> firstname                     
+Surname -> lastname                      
+Salutation Code -> salutation                    
+Status -> status                        
+Address -> street                        
+Job Title -> title                         
+Country Region Code -> country 
+
+Die folgenden Werte müssen dann noch hinzugefügt in "user_playground" für den neuen Datensatz hinzugefügt werden:
+
+username = email
+userid = email
+accesstoken = md5_hash(email)
+onetimetoken = md5_hash(email)
+source = "dhs: created by nav_sync"
+
+Auch das in "user_history" dokumentieren
+

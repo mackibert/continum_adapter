@@ -10,7 +10,7 @@ info:
     Fremd-Schnittstelle.
 
     Reverse-engineered aus dem Client-Code (bc_contacts.php, bc_member_lookup.php,
-    bc2usersync.php, bc_neue_mitglieder.php, address_streets_data.php, streetdir.php)
+    bc2usersync.php, bc_neue_mitglieder.php, address_database_data.php)
     und fuer `Microsoft.NAV.order` gegen das authentifizierte OData-$metadata
     geprueft (2026-10-05). Keine offizielle Microsoft-Spezifikation.
 

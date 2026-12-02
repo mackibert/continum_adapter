@@ -16,7 +16,7 @@ info:
     Diese Beschreibung ist reverse-engineered aus dem bestehenden PHP-Code
     (bc_contacts.php, bc_member_lookup.php, bc_contacts_local.php, bc2usersync.php,
     bc_neue_mitglieder.php, bc_search_endpoint.php, bc_contact_search.php,
-    address_streets_data.php) und erhebt keinen Anspruch auf eine offizielle
+    address_database_data.php) und erhebt keinen Anspruch auf eine offizielle
     BC-API-Spezifikation.
 
 servers:
@@ -39,8 +39,7 @@ paths:
       description: |
         Ein Controller mit vielen Aktionen, gesteuert ueber `action`/`ajax`/sonstige
         Query-Parameter. Ohne `action`/`ajax` liefert er das HTML-Dashboard fuer die
-        gewaehlte `entity` (contacts | orders | companies | members |
-        streetdirectories | subscriptions).
+        gewaehlte `entity` (contacts | orders | companies | members | subscriptions).
 
         `action=member_lookup` (Maschinen-API, Bearer- oder Query-Token, IMMER JSON):
         Mitgliedspruefung per E-Mail oder BC-Contact-Nummer. Fachliches
@@ -61,11 +60,12 @@ paths:
         `ajax=member_fields` / `ajax=member_save`: Detektor bzw. Konfiguration des
         Mitglieds-Flag-Feldnamens.
 
-        `ajax=streetdir`: PLZ/Orts/Strassen-Lookup aus dem lokal gespiegelten
-        `streetdirectories`-Bestand.
+        Der alte `ajax=streetdir`-Lookup und `entity=streetdirectories` sind
+        entfernt (HTTP 410). Verzeichnisquelle ist ausschliesslich
+        `address_database_records`; externe Lookups verwenden die Adress-API.
 
-        `ajax=validate_address`: Google Address Validation (kein BC-Call, im selben
-        Controller mitgenutzt).
+        `ajax=validate_address` (POST + CSRF): lokale Pruefung gegen die
+        Adressdatenbank, ohne Google-/AV-/BC-Aufruf.
 
         `build_index=1` / `debuglog` / `debuglog=clear`: Wartungs-/Diagnosefunktionen.
       parameters:
@@ -80,13 +80,13 @@ paths:
           required: false
           schema:
             type: string
-            enum: [sync, import_users, member_fields, member_save, streetdir, validate_address]
+            enum: [sync, import_users, member_fields, member_save, validate_address]
         - in: query
           name: entity
           required: false
           schema:
             type: string
-            enum: [contacts, orders, companies, members, streetdirectories, subscriptions]
+            enum: [contacts, orders, companies, members, subscriptions]
             default: contacts
         - in: query
           name: email
@@ -635,8 +635,8 @@ x-outbound-bc-api:
       modifiedField: systemModifiedAt (DateTimeOffset)
       notes:
         - Quelle des deutschen PLZ/Orts/Strassen-Verzeichnisses
-        - Wird nach bc_records gespiegelt und von address_streets_data.php in
-          normalisierte Tabellen (address_postal_codes/address_streets) uebernommen
+        - Ausschliesslich der Adressdatenbank-Sync importiert nach address_database_records
+        - Keine parallele Speicherung in bc_records oder separaten PLZ-/Strassentabellen
 
     - name: GetSubscriptions
       method: GET

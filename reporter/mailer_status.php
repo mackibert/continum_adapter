@@ -110,7 +110,7 @@ function mailerNormalizeCorrespondenceUrl(string $url): string
         . (isset($parts['fragment']) ? '#' . $parts['fragment'] : '');
 }
 
-function mailerTraceReport(array $mail): string
+function mailerTraceReport(array $mail, ?array $delivery = null): string
 {
     $lines = [
         'SMTP-Nachverfolgung / Anfrage an Mailserver-Betreiber',
@@ -119,9 +119,20 @@ function mailerTraceReport(array $mail): string
         'Empfänger: ' . $mail['address'],
         'Betreff: ' . $mail['subject'],
         '',
-        'Kein Nachweis für Posteingang oder Lesen. Nur der SMTP-Dialog ist verfügbar.',
+        $delivery === null
+            ? 'Kein Nachweis für Posteingang oder Lesen. Nur der SMTP-Dialog ist verfügbar.'
+            : 'Eine Weitergabe bestätigt keinen Eingang im externen Postfach und kein Lesen.',
         'Bitte Queue/Relay-Verlauf, Verzögerung, Bounce und Quarantäne anhand der folgenden IDs prüfen.',
     ];
+    if ($delivery !== null) {
+        $lines[] = '';
+        $lines[] = 'Versandverlauf: ' . $delivery['label'];
+        $lines[] = $delivery['coverage'];
+        foreach ($delivery['events'] as $event) {
+            $lines[] = ($event['at'] ?? 'Zeit unbekannt') . ' · ' . $event['label']
+                . (empty($event['code']) ? '' : ' (' . $event['code'] . ')');
+        }
+    }
     foreach (mailerSmtpTrace($mail['smtp_response'] ?? null) as $entry) {
         $lines[] = '';
         $lines[] = 'Status: ' . $entry['label'];
